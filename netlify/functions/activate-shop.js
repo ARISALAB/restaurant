@@ -1,6 +1,7 @@
 const admin = require('firebase-admin');
 const { getDb } = require('./_shared/firebase');
 const { json, preflightOk } = require('./_shared/respond');
+const { sendWelcome } = require('./_shared/welcome');
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return preflightOk();
@@ -24,6 +25,8 @@ exports.handler = async (event) => {
   const statusRef = db.ref(`shop_details/${shopId}/status`);
   if ((await statusRef.get()).val() === 'pending') {
     await db.ref(`shop_details/${shopId}`).update({ status: 'active', activatedAt: Date.now() });
+    // Μόλις επιβεβαιώθηκε το email: καλωσόρισμα με τα 3 βήματα και το βίντεο οδηγιών
+    await sendWelcome(db, shopId);
   }
   return json(200, { ok: true, shopId });
 };

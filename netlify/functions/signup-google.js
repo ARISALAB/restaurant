@@ -6,6 +6,7 @@ const { claimInitial } = require('./_shared/slugs');
 const { json, preflightOk } = require('./_shared/respond');
 const { slugify, notifyOwner } = require('./_shared/signup');
 const { termsFields, logTerms } = require('./_shared/terms');
+const { sendWelcome } = require('./_shared/welcome');
 const TRIAL_MS = 14 * 24 * 60 * 60 * 1000;
 
 
@@ -76,6 +77,9 @@ exports.handler = async (event) => {
 
   try { await notifyOwner({ shopId, shopName, email, phone, type, plan, status: 'ενεργό, εγγραφή με Google' }); }
   catch (e) { console.error('owner notify failed', e); }
+
+  // Email καλωσορίσματος με τα 3 βήματα και το βίντεο οδηγιών, στη γλώσσα της εγγραφής
+  await sendWelcome(db, shopId);
 
   return json(200, { ok: true, shopId, slug });
 };

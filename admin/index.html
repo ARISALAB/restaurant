@@ -3943,6 +3943,12 @@
             listenToGuests(myShop);
             listenToWaitlist(myShop);
             listenToFloor(myShop);
+            // Άνοιγμα συγκεκριμένης καρτέλας από link, π.χ. /admin?tab=profile (email καλωσορίσματος)
+            { const q = new URLSearchParams(location.search); const tb = q.get('tab');
+              if (['floor', 'analytics', 'profile', 'reviews'].includes(tb)) {
+                  try { switchAdminTab(tb); } catch (e) {}
+                  q.delete('tab'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash);
+              } }
             loadShopProfile(myShop);
             rvLoad(myShop);
             migrateShopPhotos(myShop);
