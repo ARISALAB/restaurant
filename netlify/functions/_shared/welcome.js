@@ -4,6 +4,7 @@ const { Resend } = require('resend');
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const VIDEO_URL = 'https://youtu.be/meDa6bSU_U4';
+const THUMB_URL = 'https://tablereserve.gr/guide/video-thumb.jpg';
 const SETUP_URL = 'https://tablereserve.gr/admin?tab=profile';
 const PDF_URL = { el: 'https://tablereserve.gr/guide/TableReserve-odigos-egkatastasis-EL.pdf', en: 'https://tablereserve.gr/guide/TableReserve-setup-guide-EN.pdf' };
 const REPLY_TO = process.env.SIGNUP_NOTIFY_EMAIL || 'info@tablereserve.gr';
@@ -134,41 +135,51 @@ const T = {
 };
 
 function step(n, title, text) {
-  return `<tr><td style="vertical-align:top;padding:0 14px 18px 0;width:28px;">
-      <div style="width:28px;height:28px;line-height:28px;border-radius:50%;background:#0f172a;color:#fff;font-size:14px;font-weight:700;text-align:center;">${n}</div></td>
-    <td style="vertical-align:top;padding:2px 0 18px;">
-      <p style="margin:0 0 3px;font-size:15px;font-weight:700;color:#0f172a;">${esc(title)}</p>
-      <p style="margin:0;font-size:14px;line-height:1.55;color:#475569;">${esc(text)}</p></td></tr>`;
+  return `<tr><td class="num-col" style="vertical-align:top;padding:0 14px 18px 0;width:30px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:separate;"><tr>
+        <td width="30" height="30" align="center" valign="middle" style="width:30px;height:30px;border-radius:15px;background:#0f172a;color:#ffffff;font-size:14px;font-weight:700;line-height:30px;mso-line-height-rule:exactly;text-align:center;vertical-align:middle;padding:0;">${n}</td>
+      </tr></table></td>
+    <td style="vertical-align:top;padding:4px 0 18px;">
+      <p style="margin:0 0 3px;font-size:15px;line-height:1.35;font-weight:700;color:#0f172a;">${esc(title)}</p>
+      <p style="margin:0;font-size:14px;line-height:1.5;color:#475569;">${esc(text)}</p></td></tr>`;
 }
 
 function buildWelcome({ shopName, slug, lang }) {
   lang = T[lang] ? lang : 'el';
   const t = T[lang];
   const link = slug ? `tablereserve.gr/${slug}` : '';
-  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:24px 12px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;">
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  @media only screen and (max-width:480px) {
+    .outer { padding:12px 6px !important; }
+    .px { padding-left:20px !important; padding-right:20px !important; }
+    .btn { display:block !important; text-align:center !important; padding:14px 12px !important; }
+    .num-col { padding-right:10px !important; }
+  }
+</style></head>
+<body class="outer" style="margin:0;padding:24px 12px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;">
   <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;">
-    <div style="padding:22px 32px;border-bottom:3px solid #2563eb;font-size:20px;font-weight:700;color:#0f172a;">Table<span style="color:#2563eb;">Reserve</span></div>
-    <div style="padding:28px 32px 8px;">
+    <div class="px" style="padding:22px 32px;border-bottom:3px solid #2563eb;font-size:20px;font-weight:700;color:#0f172a;">Table<span style="color:#2563eb;">Reserve</span></div>
+    <div class="px" style="padding:28px 32px 8px;">
       <p style="margin:0 0 6px;font-size:15px;color:#0f172a;">${esc(t.hi)}</p>
       <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#334155;">${esc(t.intro(shopName))}</p>
       <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;">
         ${step(1, t.s1t, t.s1)}${step(2, t.s2t, t.s2)}${step(3, t.s3t, t.s3)}
       </table>
       <p style="margin:8px 0 22px;">
-        <a href="${SETUP_URL}" style="display:inline-block;background:#2563eb;color:#fff;padding:13px 26px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:700;">${esc(t.btn)} →</a>
+        <a href="${SETUP_URL}" class="btn" style="display:inline-block;background:#2563eb;color:#fff;padding:13px 26px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:700;">${esc(t.btn)} →</a>
       </p>
       ${link ? `<p style="margin:0 0 22px;font-size:14px;color:#475569;">${esc(t.linkLbl)}<br>
-        <a href="https://${esc(link)}" style="color:#2563eb;font-weight:700;text-decoration:none;font-size:15px;">${esc(link)}</a></p>` : ''}
-      <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;margin:0 0 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
-        <tr><td style="padding:14px 16px;width:40px;vertical-align:middle;">
-          <a href="${VIDEO_URL}" style="text-decoration:none;"><div style="width:40px;height:40px;line-height:40px;border-radius:50%;background:#dc2626;color:#fff;font-size:16px;text-align:center;">&#9654;</div></a></td>
-        <td style="padding:14px 16px 14px 0;vertical-align:middle;">
-          <a href="${VIDEO_URL}" style="color:#0f172a;font-size:15px;font-weight:700;text-decoration:none;">${esc(t.video)}</a>
-          <p style="margin:2px 0 0;font-size:13px;color:#64748b;">${esc(t.videoNote)}</p></td></tr>
-        <tr><td colspan="2" style="padding:0 16px 14px;border-top:1px solid #e2e8f0;">
-          <p style="margin:12px 0 0;font-size:14px;"><a href="${lang === 'el' ? PDF_URL.el : PDF_URL.en}" style="color:#2563eb;font-weight:700;text-decoration:none;">${esc(t.pdf)} →</a></p>
-          <p style="margin:2px 0 0;font-size:13px;color:#64748b;">${esc(t.pdfNote)}</p></td></tr>
+        <a href="https://${esc(link)}" style="color:#2563eb;font-weight:700;text-decoration:none;font-size:15px;word-break:break-all;">${esc(link)}</a></p>` : ''}
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;width:100%;margin:0 0 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+        <tr><td style="padding:0;">
+          <a href="${VIDEO_URL}" style="display:block;text-decoration:none;"><img src="${THUMB_URL}" width="494" alt="${esc(t.video)}" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:8px 8px 0 0;"></a></td></tr>
+        <tr><td style="padding:14px 16px 14px;">
+          <a href="${VIDEO_URL}" style="color:#0f172a;font-size:15px;line-height:1.35;font-weight:700;text-decoration:none;">${esc(t.video)} →</a>
+          <p style="margin:3px 0 0;font-size:13px;color:#64748b;">${esc(t.videoNote)}</p></td></tr>
+        <tr><td style="padding:0 16px 14px;border-top:1px solid #e2e8f0;">
+          <p style="margin:12px 0 0;font-size:14px;line-height:1.4;"><a href="${lang === 'el' ? PDF_URL.el : PDF_URL.en}" style="color:#2563eb;font-weight:700;text-decoration:none;">${esc(t.pdf)} →</a></p>
+          <p style="margin:3px 0 0;font-size:13px;color:#64748b;">${esc(t.pdfNote)}</p></td></tr>
       </table>
       <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#334155;">${esc(t.help)}</p>
       <p style="margin:0 0 28px;font-size:14px;color:#0f172a;font-weight:700;">${esc(t.sign)}<br><span style="font-weight:400;color:#64748b;">TableReserve</span></p>

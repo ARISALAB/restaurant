@@ -1,0 +1,45 @@
+# TableReserve
+
+> TableReserve is an online reservation system for restaurants, tavernas, cafés and bars. Guests book a table 24/7 from a booking page in their own language, and every booking appears instantly in the restaurant's dashboard. Flat subscription, no commission per booking or per guest. Made in Athens, Greece, by AR Akron Services.
+
+Key facts:
+
+- Pricing: €39 for 3 months, €69 for 6 months, €99 per year. All plans have the same features; only the duration differs.
+- No commission per booking or per guest, and no limit on the number of bookings.
+- 14-day free trial with all features, no card required.
+- 8 languages: Greek, English, German, French, Italian, Spanish, Turkish, Portuguese. The guest booking page opens in the visitor's language; the dashboard and restaurant emails are translated too.
+- Per-restaurant time zone, so it works for restaurants in any country.
+- Works on its own booking link (tablereserve.gr/your-restaurant), on Google Business Profile / Google Maps, Instagram and Facebook, on any website with an embed code, with a WordPress plugin and with an app on the Wix App Market.
+- Founded by Aris Alampourinos, who has 25+ years of experience running restaurants in Greece.
+
+## Features
+
+- [Online bookings](https://tablereserve.gr/en/features/online-bookings/): 24/7 booking page, instant confirmation email with calendar entry, Google Wallet pass and one-click cancellation.
+- [Phone bookings](https://tablereserve.gr/en/features/phone-bookings/): staff add phone bookings to the same book.
+- [Fewer no-shows](https://tablereserve.gr/en/features/fewer-no-shows/): automatic guest reminder 2 hours before, web push notification and a waitlist that tells waiting guests when a table opens up.
+- [Floor plan](https://tablereserve.gr/en/features/floor-plan/): optional table plan with automatic table assignment, joined tables for large parties and a live view of free tables.
+- [Guests and analytics](https://tablereserve.gr/en/features/guests-and-analytics/): guest profiles with visit history, notes, allergies and VIP tags; reports on busy hours and days and booking sources.
+- [Google reviews](https://tablereserve.gr/en/features/google-reviews/): automatic thank-you email the morning after the visit with a button to leave a Google review.
+- [Languages](https://tablereserve.gr/en/features/languages/): booking page, emails and dashboard in 8 languages.
+
+## Pages
+
+- [Home (English)](https://tablereserve.gr/en/)
+- [Pricing](https://tablereserve.gr/en/pricing/)
+- [All features](https://tablereserve.gr/en/features/)
+- [Αρχική (Ελληνικά)](https://tablereserve.gr/): Greek home page
+- [Λειτουργίες](https://tablereserve.gr/leitourgies/): Greek feature pages
+- [Τιμές](https://tablereserve.gr/times/): Greek pricing page
+- [WordPress plugin](https://wordpress.org/plugins/tablereserve/)
+
+## Setup
+
+- [Setup guide, PDF (English)](https://tablereserve.gr/guide/TableReserve-setup-guide-EN.pdf): sign-up to first booking in 9 steps.
+- [Οδηγός εγκατάστασης, PDF (Ελληνικά)](https://tablereserve.gr/guide/TableReserve-odigos-egkatastasis-EL.pdf)
+- [Setup video (4 minutes)](https://youtu.be/meDa6bSU_U4)
+
+## Contact
+
+- Email: info@tablereserve.gr
+- Company: AR Akron Services, Athens, Greece (https://www.arakronservices.gr/)
+- [Terms](https://tablereserve.gr/terms/) · [Privacy](https://tablereserve.gr/privacy/)
