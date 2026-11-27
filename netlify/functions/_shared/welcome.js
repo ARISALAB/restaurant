@@ -3,7 +3,7 @@
 const { Resend } = require('resend');
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const VIDEO_URL = 'https://youtu.be/f1gXFAvgUBA';
+const VIDEO_URL = 'https://youtu.be/meDa6bSU_U4';
 const SETUP_URL = 'https://tablereserve.gr/admin?tab=profile';
 const REPLY_TO = process.env.SIGNUP_NOTIFY_EMAIL || 'info@tablereserve.gr';
 
