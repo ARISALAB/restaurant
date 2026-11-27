@@ -5,6 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const VIDEO_URL = 'https://youtu.be/meDa6bSU_U4';
 const SETUP_URL = 'https://tablereserve.gr/admin?tab=profile';
+const PDF_URL = { el: 'https://tablereserve.gr/guide/TableReserve-odigos-egkatastasis-EL.pdf', en: 'https://tablereserve.gr/guide/TableReserve-setup-guide-EN.pdf' };
 const REPLY_TO = process.env.SIGNUP_NOTIFY_EMAIL || 'info@tablereserve.gr';
 
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,6 +22,7 @@ const T = {
     btn: 'Ρύθμιση του μαγαζιού',
     linkLbl: 'Το link κρατήσεών σας:',
     video: 'Δείτε όλο το στήσιμο βήμα βήμα', videoNote: 'βίντεο 4 λεπτών, στα αγγλικά',
+    pdf: 'Προτιμάτε γραπτό οδηγό; Κατεβάστε τον σε PDF', pdfNote: '9 σελίδες, για να τον τυπώσετε',
     help: 'Αν κολλήσετε κάπου, απαντήστε σε αυτό το email. Το διαβάζω εγώ.',
     sign: 'Άρης Αλαμπουρινός'
   },
@@ -35,6 +37,7 @@ const T = {
     btn: 'Set up your restaurant',
     linkLbl: 'Your booking link:',
     video: 'Watch the full setup step by step', videoNote: '4-minute video',
+    pdf: 'Prefer it in writing? Download the PDF guide', pdfNote: '9 pages, ready to print',
     help: 'If you get stuck, just reply to this email. I read every reply myself.',
     sign: 'Aris Alampourinos'
   },
@@ -49,6 +52,7 @@ const T = {
     btn: 'Restaurant einrichten',
     linkLbl: 'Ihr Reservierungslink:',
     video: 'Die ganze Einrichtung Schritt für Schritt ansehen', videoNote: '4-Minuten-Video, auf Englisch',
+    pdf: 'Lieber schriftlich? Anleitung als PDF herunterladen', pdfNote: '9 Seiten zum Ausdrucken, auf Englisch',
     help: 'Wenn Sie nicht weiterkommen, antworten Sie einfach auf diese E-Mail. Ich lese jede Antwort selbst.',
     sign: 'Aris Alampourinos'
   },
@@ -63,6 +67,7 @@ const T = {
     btn: 'Configurer mon restaurant',
     linkLbl: 'Votre lien de réservation :',
     video: 'Voir toute la configuration étape par étape', videoNote: 'vidéo de 4 minutes, en anglais',
+    pdf: 'Vous préférez un guide écrit ? Téléchargez-le en PDF', pdfNote: '9 pages à imprimer, en anglais',
     help: 'Si vous bloquez quelque part, répondez simplement à cet e-mail. Je lis chaque réponse moi-même.',
     sign: 'Aris Alampourinos'
   },
@@ -77,6 +82,7 @@ const T = {
     btn: 'Configura il locale',
     linkLbl: 'Il tuo link di prenotazione:',
     video: 'Guarda tutta la configurazione passo passo', videoNote: 'video di 4 minuti, in inglese',
+    pdf: 'Preferisci una guida scritta? Scaricala in PDF', pdfNote: '9 pagine da stampare, in inglese',
     help: 'Se ti blocchi da qualche parte, rispondi a questa email. Leggo io ogni risposta.',
     sign: 'Aris Alampourinos'
   },
@@ -91,6 +97,7 @@ const T = {
     btn: 'Configurar mi restaurante',
     linkLbl: 'Tu enlace de reservas:',
     video: 'Mira toda la configuración paso a paso', videoNote: 'vídeo de 4 minutos, en inglés',
+    pdf: '¿Prefieres una guía escrita? Descárgala en PDF', pdfNote: '9 páginas para imprimir, en inglés',
     help: 'Si te atascas en algo, responde a este email. Leo cada respuesta yo mismo.',
     sign: 'Aris Alampourinos'
   },
@@ -105,6 +112,7 @@ const T = {
     btn: 'Restoranımı ayarla',
     linkLbl: 'Rezervasyon bağlantınız:',
     video: 'Tüm kurulumu adım adım izleyin', videoNote: '4 dakikalık video, İngilizce',
+    pdf: 'Yazılı rehber mi tercih edersiniz? PDF olarak indirin', pdfNote: 'Yazdırmaya hazır 9 sayfa, İngilizce',
     help: 'Bir yerde takılırsanız bu e-postayı yanıtlamanız yeterli. Her yanıtı kendim okuyorum.',
     sign: 'Aris Alampourinos'
   },
@@ -119,6 +127,7 @@ const T = {
     btn: 'Configurar o restaurante',
     linkLbl: 'O seu link de reservas:',
     video: 'Veja toda a configuração passo a passo', videoNote: 'vídeo de 4 minutos, em inglês',
+    pdf: 'Prefere um guia escrito? Descarregue-o em PDF', pdfNote: '9 páginas para imprimir, em inglês',
     help: 'Se ficar com dúvidas, basta responder a este email. Leio cada resposta pessoalmente.',
     sign: 'Aris Alampourinos'
   }
@@ -133,7 +142,8 @@ function step(n, title, text) {
 }
 
 function buildWelcome({ shopName, slug, lang }) {
-  const t = T[lang] || T.el;
+  lang = T[lang] ? lang : 'el';
+  const t = T[lang];
   const link = slug ? `tablereserve.gr/${slug}` : '';
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:24px 12px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;">
@@ -156,6 +166,9 @@ function buildWelcome({ shopName, slug, lang }) {
         <td style="padding:14px 16px 14px 0;vertical-align:middle;">
           <a href="${VIDEO_URL}" style="color:#0f172a;font-size:15px;font-weight:700;text-decoration:none;">${esc(t.video)}</a>
           <p style="margin:2px 0 0;font-size:13px;color:#64748b;">${esc(t.videoNote)}</p></td></tr>
+        <tr><td colspan="2" style="padding:0 16px 14px;border-top:1px solid #e2e8f0;">
+          <p style="margin:12px 0 0;font-size:14px;"><a href="${lang === 'el' ? PDF_URL.el : PDF_URL.en}" style="color:#2563eb;font-weight:700;text-decoration:none;">${esc(t.pdf)} →</a></p>
+          <p style="margin:2px 0 0;font-size:13px;color:#64748b;">${esc(t.pdfNote)}</p></td></tr>
       </table>
       <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#334155;">${esc(t.help)}</p>
       <p style="margin:0 0 28px;font-size:14px;color:#0f172a;font-weight:700;">${esc(t.sign)}<br><span style="font-weight:400;color:#64748b;">TableReserve</span></p>
