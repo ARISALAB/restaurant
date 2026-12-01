@@ -35,6 +35,7 @@ exports.handler = async (event) => {
   if (b.acceptTerms !== true)                  return json(400, { error: 'terms_required' });
   if (shopName.length > 80)                    return json(400, { error: 'name_too_long' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { error: 'invalid_email' });
+  if (/@tablereserve\.gr$/i.test(email))       return json(400, { error: "invalid_email" });
   if (password.length < 8)                     return json(400, { error: 'weak_password' });
 
   const db = getDb();
