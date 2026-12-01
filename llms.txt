@@ -32,6 +32,12 @@ Key facts:
 - [Τιμές](https://tablereserve.gr/times/): Greek pricing page
 - [WordPress plugin](https://wordpress.org/plugins/tablereserve/)
 
+## Guides (Greek)
+
+- [Οδηγοί για εστιατόρια](https://tablereserve.gr/odigoi/): practical guides for restaurant owners, written by the founder.
+- [No-show στο εστιατόριο: 8 τρόποι να τα μειώσετε](https://tablereserve.gr/odigoi/no-show-estiatorio/): why guests don't show up, what an empty table costs and how to reduce no-shows.
+- [Σύστημα κρατήσεων εστιατορίου: 7 ερωτήσεις πριν διαλέξετε](https://tablereserve.gr/odigoi/systima-kratiseon-estiatoriou/): flat subscription vs per-booking fees, guest data ownership, phone bookings, reminders, languages.
+
 ## Setup
 
 - [Setup guide, PDF (English)](https://tablereserve.gr/guide/TableReserve-setup-guide-EN.pdf): sign-up to first booking in 9 steps.

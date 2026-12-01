@@ -81,6 +81,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tablereserve.gr/odigoi/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tablereserve.gr/odigoi/no-show-estiatorio/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tablereserve.gr/odigoi/systima-kratiseon-estiatoriou/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://tablereserve.gr/times/</loc>
     <lastmod>2026-10-29</lastmod>
     <priority>0.8</priority>

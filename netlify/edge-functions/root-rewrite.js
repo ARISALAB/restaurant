@@ -9,7 +9,7 @@ const PAGES = new Set([
   'admin', 'superadmin', 'partners', 'privacy', 'terms', 'site', 'en', 'de', 'fr', 'it', 'es', 'tr', 'pt',
   'api', 'downloads', 'netlify', 'cancel', 'embed', 'index', 'claim', 'wix',
   // ελληνικές σελίδες του site
-  'leitourgies', 'times'
+  'leitourgies', 'times', 'odigoi'
 ]);
 
 const DB = 'https://reser-dfb9a-default-rtdb.europe-west1.firebasedatabase.app';
