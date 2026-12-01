@@ -31,7 +31,8 @@ const HOLD_MS = 2 * 60 * 1000;          // πόσο μετράει μια «κρ
 const RATE_WINDOW_MS = 10 * 60 * 1000;  // ανά IP: μέχρι RATE_MAX κρατήσεις σε 10 λεπτά
 const RATE_MAX = 6;
 
-const str = (v, max) => (typeof v === 'string' ? v.trim() : '').slice(0, max);
+// Κείμενα από το κοινό: χωρίς < > ώστε να μην μπορούν να γίνουν κώδικας σε καμία οθόνη
+const str = (v, max) => (typeof v === 'string' ? v.replace(/[<>]/g, '').trim() : '').slice(0, max);
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const fromMin = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 

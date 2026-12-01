@@ -4638,7 +4638,7 @@
             const repeatListEl = document.getElementById('repeat-customer-list');
             repeatListEl.innerHTML = repeatEntries.length === 0
                 ? `<div class="no-data">${t('an_no_repeats')}</div>`
-                : repeatEntries.slice(0, 10).map(c => `<div class="repeat-item"><span>${c.name || '-'}</span><span class="rc-count">${c.count}×</span></div>`).join('');
+                : repeatEntries.slice(0, 10).map(c => `<div class="repeat-item"><span>${String(c.name || '-').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]))}</span><span class="rc-count">${c.count}×</span></div>`).join('');
 
             const googleCount = active.filter(r => r.source === 'google').length;
             document.getElementById('an-google-share').innerText = (active.length ? Math.round(googleCount / active.length * 100) : 0) + '%';
@@ -7251,7 +7251,7 @@
                     thumb.innerHTML = `
                         <img src="${trImg(p.data, 300)}" alt="${p.name || ''}" loading="lazy">
                         <button class="photo-del" onclick="deleteGalleryPhoto('${shopId}','${key}')" title="${t('btn_delete')}">✕</button>
-                        ${p.name ? `<div class="photo-label">${p.name}</div>` : ''}
+                        ${p.name ? `<div class="photo-label">${repEsc(p.name)}</div>` : ''}
                     `;
                     grid.appendChild(thumb);
                 });

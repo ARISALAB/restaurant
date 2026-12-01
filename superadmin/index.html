@@ -788,7 +788,7 @@
                         div.innerHTML = `
                             <div class="shop-icon">🏪</div>
                             <div class="shop-info">
-                                <div class="shop-name">${info.displayName || shopId}</div>
+                                <div class="shop-name">${gEsc(info.displayName || shopId)}</div>
                                 <div class="shop-email">${who}${who && uids.length > 1 ? ' · ' : ''}${accounts}</div>
                                 <div class="shop-url">${shopUrl}</div>
                                 <div id="paid-${shopId}" style="font-size:12px;margin-top:4px;">${paidLabel(info)}</div>

@@ -12,7 +12,7 @@ const { notifyWaitlist, phoneKey, notifyShopJoin } = require('./_shared/waitlist
 
 const SUPER_UID = 'cGhWqj5Mtiey6AC8CMpiUZDxAGh1';
 const MAX_PER_DAY = 200;
-const str = (v, max) => (typeof v === 'string' ? v.trim() : '').slice(0, max);
+const str = (v, max) => (typeof v === 'string' ? v.replace(/[<>]/g, '').trim() : '').slice(0, max);
 
 async function rateLimited(db, event) {
   const h = event.headers || {};

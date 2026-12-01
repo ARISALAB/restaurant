@@ -42,5 +42,8 @@ async function cleanupBookingHelpers(db, now) {
   Object.entries(wl).forEach(([shop, dates]) => Object.keys(dates || {}).forEach(d => { if (d < today) upd[`waitlist/${shop}/${d}`] = null; }));
   const rate = (await db.ref('booking_rate').get()).val() || {};
   Object.entries(rate).forEach(([k, v]) => { if (!v || now - (v.start || 0) > 86400000) upd[`booking_rate/${k}`] = null; });
+  // Μετρητές ορίων εγγραφής: καθάρισμα όσων είναι πάνω από 1 ημέρα
+  const ipRates = (await db.ref('rate_limits/signup/ip').get()).val() || {};
+  Object.entries(ipRates).forEach(([k, v]) => { if (!v || now - (v.start || 0) > 86400000) upd[`rate_limits/signup/ip/${k}`] = null; });
   if (Object.keys(upd).length) await db.ref().update(upd);
 }

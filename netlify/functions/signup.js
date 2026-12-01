@@ -6,6 +6,9 @@ const { claimInitial } = require('./_shared/slugs');
 const { json, preflightOk } = require('./_shared/respond');
 const { slugify, sendVerificationEmail, notifyOwner, ADMIN_URL } = require('./_shared/signup');
 const { termsFields, logTerms } = require('./_shared/terms');
+const { limited } = require('./_shared/ratelimit');
+// Όριο εγγραφών: 3 ανά IP την ώρα και 30 συνολικά την ώρα (σταματάει αυτόματα scripts)
+const SIGNUP_LIMIT = { perIp: 3, global: 30, windowMs: 60 * 60 * 1000 };
 const TRIAL_MS = 14 * 24 * 60 * 60 * 1000;
 
 
@@ -19,7 +22,7 @@ exports.handler = async (event) => {
   // Παγίδα για bots: κρυφό πεδίο που οι άνθρωποι δεν βλέπουν
   if (b.website) return json(200, { ok: true });
 
-  const shopName = String(b.shopName || '').trim();
+  const shopName = String(b.shopName || '').replace(/[<>]/g, '').trim();
   const email    = String(b.email || '').trim().toLowerCase();
   const password = String(b.password || '');
   const phone    = String(b.phone || '').trim().slice(0, 30);
@@ -35,6 +38,7 @@ exports.handler = async (event) => {
   if (password.length < 8)                     return json(400, { error: 'weak_password' });
 
   const db = getDb();
+  if (await limited(db, event, 'signup', SIGNUP_LIMIT)) return json(429, { error: 'rate_limited' });
 
   // Μοναδικό ID καταστήματος από το όνομα
   const base = slugify(shopName);

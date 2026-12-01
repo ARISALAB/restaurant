@@ -7,6 +7,8 @@ const { json, preflightOk } = require('./_shared/respond');
 const { slugify, notifyOwner } = require('./_shared/signup');
 const { termsFields, logTerms } = require('./_shared/terms');
 const { sendWelcome } = require('./_shared/welcome');
+const { limited } = require('./_shared/ratelimit');
+const SIGNUP_LIMIT = { perIp: 3, global: 30, windowMs: 60 * 60 * 1000 };
 const TRIAL_MS = 14 * 24 * 60 * 60 * 1000;
 
 
@@ -27,7 +29,7 @@ exports.handler = async (event) => {
 
   let b;
   try { b = JSON.parse(event.body || '{}'); } catch { return json(400, { error: 'bad_json' }); }
-  const shopName = String(b.shopName || '').trim();
+  const shopName = String(b.shopName || '').replace(/[<>]/g, '').trim();
   const phone    = String(b.phone || '').trim().slice(0, 30);
   const type     = String(b.type || '').trim().slice(0, 40);
   const plan     = String(b.plan || '').trim().slice(0, 60);
@@ -38,6 +40,7 @@ exports.handler = async (event) => {
   if (!shopName)             return json(400, { error: 'missing_fields' });
   if (shopName.length > 80)  return json(400, { error: 'name_too_long' });
   if (b.acceptTerms !== true) return json(400, { error: 'terms_required' });
+  if (await limited(db, event, 'signup', SIGNUP_LIMIT)) return json(429, { error: 'rate_limited' });
 
   // Ένας λογαριασμός = ένα κατάστημα
   if ((await db.ref(`users_to_shops/${caller.uid}`).get()).exists())
