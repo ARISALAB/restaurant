@@ -427,6 +427,8 @@
         #launch-card .su-go { display:inline-block; background:#0f172a; color:#fff; border:0; border-radius:10px; padding:12px 20px; font:700 .95rem inherit; cursor:pointer; }
         #launch-card .su-go:hover { background:#1e293b; }
         #launch-card .su-note { margin:10px 0 0; font-size:.84rem; color:#64748b; }
+        .lc-flash { animation: lcFlash 1.8s ease-out 1; }
+        @keyframes lcFlash { 0%,35% { box-shadow:0 0 0 3px #2563eb; } 100% { box-shadow:0 0 0 0 rgba(37,99,235,0); } }
         #launch-card .lc-done { display:none; margin:6px 0 0; color:#166534; font-weight:600; font-size:.92rem; }
         @media (max-width:640px) { .lc-row { grid-template-columns:22px 1fr; } .lc-row button, .lc-row a.lc-act { grid-column:2; justify-self:start; } }
         /* ===== Προεπισκόπηση σελίδας πελατών (κανονικά καταστήματα) ===== */
@@ -4251,7 +4253,16 @@
                 <p class="su-note">${esc(trT('su_note'))}</p>`;
             document.getElementById('su-go').onclick = () => {
                 try { switchAdminTab('profile'); } catch (e) {}
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Πάμε κατευθείαν στο πρώτο πράγμα που λείπει (ωράριο ή φωτογραφίες) και το τονίζουμε
+                const target = document.getElementById(lcMissing[0] === 'hours' ? 'week-hours' : 'logo-zone');
+                const box = target && (target.closest('.card') || target);
+                setTimeout(() => {
+                    if (!box) return;
+                    const nav = document.querySelector('.topnav');
+                    const y = box.getBoundingClientRect().top + window.scrollY - ((nav ? nav.offsetHeight : 64) + 16);
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                    box.classList.remove('lc-flash'); void box.offsetWidth; box.classList.add('lc-flash');
+                }, 120);
             };
             card.style.display = 'block';
         }
@@ -4288,7 +4299,7 @@
                     btn.textContent = trT(st.act === 'how' ? 'lc_how' : 'lc_code');
                     btn.onclick = () => {
                         try { switchAdminTab('profile'); } catch (e) {}
-                        setTimeout(() => { const el = document.getElementById(st.target); const c = el && el.closest('.card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+                        setTimeout(() => { const el = document.getElementById(st.target); const c = el && el.closest('.card'); if (!c) return; const nav = document.querySelector('.topnav'); window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - ((nav ? nav.offsetHeight : 64) + 16), behavior: 'smooth' }); c.classList.remove('lc-flash'); void c.offsetWidth; c.classList.add('lc-flash'); }, 150);
                     };
                 }
                 row.append(cb, txt, btn); rows.appendChild(row);
