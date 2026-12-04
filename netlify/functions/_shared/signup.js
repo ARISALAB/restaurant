@@ -26,65 +26,65 @@ const T = {
   el: {
     subject: 'Επιβεβαιώστε το email σας | TableReserve',
     hello: n => `Καλώς ήρθατε στο TableReserve, ${n}!`,
-    body: 'Πατήστε το κουμπί για να επιβεβαιώσετε το email σας και να ενεργοποιηθεί το κατάστημά σας.',
+    body: 'Το κατάστημά σας είναι ήδη ενεργό. Πατήστε το κουμπί για να επιβεβαιώσετε το email σας, ώστε οι online κρατήσεις να συνεχίσουν χωρίς διακοπή μετά τις πρώτες 7 ημέρες.',
     btn: 'Επιβεβαίωση email',
-    after: 'Μετά την επιβεβαίωση θα μπείτε στον πίνακα διαχείρισης, όπου θα βρείτε το link κρατήσεων του καταστήματός σας.',
+    after: 'Σε αυτό το email θα έρχονται οι ειδοποιήσεις για τις νέες κρατήσεις.',
     ignore: 'Αν δεν δημιουργήσατε εσείς λογαριασμό, αγνοήστε αυτό το email.'
   },
   en: {
     subject: 'Confirm your email | TableReserve',
     hello: n => `Welcome to TableReserve, ${n}!`,
-    body: 'Click the button to confirm your email address and activate your restaurant.',
+    body: 'Your restaurant is already live. Click the button to confirm your email, so online bookings keep running after the first 7 days.',
     btn: 'Confirm email',
-    after: 'Once confirmed, you will land in your dashboard, where you will find your restaurant\'s booking link.',
+    after: 'This is the address where new booking notifications will arrive.',
     ignore: 'If you did not create an account, you can ignore this email.'
   },
   de: {
     subject: 'Bestätigen Sie Ihre E-Mail | TableReserve',
     hello: n => `Willkommen bei TableReserve, ${n}!`,
-    body: 'Klicken Sie auf den Button, um Ihre E-Mail-Adresse zu bestätigen und Ihr Restaurant zu aktivieren.',
+    body: 'Ihr Restaurant ist bereits aktiv. Bestätigen Sie Ihre E-Mail-Adresse, damit Online-Reservierungen nach den ersten 7 Tagen ohne Unterbrechung weiterlaufen.',
     btn: 'E-Mail bestätigen',
-    after: 'Nach der Bestätigung gelangen Sie in Ihr Dashboard, wo Sie den Reservierungslink Ihres Restaurants finden.',
+    after: 'An diese Adresse senden wir die Benachrichtigungen über neue Reservierungen.',
     ignore: 'Wenn Sie kein Konto angelegt haben, können Sie diese E-Mail ignorieren.'
   },
   fr: {
     subject: 'Confirmez votre e-mail | TableReserve',
     hello: n => `Bienvenue sur TableReserve, ${n} !`,
-    body: 'Cliquez sur le bouton pour confirmer votre adresse e-mail et activer votre restaurant.',
+    body: 'Votre restaurant est déjà en ligne. Confirmez votre adresse e-mail pour que les réservations en ligne continuent sans interruption après les 7 premiers jours.',
     btn: "Confirmer l'e-mail",
-    after: 'Une fois la confirmation faite, vous arriverez sur votre tableau de bord, où vous trouverez le lien de réservation de votre restaurant.',
+    after: "C'est à cette adresse que vous recevrez les notifications de nouvelles réservations.",
     ignore: "Si vous n'avez pas créé de compte, ignorez cet e-mail."
   },
   it: {
     subject: 'Conferma la tua email | TableReserve',
     hello: n => `Benvenuto su TableReserve, ${n}!`,
-    body: 'Clicca il pulsante per confermare il tuo indirizzo email e attivare il tuo locale.',
+    body: 'Il tuo locale è già attivo. Conferma il tuo indirizzo email, così le prenotazioni online continueranno senza interruzioni dopo i primi 7 giorni.',
     btn: 'Conferma email',
-    after: 'Dopo la conferma entrerai nella tua dashboard, dove troverai il link di prenotazione del tuo locale.',
+    after: 'A questo indirizzo arriveranno le notifiche delle nuove prenotazioni.',
     ignore: "Se non hai creato tu un account, ignora quest'email."
   },
   es: {
     subject: 'Confirma tu email | TableReserve',
     hello: n => `¡Bienvenido a TableReserve, ${n}!`,
-    body: 'Pulsa el botón para confirmar tu dirección de email y activar tu restaurante.',
+    body: 'Tu restaurante ya está activo. Confirma tu email para que las reservas online sigan sin interrupción después de los primeros 7 días.',
     btn: 'Confirmar email',
-    after: 'Tras confirmarlo entrarás en tu panel, donde encontrarás el enlace de reservas de tu restaurante.',
+    after: 'A esta dirección llegarán los avisos de nuevas reservas.',
     ignore: 'Si no has creado ninguna cuenta, ignora este email.'
   },
   tr: {
     subject: 'E-postanızı doğrulayın | TableReserve',
     hello: n => `TableReserve’e hoş geldiniz, ${n}!`,
-    body: 'E-posta adresinizi doğrulamak ve restoranınızı etkinleştirmek için düğmeye tıklayın.',
+    body: 'Restoranınız zaten yayında. İlk 7 günden sonra online rezervasyonların kesintisiz devam etmesi için e-postanızı doğrulayın.',
     btn: 'E-postayı doğrula',
-    after: 'Doğrulamadan sonra panelinize yönlendirileceksiniz; restoranınızın rezervasyon bağlantısını orada bulabilirsiniz.',
+    after: 'Yeni rezervasyon bildirimleri bu adrese gelecek.',
     ignore: 'Hesap oluşturmadıysanız bu e-postayı dikkate almayın.'
   },
   pt: {
     subject: 'Confirme o seu email | TableReserve',
     hello: n => `Bem-vindo ao TableReserve, ${n}!`,
-    body: 'Clique no botão para confirmar o seu endereço de email e ativar o seu restaurante.',
+    body: 'O seu restaurante já está ativo. Confirme o seu email para que as reservas online continuem sem interrupção depois dos primeiros 7 dias.',
     btn: 'Confirmar email',
-    after: 'Depois de confirmar, entra no seu painel, onde encontra o link de reservas do seu restaurante.',
+    after: 'É para este endereço que vão chegar os avisos de novas reservas.',
     ignore: 'Se não criou nenhuma conta, ignore este email.'
   }
 };

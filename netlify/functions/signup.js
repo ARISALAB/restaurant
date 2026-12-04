@@ -4,7 +4,9 @@ const admin = require('firebase-admin');
 const { getDb } = require('./_shared/firebase');
 const { claimInitial } = require('./_shared/slugs');
 const { json, preflightOk } = require('./_shared/respond');
-const { slugify, sendVerificationEmail, notifyOwner, ADMIN_URL } = require('./_shared/signup');
+const { slugify, notifyOwner, sendVerificationEmail, ADMIN_URL } = require('./_shared/signup');
+const { VERIFY_DAYS_MS } = require('./_shared/verify');
+const { sendWelcome } = require('./_shared/welcome');
 const { termsFields, logTerms } = require('./_shared/terms');
 const { limited } = require('./_shared/ratelimit');
 const { isDisposable, turnstileOk } = require('./_shared/guard');
@@ -33,7 +35,6 @@ exports.handler = async (event) => {
   const tz       = validTz(b.tz) ? b.tz : TZ;   // ζώνη ώρας από τον browser του ιδιοκτήτη
 
   if (!shopName || !email || !password)       return json(400, { error: 'missing_fields' });
-  if (b.acceptTerms !== true)                  return json(400, { error: 'terms_required' });
   if (shopName.length > 80)                    return json(400, { error: 'name_too_long' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { error: 'invalid_email' });
   if (/@tablereserve\.gr$/i.test(email))       return json(400, { error: "invalid_email" });
@@ -65,16 +66,19 @@ exports.handler = async (event) => {
     return json(500, { error: 'create_user_failed' });
   }
 
-  // Εγγραφή στη βάση. Το κατάστημα μένει "pending" μέχρι να επιβεβαιωθεί το email.
+  // Εγγραφή στη βάση. Το κατάστημα ενεργοποιείται αμέσως: ο ιδιοκτήτης μπαίνει κατευθείαν στο admin
+  // και αποδέχεται τους όρους εκεί (accept-terms). Το email επιβεβαιώνεται παράλληλα· αν δεν
+  // επιβεβαιωθεί μέσα σε 7 ημέρες, οι online κρατήσεις μπαίνουν σε παύση (βλ. _shared/verify.js).
   const now = Date.now();
-  const terms = termsFields(event, user.uid, 'signup', now);
+  const terms = b.acceptTerms === true ? termsFields(event, user.uid, 'signup', now) : {};
   try {
     await db.ref().update({
       [`users_to_shops/${user.uid}`]: shopId,
       [`shop_details/${shopId}`]: {
-        displayName: shopName, email, status: 'pending', source: 'signup',
-        createdAt: now, lang, phone, type, plan,
+        displayName: shopName, email, status: 'active', source: 'signup',
+        createdAt: now, activatedAt: now, lang, phone, type, plan,
         paidUntil: now + TRIAL_MS, billingStatus: 'trial',
+        verifyBy: now + VERIFY_DAYS_MS,
         ...terms
       },
       [`shop_profile/${shopId}/info/notificationEmail`]: email,
@@ -87,19 +91,20 @@ exports.handler = async (event) => {
     return json(500, { error: 'db_write_failed' });
   }
 
-  await logTerms(db, shopId, terms).catch(e => console.error('terms log failed', e));
+  if (terms.termsVersion) await logTerms(db, shopId, terms).catch(e => console.error('terms log failed', e));
 
   // Δημόσιο όνομα για το link (tablereserve.gr/<slug>)
   const slug = await claimInitial(db, shopId, shopName);
 
-  // Email επιβεβαίωσης και ειδοποίηση σε σένα. Αν αποτύχει, ο λογαριασμός μένει
-  // και ο χρήστης μπορεί να ζητήσει νέο email από το /admin.
   try {
     const link = await admin.auth().generateEmailVerificationLink(email, { url: ADMIN_URL });
     await sendVerificationEmail({ to: email, shopName, link, lang });
   } catch (e) { console.error('verification email failed', e); }
-  try { await notifyOwner({ shopId, shopName, email, phone, type, plan }); }
+  try { await notifyOwner({ shopId, shopName, email, phone, type, plan, status: 'ενεργό, εγγραφή με email (σε αναμονή επιβεβαίωσης email)' }); }
   catch (e) { console.error('owner notify failed', e); }
+
+  // Email καλωσορίσματος με τα 3 βήματα και το βίντεο οδηγιών, στη γλώσσα της εγγραφής
+  await sendWelcome(db, shopId);
 
   return json(200, { ok: true, shopId, slug });
 };

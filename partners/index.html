@@ -596,10 +596,7 @@ footer li{padding:3px 0}
           <select id="f-type" name="type"><option value="">Επιλέξτε...</option><option>Εστιατόριο</option><option>Ταβέρνα</option><option>Καφέ / Bistro</option><option>Μπαρ</option><option>Άλλο</option></select>
         </div>
       </div>
-      <label for="f-terms" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;line-height:1.5;margin:2px 0 18px;cursor:pointer;color:var(--muted);">
-        <input id="f-terms" type="checkbox" name="acceptTerms" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--accent-t);" required>
-        <span>Αποδέχομαι τους <a href="/terms?lang=el" target="_blank" rel="noopener" style="color:var(--accent-t);">Όρους Χρήσης</a> και την <a href="/privacy?lang=el" target="_blank" rel="noopener" style="color:var(--accent-t);">Πολιτική Απορρήτου</a></span>
-      </label>
+      <p style="font-size:13px;line-height:1.5;margin:2px 0 18px;color:var(--muted);">Στο επόμενο βήμα θα δείτε τους <a href="/terms?lang=el" target="_blank" rel="noopener" style="color:var(--accent-t);">Όρους Χρήσης</a> για αποδοχή. Πώς χειριζόμαστε τα στοιχεία σας: <a href="/privacy?lang=el" target="_blank" rel="noopener" style="color:var(--accent-t);">Πολιτική Απορρήτου</a>.</p>
       <button type="button" id="googleBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Εγγραφή με Google</span></button>
       <p style="font-size:12.5px;color:var(--dim);text-align:center;margin:0 0 18px;">Χωρίς κωδικό και χωρίς email επιβεβαίωσης.</p>
       <div style="display:flex;align-items:center;gap:12px;margin:0 0 20px;color:var(--dim);font-size:13px;"><span style="flex:1;height:1px;background:var(--border2);"></span>ή με email<span style="flex:1;height:1px;background:var(--border2);"></span></div>
@@ -692,12 +689,10 @@ document.getElementById('partnerForm').addEventListener('submit', async function
     plan: f.plan.value,
     website: f.website.value,
     cfToken: (window.trTurnstileToken ? window.trTurnstileToken() : ''),
-    acceptTerms: f.acceptTerms.checked,
     lang: 'el'
   };
   if (!data.shopName || !data.email || !data.password) return showErr('Συμπληρώστε όνομα καταστήματος, email και κωδικό.');
   if (data.password.length < 8) return showErr('Ο κωδικός χρειάζεται τουλάχιστον 8 χαρακτήρες.');
-  if (!data.acceptTerms) return showErr('Χρειάζεται να αποδεχτείτε τους Όρους Χρήσης και την Πολιτική Απορρήτου.');
 
   btn.textContent = 'Δημιουργία...';
   btn.disabled = true;
@@ -717,9 +712,8 @@ document.getElementById('partnerForm').addEventListener('submit', async function
     });
     const out = await res.json().catch(() => ({}));
     if (res.ok) {
-      document.getElementById('doneEmail').textContent = data.email;
-      f.style.display = 'none';
-      document.getElementById('signupDone').style.display = 'block';
+      try { await window.trSignIn(data.email, data.password); } catch (e) {}
+      window.location.href = '/admin?lang=el';
       return;
     }
     showErr(messages[out.error] || 'Κάτι πήγε στραβά. Δοκιμάστε ξανά σε λίγο.');
@@ -733,7 +727,7 @@ document.getElementById('partnerForm').addEventListener('submit', async function
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 const app = initializeApp({
   apiKey: "AIzaSyCEkDMQ2Q3N886s8SyG03p6ZgzwO3N4pX4",
@@ -742,6 +736,7 @@ const app = initializeApp({
   projectId: "reser-dfb9a"
 });
 const auth = getAuth(app);
+window.trSignIn = (e, p) => signInWithEmailAndPassword(auth, e, p);
 const db = getDatabase(app);
 
 // Κουμπιά πακέτων: αν ο χρήστης έχει κατάστημα, πηγαίνει κατευθείαν στην πληρωμή.
@@ -788,7 +783,6 @@ btn.addEventListener('click', async () => {
   err.style.display = 'none';
   const shopName = f.shopName.value.trim();
   if (!shopName) { f.shopName.focus(); return showErr('Γράψτε πρώτα το όνομα του καταστήματος.'); }
-  if (!f.acceptTerms.checked) return showErr('Χρειάζεται να αποδεχτείτε τους Όρους Χρήσης και την Πολιτική Απορρήτου.');
 
   const label = btn.querySelector('span'); const orig = label.textContent;
   btn.disabled = true; label.textContent = 'Σύνδεση με Google...';
@@ -798,7 +792,7 @@ btn.addEventListener('click', async () => {
     const res = await fetch('/.netlify/functions/signup-google', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-      body: JSON.stringify({ shopName, type: f.type.value, phone: f.phone.value.trim(), plan: f.plan.value, acceptTerms: true, lang: 'el', tz: trBrowserTz() })
+      body: JSON.stringify({ shopName, type: f.type.value, phone: f.phone.value.trim(), plan: f.plan.value, lang: 'el', tz: trBrowserTz() })
     });
     const out = await res.json().catch(() => ({}));
     if (res.ok || out.error === 'already_has_shop') { window.location.href = '/admin?lang=el'; return; }

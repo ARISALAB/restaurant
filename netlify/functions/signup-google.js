@@ -39,7 +39,6 @@ exports.handler = async (event) => {
 
   if (!shopName)             return json(400, { error: 'missing_fields' });
   if (shopName.length > 80)  return json(400, { error: 'name_too_long' });
-  if (b.acceptTerms !== true) return json(400, { error: 'terms_required' });
   if (await limited(db, event, 'signup', SIGNUP_LIMIT)) return json(429, { error: 'rate_limited' });
 
   // Ένας λογαριασμός = ένα κατάστημα
@@ -55,7 +54,8 @@ exports.handler = async (event) => {
   if (!shopId) return json(409, { error: 'shop_exists' });
 
   const now = Date.now();
-  const terms = termsFields(event, caller.uid, 'google-signup', now);
+  // Οι όροι γίνονται αποδεκτοί με κουμπί μέσα στο admin (accept-terms). Παλιές σελίδες ίσως στέλνουν ακόμα acceptTerms.
+  const terms = b.acceptTerms === true ? termsFields(event, caller.uid, 'google-signup', now) : {};
   try {
     await db.ref().update({
       [`users_to_shops/${caller.uid}`]: shopId,
@@ -73,7 +73,7 @@ exports.handler = async (event) => {
     return json(500, { error: 'db_write_failed' });
   }
 
-  await logTerms(db, shopId, terms).catch(e => console.error('terms log failed', e));
+  if (terms.termsVersion) await logTerms(db, shopId, terms).catch(e => console.error('terms log failed', e));
 
   // Δημόσιο όνομα για το link (tablereserve.gr/<slug>)
   const slug = await claimInitial(db, shopId, shopName);

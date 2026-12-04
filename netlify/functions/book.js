@@ -12,6 +12,7 @@ const { removeBooked } = require('./_shared/waitlist');
 const { normLang } = require('./_shared/i18n');
 const { checkDraft } = require('./_shared/drafts');
 const { autoPick } = require('./_shared/floor');
+const { emailGateBlocked } = require('./_shared/verify');
 
 // Κάτοψη ενεργή -> η κράτηση μπαίνει μόνη της σε τραπέζι. Αποτυχία εδώ δεν χαλάει την κράτηση.
 async function assignTable(db, shop, bookingId, r) {
@@ -117,6 +118,8 @@ exports.handler = async (event) => {
       isTest = true;
     } else if (details.status === 'pending' || details.status === 'closed' ||
         (details.paidUntil && details.paidUntil < now)) {
+      return json(403, { error: 'shop_inactive' });
+    } else if (await emailGateBlocked(db, shop, details, now)) {
       return json(403, { error: 'shop_inactive' });
     }
 
