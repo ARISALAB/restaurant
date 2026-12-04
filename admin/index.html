@@ -407,6 +407,22 @@
         .src-tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; letter-spacing: .01em; border: 1px solid transparent; line-height: 1.6; }
         .src-tag svg { flex-shrink: 0; }
         .booked-at { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; color: var(--text-muted); }
+        /* ===== Πώς θα έρθουν οι πρώτες κρατήσεις ===== */
+        #launch-card { display:none; background:#fff; border:1px solid #e2e8f0; border-left:4px solid #0f172a; border-radius:12px; padding:20px 22px; margin:0 0 20px; }
+        #launch-card h3 { margin:0 0 6px; font-family:'Sora',sans-serif; font-size:1.08rem; color:#0f172a; display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+        #launch-card h3 small { font:700 .82rem inherit; color:#64748b; white-space:nowrap; }
+        #launch-card .lc-sub { margin:0 0 14px; color:#475569; font-size:.92rem; line-height:1.55; }
+        #launch-card .lc-bar { height:4px; background:#e2e8f0; border-radius:2px; overflow:hidden; margin:0 0 14px; }
+        #launch-card .lc-bar i { display:block; height:100%; background:#16a34a; width:0; transition:width .3s; }
+        .lc-row { display:grid; grid-template-columns:22px 1fr auto; gap:12px; align-items:start; padding:12px 0; border-top:1px solid #f1f5f9; }
+        .lc-row input { width:18px; height:18px; margin:2px 0 0; accent-color:#16a34a; cursor:pointer; }
+        .lc-row b { display:block; font-size:.95rem; color:#0f172a; margin-bottom:2px; }
+        .lc-row span { font-size:.86rem; color:#64748b; line-height:1.5; }
+        .lc-row.done b { color:#16a34a; text-decoration:line-through; text-decoration-color:#86efac; }
+        .lc-row button, .lc-row a.lc-act { border:1px solid #cbd5e1; background:#fff; color:#0f172a; border-radius:8px; padding:7px 12px; font:600 .82rem inherit; cursor:pointer; white-space:nowrap; text-decoration:none; }
+        .lc-row button:hover, .lc-row a.lc-act:hover { border-color:#0f172a; }
+        #launch-card .lc-done { display:none; margin:6px 0 0; color:#166534; font-weight:600; font-size:.92rem; }
+        @media (max-width:640px) { .lc-row { grid-template-columns:22px 1fr; } .lc-row button, .lc-row a.lc-act { grid-column:2; justify-self:start; } }
         /* ===== Προεπισκόπηση σελίδας πελατών (κανονικά καταστήματα) ===== */
         #pv-panel { display:none; position:fixed; right:24px; top:calc(var(--tr-nav-h, 64px) + 18px); bottom:18px; width:360px; z-index:80; flex-direction:column; align-items:center; }
         #pv-panel .pv-head { width:100%; display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
@@ -1326,6 +1342,13 @@
                     <p id="verify-banner-text" style="margin:0 0 10px; line-height:1.5;"></p>
                     <button class="btn-link" id="verify-banner-resend" style="margin-right:14px;"></button>
                     <button class="btn-link" id="verify-banner-check"></button>
+                </div>
+                <div id="launch-card">
+                    <h3><span id="lc-title"></span><small id="lc-prog"></small></h3>
+                    <p class="lc-sub" id="lc-sub"></p>
+                    <div class="lc-bar"><i id="lc-bar"></i></div>
+                    <div id="lc-rows"></div>
+                    <p class="lc-done" id="lc-done"></p>
                 </div>
                 <div id="billing-banner" style="display:none; border-radius:14px; padding:18px 20px; margin:0 0 20px;">
                     <div id="billing-text" style="font-weight:600; margin-bottom:12px;"></div>
@@ -4041,6 +4064,7 @@
             renderBilling(myShop, auth.currentUser).catch(() => {});
             renderVerifyBanner(myShop, auth.currentUser).catch(() => {});
             pvInit(myShop).catch(() => {});
+            lcInit(myShop).catch(() => {});
             renderEmbedCode();
             renderGoogleCard();
             setChipShopName(myShop);
@@ -4195,6 +4219,64 @@
             set('tr-a-terms-t', trT('a_terms'), true); set('tr-a-google-t', trT('a_google'));
             set('tr-a-pass-l', trT('a_pass')); set('tr-a-phone-l', trT('a_phone')); set('tr-a-submit', trT('a_submit'));
             const live = document.querySelector('.dash-live'); if (live) { live.style.color = '#b45309'; const sp = live.querySelector('span'); if (sp) sp.textContent = trT('bar_title'); }
+        }
+
+        // ======= ΠΩΣ ΘΑ ΕΡΘΟΥΝ ΟΙ ΠΡΩΤΕΣ ΚΡΑΤΗΣΕΙΣ =======
+        // 4 βήματα για να μπει το link εκεί που ψάχνουν οι πελάτες. Η πρόοδος μένει στο shop_profile/<id>/launch.
+        Object.entries({"el": {"lc_title": "Πώς θα έρθουν οι πρώτες κρατήσεις", "lc_sub": "Η σελίδα σας είναι έτοιμη, αλλά οι πελάτες θα τη βρουν μόνο αν βάλετε το link εκεί που σας ψάχνουν. Τσεκάρετε κάθε βήμα μόλις το κάνετε.", "lc_prog": "{n} από 4", "lc_ig_t": "Instagram: link στο bio", "lc_ig_d": "Επεξεργασία προφίλ → Σύνδεσμοι → Προσθήκη εξωτερικού συνδέσμου → επικολλήστε το link.", "lc_fb_t": "Facebook: κουμπί «Κράτηση»", "lc_fb_d": "Στη σελίδα σας: Προσθήκη κουμπιού → Κράτηση → επικολλήστε το link.", "lc_g_t": "Google Maps: link κρατήσεων", "lc_g_d": "Στο Google Business Profile → Επεξεργασία προφίλ → Κρατήσεις → επικολλήστε το link. Από εδώ έρχονται οι περισσότερες κρατήσεις.", "lc_site_t": "Το site σας: κουμπί ή φόρμα κράτησης", "lc_site_d": "Βάλτε τη φόρμα ή ένα κουμπί «Κράτηση» στο site σας με τον έτοιμο κώδικα.", "lc_copy": "Αντιγραφή link", "lc_how": "Οδηγίες →", "lc_code": "Κώδικας →", "lc_done": "Τέλεια, το link σας είναι παντού. Οι κρατήσεις θα έρχονται εδώ."}, "en": {"lc_title": "How your first bookings will arrive", "lc_sub": "Your page is ready, but guests will only find it if you put the link where they look for you. Tick each step once it's done.", "lc_prog": "{n} of 4", "lc_ig_t": "Instagram: link in bio", "lc_ig_d": "Edit profile → Links → Add external link → paste the link.", "lc_fb_t": "Facebook: \"Book now\" button", "lc_fb_d": "On your page: Add button → Book now → paste the link.", "lc_g_t": "Google Maps: booking link", "lc_g_d": "In your Google Business Profile → Edit profile → Bookings → paste the link. Most bookings come from here.", "lc_site_t": "Your website: booking button or form", "lc_site_d": "Add the booking form or a \"Book\" button to your site with the ready-made code.", "lc_copy": "Copy link", "lc_how": "How to →", "lc_code": "Code →", "lc_done": "Great, your link is everywhere. Bookings will arrive here."}, "de": {"lc_title": "So kommen Ihre ersten Reservierungen", "lc_sub": "Ihre Seite ist fertig, aber Gäste finden sie nur, wenn der Link dort steht, wo man Sie sucht. Haken Sie jeden Schritt ab, sobald er erledigt ist.", "lc_prog": "{n} von 4", "lc_ig_t": "Instagram: Link in der Bio", "lc_ig_d": "Profil bearbeiten → Links → Externen Link hinzufügen → Link einfügen.", "lc_fb_t": "Facebook: Button „Jetzt buchen“", "lc_fb_d": "Auf Ihrer Seite: Button hinzufügen → Jetzt buchen → Link einfügen.", "lc_g_t": "Google Maps: Reservierungslink", "lc_g_d": "Im Google Unternehmensprofil → Profil bearbeiten → Buchungen → Link einfügen. Von hier kommen die meisten Reservierungen.", "lc_site_t": "Ihre Website: Button oder Formular", "lc_site_d": "Fügen Sie das Formular oder einen „Reservieren“-Button mit dem fertigen Code in Ihre Website ein.", "lc_copy": "Link kopieren", "lc_how": "Anleitung →", "lc_code": "Code →", "lc_done": "Super, Ihr Link ist überall. Reservierungen kommen jetzt hier an."}, "fr": {"lc_title": "Comment arriveront vos premières réservations", "lc_sub": "Votre page est prête, mais vos clients ne la trouveront que si le lien est là où ils vous cherchent. Cochez chaque étape une fois faite.", "lc_prog": "{n} sur 4", "lc_ig_t": "Instagram : lien dans la bio", "lc_ig_d": "Modifier le profil → Liens → Ajouter un lien externe → collez le lien.", "lc_fb_t": "Facebook : bouton « Réserver »", "lc_fb_d": "Sur votre page : Ajouter un bouton → Réserver → collez le lien.", "lc_g_t": "Google Maps : lien de réservation", "lc_g_d": "Dans votre fiche Google Business Profile → Modifier le profil → Réservations → collez le lien. C'est d'ici que viennent la plupart des réservations.", "lc_site_t": "Votre site : bouton ou formulaire", "lc_site_d": "Ajoutez le formulaire ou un bouton « Réserver » à votre site avec le code prêt à l'emploi.", "lc_copy": "Copier le lien", "lc_how": "Comment faire →", "lc_code": "Code →", "lc_done": "Parfait, votre lien est partout. Les réservations arriveront ici."}, "it": {"lc_title": "Come arriveranno le prime prenotazioni", "lc_sub": "La tua pagina è pronta, ma i clienti la troveranno solo se metti il link dove ti cercano. Spunta ogni passo appena fatto.", "lc_prog": "{n} di 4", "lc_ig_t": "Instagram: link nella bio", "lc_ig_d": "Modifica profilo → Link → Aggiungi link esterno → incolla il link.", "lc_fb_t": "Facebook: pulsante «Prenota ora»", "lc_fb_d": "Sulla tua pagina: Aggiungi pulsante → Prenota ora → incolla il link.", "lc_g_t": "Google Maps: link di prenotazione", "lc_g_d": "Nel Profilo dell'attività su Google → Modifica profilo → Prenotazioni → incolla il link. Da qui arriva la maggior parte delle prenotazioni.", "lc_site_t": "Il tuo sito: pulsante o modulo", "lc_site_d": "Aggiungi il modulo o un pulsante «Prenota» al tuo sito con il codice pronto.", "lc_copy": "Copia link", "lc_how": "Come fare →", "lc_code": "Codice →", "lc_done": "Perfetto, il tuo link è ovunque. Le prenotazioni arriveranno qui."}, "es": {"lc_title": "Cómo llegarán tus primeras reservas", "lc_sub": "Tu página está lista, pero los clientes solo la encontrarán si pones el enlace donde te buscan. Marca cada paso cuando lo hagas.", "lc_prog": "{n} de 4", "lc_ig_t": "Instagram: enlace en la bio", "lc_ig_d": "Editar perfil → Enlaces → Añadir enlace externo → pega el enlace.", "lc_fb_t": "Facebook: botón «Reservar»", "lc_fb_d": "En tu página: Añadir botón → Reservar → pega el enlace.", "lc_g_t": "Google Maps: enlace de reservas", "lc_g_d": "En tu Perfil de Empresa de Google → Editar perfil → Reservas → pega el enlace. De aquí llegan la mayoría de las reservas.", "lc_site_t": "Tu web: botón o formulario", "lc_site_d": "Añade el formulario o un botón «Reservar» a tu web con el código listo.", "lc_copy": "Copiar enlace", "lc_how": "Cómo hacerlo →", "lc_code": "Código →", "lc_done": "Perfecto, tu enlace está en todas partes. Las reservas llegarán aquí."}, "pt": {"lc_title": "Como vão chegar as primeiras reservas", "lc_sub": "A sua página está pronta, mas os clientes só a encontram se puser o link onde o procuram. Marque cada passo quando o fizer.", "lc_prog": "{n} de 4", "lc_ig_t": "Instagram: link na bio", "lc_ig_d": "Editar perfil → Links → Adicionar link externo → cole o link.", "lc_fb_t": "Facebook: botão «Reservar»", "lc_fb_d": "Na sua página: Adicionar botão → Reservar → cole o link.", "lc_g_t": "Google Maps: link de reservas", "lc_g_d": "No Perfil da Empresa no Google → Editar perfil → Reservas → cole o link. É daqui que chega a maioria das reservas.", "lc_site_t": "O seu site: botão ou formulário", "lc_site_d": "Adicione o formulário ou um botão «Reservar» ao seu site com o código pronto.", "lc_copy": "Copiar link", "lc_how": "Como fazer →", "lc_code": "Código →", "lc_done": "Perfeito, o seu link está em todo o lado. As reservas vão chegar aqui."}, "tr": {"lc_title": "İlk rezervasyonlarınız nasıl gelecek", "lc_sub": "Sayfanız hazır, ancak müşteriler onu ancak bağlantıyı sizi aradıkları yerlere koyarsanız bulur. Her adımı yaptıkça işaretleyin.", "lc_prog": "{n} / 4", "lc_ig_t": "Instagram: biyografide bağlantı", "lc_ig_d": "Profili düzenle → Bağlantılar → Harici bağlantı ekle → bağlantıyı yapıştırın.", "lc_fb_t": "Facebook: \"Rezervasyon yap\" düğmesi", "lc_fb_d": "Sayfanızda: Düğme ekle → Rezervasyon yap → bağlantıyı yapıştırın.", "lc_g_t": "Google Haritalar: rezervasyon bağlantısı", "lc_g_d": "Google İşletme Profili → Profili düzenle → Rezervasyonlar → bağlantıyı yapıştırın. Rezervasyonların çoğu buradan gelir.", "lc_site_t": "Web siteniz: düğme veya form", "lc_site_d": "Hazır kodla sitenize rezervasyon formunu veya \"Rezervasyon\" düğmesini ekleyin.", "lc_copy": "Bağlantıyı kopyala", "lc_how": "Nasıl yapılır →", "lc_code": "Kod →", "lc_done": "Harika, bağlantınız her yerde. Rezervasyonlar buraya gelecek."}}).forEach(([l, v]) => { if (TRT[l]) Object.assign(TRT[l], v); });
+        const LC_STEPS = [
+            { k: 'ig', src: 'instagram', act: 'copy' },
+            { k: 'fb', src: 'facebook', act: 'copy' },
+            { k: 'g', src: 'google', act: 'how', target: 'btn-copy-g' },
+            { k: 'site', act: 'code', target: 'embed-code' }
+        ];
+        let lcState = {}, lcShop = null;
+        function lcRender() {
+            const card = document.getElementById('launch-card');
+            const n = LC_STEPS.filter(s => lcState[s.k]).length;
+            if (n === LC_STEPS.length && lcState._seenDone) { card.style.display = 'none'; return; }
+            document.getElementById('lc-title').textContent = trT('lc_title');
+            document.getElementById('lc-sub').textContent = trT('lc_sub');
+            document.getElementById('lc-prog').textContent = trT('lc_prog').replace('{n}', n);
+            document.getElementById('lc-bar').style.width = (n / LC_STEPS.length * 100) + '%';
+            const rows = document.getElementById('lc-rows'); rows.innerHTML = '';
+            LC_STEPS.forEach(st => {
+                const row = document.createElement('div'); row.className = 'lc-row' + (lcState[st.k] ? ' done' : '');
+                const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!lcState[st.k];
+                cb.setAttribute('aria-label', trT('lc_' + st.k + '_t'));
+                cb.onchange = async () => {
+                    lcState[st.k] = cb.checked;
+                    try { await set(ref(db, `shop_profile/${lcShop}/launch/${st.k}`), cb.checked ? Date.now() : null); } catch (e) {}
+                    lcRender();
+                };
+                const txt = document.createElement('div');
+                const b = document.createElement('b'); b.textContent = trT('lc_' + st.k + '_t');
+                const sp = document.createElement('span'); sp.textContent = trT('lc_' + st.k + '_d');
+                txt.append(b, sp);
+                const btn = document.createElement('button'); btn.type = 'button';
+                if (st.act === 'copy') {
+                    btn.textContent = trT('lc_copy');
+                    btn.onclick = async () => { try { await navigator.clipboard.writeText(publicUrl() + '?src=' + st.src); showToast(t('copied'), 'success'); } catch (e) {} };
+                } else {
+                    btn.textContent = trT(st.act === 'how' ? 'lc_how' : 'lc_code');
+                    btn.onclick = () => {
+                        try { switchAdminTab('profile'); } catch (e) {}
+                        setTimeout(() => { const el = document.getElementById(st.target); const c = el && el.closest('.card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+                    };
+                }
+                row.append(cb, txt, btn); rows.appendChild(row);
+            });
+            const done = document.getElementById('lc-done');
+            done.textContent = trT('lc_done'); done.style.display = n === LC_STEPS.length ? 'block' : 'none';
+            card.style.display = 'block';
+            // Όταν ολοκληρωθούν και τα 4, η κάρτα φεύγει από την επόμενη είσοδο
+            if (n === LC_STEPS.length && !lcState._seenDone) set(ref(db, `shop_profile/${lcShop}/launch/_seenDone`), Date.now()).catch(() => {});
+        }
+        async function lcInit(shopId) {
+            if (TR_TRIAL) return;
+            lcShop = shopId;
+            try { lcState = (await get(ref(db, `shop_profile/${shopId}/launch`))).val() || {}; } catch (e) { lcState = {}; }
+            lcRender();
         }
 
         // ======= ΠΡΟΕΠΙΣΚΟΠΗΣΗ ΣΕΛΙΔΑΣ ΠΕΛΑΤΩΝ (κανονικά καταστήματα) =======
