@@ -407,6 +407,20 @@
         .src-tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; letter-spacing: .01em; border: 1px solid transparent; line-height: 1.6; }
         .src-tag svg { flex-shrink: 0; }
         .booked-at { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; color: var(--text-muted); }
+        /* ===== Προεπισκόπηση σελίδας πελατών (κανονικά καταστήματα) ===== */
+        #pv-panel { display:none; position:fixed; right:24px; top:calc(var(--tr-nav-h, 64px) + 18px); bottom:18px; width:360px; z-index:80; flex-direction:column; align-items:center; }
+        #pv-panel .pv-head { width:100%; display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+        #pv-panel .pv-head span { font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#64748b; }
+        #pv-panel .pv-head button { border:0; background:none; color:#64748b; font:600 .8rem inherit; cursor:pointer; padding:4px 0; }
+        #pv-panel .pv-head button:hover { color:#0f172a; }
+        #pv-panel a { margin-top:8px; font-size:.82rem; color:#2563eb; font-weight:600; text-decoration:none; }
+        body.pv-wide #page-admin { margin-right:400px; }
+        #pv-fab { display:none; position:fixed; right:16px; bottom:16px; z-index:85; border:0; border-radius:999px; background:#0f172a; color:#fff; font:600 .9rem inherit; padding:12px 18px; box-shadow:0 10px 30px rgba(15,23,42,.3); cursor:pointer; }
+        #pv-full { display:none; position:fixed; inset:0; z-index:1000; background:#fff; flex-direction:column; }
+        #pv-full .top { display:flex; align-items:center; gap:10px; padding:10px 12px; background:#0f172a; color:#fff; font-size:.85rem; }
+        #pv-full .top span { flex:1; }
+        #pv-full .top button { background:#fff; color:#0f172a; border:0; border-radius:999px; padding:7px 14px; font:700 .85rem inherit; cursor:pointer; }
+        #pv-full iframe { flex:1; width:100%; border:0; }
         /* ===== Δοκιμαστική λειτουργία (προσχέδιο) ===== */
         .tr-badge { font-size:.66rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0; }
         .tr-badge.test { background:#fef3c7; color:#92400e; border-color:#fde68a; }
@@ -1222,6 +1236,9 @@
     <!-- ===== ΔΟΚΙΜΑΣΤΙΚΗ ΛΕΙΤΟΥΡΓΙΑ (προσχέδιο) ===== -->
     <div id="tr-bar"><div class="in"><div class="tx"><b id="tr-bar-title"></b><span id="tr-bar-days"></span><span id="tr-bar-sub"></span></div><button type="button" id="tr-bar-btn"></button></div></div>
     <div id="tr-tabs"><div class="seg"><button type="button" class="on" id="tr-tab-admin"></button><button type="button" id="tr-tab-cust"></button></div></div>
+    <div id="pv-panel"><div class="pv-head"><span id="pv-lbl"></span><button type="button" id="pv-hide"></button></div><div class="tr-phone"><iframe id="pv-frame" title="Booking page preview"></iframe></div><a id="pv-open" href="#" target="_blank" rel="noopener"></a></div>
+    <button type="button" id="pv-fab"></button>
+    <div id="pv-full"><div class="top"><span id="pv-full-lbl"></span><button type="button" id="pv-full-close"></button></div><iframe id="pv-full-frame" title="Booking page preview"></iframe></div>
     <div id="tr-panel"><div class="lbl" id="tr-panel-lbl"></div><div class="tr-phone"><iframe id="tr-panel-frame" title="Booking page"></iframe></div><a id="tr-panel-open" href="#" target="_blank" rel="noopener"></a></div>
     <div id="tr-cust"><div class="top"><span id="tr-cust-txt"></span><button type="button" id="tr-cust-back"></button></div><div id="tr-arrived"></div><iframe id="tr-cust-frame" title="Booking page"></iframe></div>
 
@@ -3750,6 +3767,8 @@
             toast.className = 'toast ' + type;
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 3000);
+
+            if (type === 'success' && typeof pvRefresh === 'function') pvRefresh();
         }
 
         // ======= ADMIN =======
@@ -4017,6 +4036,7 @@
             migrateShopPhotos(myShop);
             renderBilling(myShop, auth.currentUser).catch(() => {});
             renderVerifyBanner(myShop, auth.currentUser).catch(() => {});
+            pvInit(myShop).catch(() => {});
             renderEmbedCode();
             renderGoogleCard();
             setChipShopName(myShop);
@@ -4171,6 +4191,56 @@
             set('tr-a-terms-t', trT('a_terms'), true); set('tr-a-google-t', trT('a_google'));
             set('tr-a-pass-l', trT('a_pass')); set('tr-a-phone-l', trT('a_phone')); set('tr-a-submit', trT('a_submit'));
             const live = document.querySelector('.dash-live'); if (live) { live.style.color = '#b45309'; const sp = live.querySelector('span'); if (sp) sp.textContent = trT('bar_title'); }
+        }
+
+        // ======= ΠΡΟΕΠΙΣΚΟΠΗΣΗ ΣΕΛΙΔΑΣ ΠΕΛΑΤΩΝ (κανονικά καταστήματα) =======
+        // Υπολογιστής: κινητό δίπλα στο admin. Κινητό: κουμπί που ανοίγει τη σελίδα σε πλήρη οθόνη.
+        // Ανανεώνεται μόνο του μετά από κάθε αποθήκευση (κάθε πράσινο μήνυμα επιτυχίας).
+        Object.entries({"el": {"pv_btn": "📱 Πώς σε βλέπουν οι πελάτες", "pv_hide": "Απόκρυψη", "pv_close": "← Πίσω στο admin"}, "en": {"pv_btn": "📱 What your guests see", "pv_hide": "Hide", "pv_close": "← Back to admin"}, "de": {"pv_btn": "📱 So sehen Ihre Gäste die Seite", "pv_hide": "Ausblenden", "pv_close": "← Zurück zum Admin"}, "fr": {"pv_btn": "📱 Ce que voient vos clients", "pv_hide": "Masquer", "pv_close": "← Retour à l'admin"}, "it": {"pv_btn": "📱 Cosa vedono i tuoi clienti", "pv_hide": "Nascondi", "pv_close": "← Torna all'admin"}, "es": {"pv_btn": "📱 Lo que ven tus clientes", "pv_hide": "Ocultar", "pv_close": "← Volver al admin"}, "pt": {"pv_btn": "📱 O que os seus clientes veem", "pv_hide": "Ocultar", "pv_close": "← Voltar ao admin"}, "tr": {"pv_btn": "📱 Müşterileriniz ne görüyor", "pv_hide": "Gizle", "pv_close": "← Admin'e dön"}}).forEach(([l, v]) => { if (TRT[l]) Object.assign(TRT[l], v); });
+        let pvUrl = null, pvTimer = null;
+        const pvPrefHidden = () => { try { return localStorage.getItem('tr_pv_hidden') === '1'; } catch (e) { return false; } };
+        function pvLayout() {
+            if (!pvUrl) return;
+            const wide = window.innerWidth >= 1280;
+            const showPanel = wide && !pvPrefHidden();
+            document.body.classList.toggle('pv-wide', showPanel);
+            document.getElementById('pv-panel').style.display = showPanel ? 'flex' : 'none';
+            document.getElementById('pv-fab').style.display = showPanel ? 'none' : 'block';
+            const nav = document.querySelector('.topnav'); if (nav) document.documentElement.style.setProperty('--tr-nav-h', nav.offsetHeight + 'px');
+            const f = document.getElementById('pv-frame');
+            if (showPanel && f.dataset.src !== pvUrl) { f.dataset.src = pvUrl; f.src = pvUrl; }
+        }
+        function pvTexts() {
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('pv-lbl', trT('panel_lbl')); set('pv-open', trT('panel_open')); set('pv-hide', trT('pv_hide'));
+            set('pv-fab', trT('pv_btn')); set('pv-full-lbl', trT('panel_lbl')); set('pv-full-close', trT('pv_close'));
+        }
+        function pvRefresh() {
+            if (!pvUrl) return;
+            clearTimeout(pvTimer);
+            pvTimer = setTimeout(() => {
+                ['pv-frame', 'pv-full-frame'].forEach(id => { const f = document.getElementById(id); if (f && f.dataset.src) { f.src = pvUrl + '&r=' + Date.now(); } });
+            }, 900);
+        }
+        async function pvInit(shopId) {
+            if (TR_TRIAL) return;
+            let slug = null;
+            try { slug = (await get(ref(db, `shop_details/${shopId}/slug`))).val(); } catch (e) {}
+            const base = slug ? '/' + encodeURIComponent(slug) + '?' : '/?shop=' + encodeURIComponent(shopId) + '&';
+            pvUrl = base + 'inadmin=1&lang=' + currentLang;
+            document.getElementById('pv-open').href = slug ? '/' + slug : '/?shop=' + shopId;
+            pvTexts();
+            document.getElementById('pv-hide').onclick = () => { try { localStorage.setItem('tr_pv_hidden', '1'); } catch (e) {} pvLayout(); };
+            document.getElementById('pv-fab').onclick = () => {
+                try { localStorage.removeItem('tr_pv_hidden'); } catch (e) {}
+                if (window.innerWidth >= 1280) { pvLayout(); return; }
+                const f = document.getElementById('pv-full-frame');
+                if (f.dataset.src !== pvUrl) { f.dataset.src = pvUrl; f.src = pvUrl; }
+                document.getElementById('pv-full').style.display = 'flex';
+            };
+            document.getElementById('pv-full-close').onclick = () => { document.getElementById('pv-full').style.display = 'none'; };
+            window.addEventListener('resize', pvLayout);
+            pvLayout();
         }
         function trLayout() {
             const wide = window.innerWidth >= 1100;
