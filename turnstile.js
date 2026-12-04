@@ -1,6 +1,6 @@
 // Cloudflare Turnstile για τη φόρμα εγγραφής.
 // Βάλε εδώ το Site Key από το Cloudflare. Όσο είναι κενό, η φόρμα δουλεύει χωρίς έλεγχο.
-var TR_TURNSTILE_SITEKEY = '';
+var TR_TURNSTILE_SITEKEY = '0x4AAAAAAGfZflRBnUPJoE5X';
 
 (function () {
   var token = '';
