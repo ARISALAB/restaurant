@@ -421,6 +421,12 @@
         .lc-row.done b { color:#16a34a; text-decoration:line-through; text-decoration-color:#86efac; }
         .lc-row button, .lc-row a.lc-act { border:1px solid #cbd5e1; background:#fff; color:#0f172a; border-radius:8px; padding:7px 12px; font:600 .82rem inherit; cursor:pointer; white-space:nowrap; text-decoration:none; }
         .lc-row button:hover, .lc-row a.lc-act:hover { border-color:#0f172a; }
+        #launch-card .su-list { margin:0 0 16px; padding:0; list-style:none; display:grid; gap:6px; }
+        #launch-card .su-list li { font-size:.93rem; color:#0f172a; padding-left:22px; position:relative; }
+        #launch-card .su-list li:before { content:''; position:absolute; left:2px; top:.45em; width:10px; height:10px; border:2px solid #94a3b8; border-radius:2px; }
+        #launch-card .su-go { display:inline-block; background:#0f172a; color:#fff; border:0; border-radius:10px; padding:12px 20px; font:700 .95rem inherit; cursor:pointer; }
+        #launch-card .su-go:hover { background:#1e293b; }
+        #launch-card .su-note { margin:10px 0 0; font-size:.84rem; color:#64748b; }
         #launch-card .lc-done { display:none; margin:6px 0 0; color:#166534; font-weight:600; font-size:.92rem; }
         @media (max-width:640px) { .lc-row { grid-template-columns:22px 1fr; } .lc-row button, .lc-row a.lc-act { grid-column:2; justify-self:start; } }
         /* ===== Προεπισκόπηση σελίδας πελατών (κανονικά καταστήματα) ===== */
@@ -3796,6 +3802,7 @@
             setTimeout(() => toast.classList.remove('show'), 3000);
 
             if (type === 'success' && typeof pvRefresh === 'function') pvRefresh();
+            if (type === 'success') { try { if (lcShop) { clearTimeout(window._lcT); window._lcT = setTimeout(() => lcInit(lcShop).catch(() => {}), 1200); } } catch (e) {} }
         }
 
         // ======= ADMIN =======
@@ -4230,9 +4237,29 @@
             { k: 'g', src: 'google', act: 'how', target: 'btn-copy-g' },
             { k: 'site', act: 'code', target: 'embed-code' }
         ];
+        Object.entries({"el": {"su_title": "Ξεκινήστε: φτιάξτε το προφίλ του μαγαζιού σας", "su_sub": "Πριν μοιραστείτε το link, οι πελάτες πρέπει να βλέπουν πότε είστε ανοιχτά και πώς είναι το μαγαζί. Λείπουν:", "su_hours": "Ωράριο: ποιες μέρες και ώρες δέχεστε κρατήσεις", "su_photos": "Φωτογραφίες: λογότυπο ή φωτογραφία εξωφύλλου", "su_btn": "Φτιάξτε το προφίλ →", "su_note": "Θα βλέπετε ζωντανά πώς φαίνεται η σελίδα σας στο κινητό των πελατών."}, "en": {"su_title": "Get started: set up your restaurant's profile", "su_sub": "Before you share your link, guests need to see when you're open and what your place looks like. Missing:", "su_hours": "Opening hours: the days and times you take bookings", "su_photos": "Photos: your logo or a cover photo", "su_btn": "Set up the profile →", "su_note": "You'll see live how your page looks on your guests' phones."}, "de": {"su_title": "Los geht's: Richten Sie das Profil Ihres Restaurants ein", "su_sub": "Bevor Sie Ihren Link teilen, sollten Gäste sehen, wann Sie geöffnet haben und wie Ihr Lokal aussieht. Es fehlen:", "su_hours": "Öffnungszeiten: an welchen Tagen und zu welchen Zeiten Sie Reservierungen annehmen", "su_photos": "Fotos: Ihr Logo oder ein Titelbild", "su_btn": "Profil einrichten →", "su_note": "Sie sehen live, wie Ihre Seite auf dem Handy Ihrer Gäste aussieht."}, "fr": {"su_title": "Pour commencer : créez le profil de votre établissement", "su_sub": "Avant de partager votre lien, vos clients doivent voir quand vous êtes ouvert et à quoi ressemble votre établissement. Il manque :", "su_hours": "Horaires : les jours et heures où vous acceptez des réservations", "su_photos": "Photos : votre logo ou une photo de couverture", "su_btn": "Créer le profil →", "su_note": "Vous verrez en direct à quoi ressemble votre page sur le téléphone de vos clients."}, "it": {"su_title": "Per iniziare: crea il profilo del tuo locale", "su_sub": "Prima di condividere il link, i clienti devono vedere quando sei aperto e com'è il locale. Mancano:", "su_hours": "Orari: i giorni e le ore in cui accetti prenotazioni", "su_photos": "Foto: il logo o una foto di copertina", "su_btn": "Crea il profilo →", "su_note": "Vedrai in tempo reale come appare la tua pagina sul telefono dei clienti."}, "es": {"su_title": "Para empezar: crea el perfil de tu restaurante", "su_sub": "Antes de compartir tu enlace, los clientes tienen que ver cuándo abres y cómo es tu local. Falta:", "su_hours": "Horario: los días y horas en que aceptas reservas", "su_photos": "Fotos: tu logo o una foto de portada", "su_btn": "Crear el perfil →", "su_note": "Verás en directo cómo se ve tu página en el móvil de tus clientes."}, "pt": {"su_title": "Para começar: crie o perfil do seu restaurante", "su_sub": "Antes de partilhar o link, os clientes têm de ver quando está aberto e como é o espaço. Falta:", "su_hours": "Horário: os dias e horas em que aceita reservas", "su_photos": "Fotos: o seu logótipo ou uma foto de capa", "su_btn": "Criar o perfil →", "su_note": "Vai ver ao vivo como fica a sua página no telemóvel dos clientes."}, "tr": {"su_title": "Başlayın: restoranınızın profilini oluşturun", "su_sub": "Bağlantınızı paylaşmadan önce müşterilerin ne zaman açık olduğunuzu ve mekânınızı görmesi gerekir. Eksik olanlar:", "su_hours": "Çalışma saatleri: rezervasyon aldığınız günler ve saatler", "su_photos": "Fotoğraflar: logonuz veya bir kapak fotoğrafı", "su_btn": "Profili oluşturun →", "su_note": "Sayfanızın müşterilerin telefonunda nasıl göründüğünü canlı olarak göreceksiniz."}}).forEach(([l, v]) => { if (TRT[l]) Object.assign(TRT[l], v); });
+        let lcMissing = [];
         let lcState = {}, lcShop = null;
+        // Φάση 1: λείπει ωράριο ή φωτογραφία → μία κάρτα που οδηγεί στο Προφίλ
+        function lcRenderSetup() {
+            const card = document.getElementById('launch-card');
+            const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+            card.innerHTML = `<h3><span>${esc(trT('su_title'))}</span></h3>
+                <p class="lc-sub">${esc(trT('su_sub'))}</p>
+                <ul class="su-list">${lcMissing.map(k => `<li>${esc(trT('su_' + k))}</li>`).join('')}</ul>
+                <button type="button" class="su-go" id="su-go">${esc(trT('su_btn'))}</button>
+                <p class="su-note">${esc(trT('su_note'))}</p>`;
+            document.getElementById('su-go').onclick = () => {
+                try { switchAdminTab('profile'); } catch (e) {}
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+            card.style.display = 'block';
+        }
+        const LC_HTML = '<h3><span id="lc-title"></span><small id="lc-prog"></small></h3><p class="lc-sub" id="lc-sub"></p><div class="lc-bar"><i id="lc-bar"></i></div><div id="lc-rows"></div><p class="lc-done" id="lc-done"></p>';
         function lcRender() {
             const card = document.getElementById('launch-card');
+            if (lcMissing.length) { lcRenderSetup(); return; }
+            if (!document.getElementById('lc-rows')) card.innerHTML = LC_HTML;
             const n = LC_STEPS.filter(s => lcState[s.k]).length;
             if (n === LC_STEPS.length && lcState._seenDone) { card.style.display = 'none'; return; }
             document.getElementById('lc-title').textContent = trT('lc_title');
@@ -4275,7 +4302,12 @@
         async function lcInit(shopId) {
             if (TR_TRIAL) return;
             lcShop = shopId;
-            try { lcState = (await get(ref(db, `shop_profile/${shopId}/launch`))).val() || {}; } catch (e) { lcState = {}; }
+            let prof = {};
+            try { prof = (await get(ref(db, `shop_profile/${shopId}`))).val() || {}; } catch (e) {}
+            lcState = prof.launch || {};
+            lcMissing = [];
+            if (!(prof.info && prof.info.hoursWeek)) lcMissing.push('hours');
+            if (!prof.coverPhoto && !prof.logoPhoto) lcMissing.push('photos');
             lcRender();
         }
 
