@@ -415,6 +415,10 @@
         #pv-panel .pv-head button:hover { color:#0f172a; }
         #pv-panel a { margin-top:8px; font-size:.82rem; color:#2563eb; font-weight:600; text-decoration:none; }
         body.pv-wide #page-admin { margin-right:400px; }
+        .pv-note { width:100%; box-sizing:border-box; font-size:.8rem; line-height:1.4; color:#475569; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:10px; padding:8px 10px; margin:0 0 10px; }
+        .pv-note.dirty { color:#7c2d12; background:#fff7ed; border-color:#fdba74; font-weight:600; }
+        #pv-full .pv-note { border-radius:0; margin:0; border-left:0; border-right:0; }
+
         #pv-fab { display:none; position:fixed; right:16px; bottom:16px; z-index:85; border:0; border-radius:999px; background:#0f172a; color:#fff; font:600 .9rem inherit; padding:12px 18px; box-shadow:0 10px 30px rgba(15,23,42,.3); cursor:pointer; }
         #pv-full { display:none; position:fixed; inset:0; z-index:1000; background:#fff; flex-direction:column; }
         #pv-full .top { display:flex; align-items:center; gap:10px; padding:10px 12px; background:#0f172a; color:#fff; font-size:.85rem; }
@@ -1236,9 +1240,9 @@
     <!-- ===== ΔΟΚΙΜΑΣΤΙΚΗ ΛΕΙΤΟΥΡΓΙΑ (προσχέδιο) ===== -->
     <div id="tr-bar"><div class="in"><div class="tx"><b id="tr-bar-title"></b><span id="tr-bar-days"></span><span id="tr-bar-sub"></span></div><button type="button" id="tr-bar-btn"></button></div></div>
     <div id="tr-tabs"><div class="seg"><button type="button" class="on" id="tr-tab-admin"></button><button type="button" id="tr-tab-cust"></button></div></div>
-    <div id="pv-panel"><div class="pv-head"><span id="pv-lbl"></span><button type="button" id="pv-hide"></button></div><div class="tr-phone"><iframe id="pv-frame" title="Booking page preview"></iframe></div><a id="pv-open" href="#" target="_blank" rel="noopener"></a></div>
+    <div id="pv-panel"><div class="pv-head"><span id="pv-lbl"></span><button type="button" id="pv-hide"></button></div><div class="pv-note" id="pv-note"></div><div class="tr-phone"><iframe id="pv-frame" title="Booking page preview"></iframe></div><a id="pv-open" href="#" target="_blank" rel="noopener"></a></div>
     <button type="button" id="pv-fab"></button>
-    <div id="pv-full"><div class="top"><span id="pv-full-lbl"></span><button type="button" id="pv-full-close"></button></div><iframe id="pv-full-frame" title="Booking page preview"></iframe></div>
+    <div id="pv-full"><div class="top"><span id="pv-full-lbl"></span><button type="button" id="pv-full-close"></button></div><div class="pv-note" id="pv-full-note"></div><iframe id="pv-full-frame" title="Booking page preview"></iframe></div>
     <div id="tr-panel"><div class="lbl" id="tr-panel-lbl"></div><div class="tr-phone"><iframe id="tr-panel-frame" title="Booking page"></iframe></div><a id="tr-panel-open" href="#" target="_blank" rel="noopener"></a></div>
     <div id="tr-cust"><div class="top"><span id="tr-cust-txt"></span><button type="button" id="tr-cust-back"></button></div><div id="tr-arrived"></div><iframe id="tr-cust-frame" title="Booking page"></iframe></div>
 
@@ -4197,6 +4201,26 @@
         // Υπολογιστής: κινητό δίπλα στο admin. Κινητό: κουμπί που ανοίγει τη σελίδα σε πλήρη οθόνη.
         // Ανανεώνεται μόνο του μετά από κάθε αποθήκευση (κάθε πράσινο μήνυμα επιτυχίας).
         Object.entries({"el": {"pv_btn": "📱 Πώς σε βλέπουν οι πελάτες", "pv_hide": "Απόκρυψη", "pv_close": "← Πίσω στο admin"}, "en": {"pv_btn": "📱 What your guests see", "pv_hide": "Hide", "pv_close": "← Back to admin"}, "de": {"pv_btn": "📱 So sehen Ihre Gäste die Seite", "pv_hide": "Ausblenden", "pv_close": "← Zurück zum Admin"}, "fr": {"pv_btn": "📱 Ce que voient vos clients", "pv_hide": "Masquer", "pv_close": "← Retour à l'admin"}, "it": {"pv_btn": "📱 Cosa vedono i tuoi clienti", "pv_hide": "Nascondi", "pv_close": "← Torna all'admin"}, "es": {"pv_btn": "📱 Lo que ven tus clientes", "pv_hide": "Ocultar", "pv_close": "← Volver al admin"}, "pt": {"pv_btn": "📱 O que os seus clientes veem", "pv_hide": "Ocultar", "pv_close": "← Voltar ao admin"}, "tr": {"pv_btn": "📱 Müşterileriniz ne görüyor", "pv_hide": "Gizle", "pv_close": "← Admin'e dön"}}).forEach(([l, v]) => { if (TRT[l]) Object.assign(TRT[l], v); });
+        Object.entries({"el": {"pv_note": "Οι αλλαγές φαίνονται εδώ αμέσως. Οι πελάτες τις βλέπουν όταν πατήσετε «Αποθήκευση».", "pv_dirty": "Μη αποθηκευμένες αλλαγές: πατήστε «Αποθήκευση» για να γίνουν online."}, "en": {"pv_note": "Changes show here right away. Guests see them once you press \"Save\".", "pv_dirty": "Unsaved changes: press \"Save\" to put them online."}, "de": {"pv_note": "Änderungen erscheinen hier sofort. Ihre Gäste sehen sie, sobald Sie auf „Speichern“ klicken.", "pv_dirty": "Nicht gespeicherte Änderungen: Klicken Sie auf „Speichern“, damit sie online gehen."}, "fr": {"pv_note": "Les modifications s'affichent ici tout de suite. Vos clients les voient quand vous cliquez sur « Enregistrer ».", "pv_dirty": "Modifications non enregistrées : cliquez sur « Enregistrer » pour les mettre en ligne."}, "it": {"pv_note": "Le modifiche appaiono qui subito. I clienti le vedono quando premi «Salva».", "pv_dirty": "Modifiche non salvate: premi «Salva» per metterle online."}, "es": {"pv_note": "Los cambios se ven aquí al instante. Tus clientes los ven cuando pulsas «Guardar».", "pv_dirty": "Cambios sin guardar: pulsa «Guardar» para publicarlos."}, "pt": {"pv_note": "As alterações aparecem aqui de imediato. Os clientes veem-nas quando carregar em «Guardar».", "pv_dirty": "Alterações por guardar: carregue em «Guardar» para as pôr online."}, "tr": {"pv_note": "Değişiklikler burada hemen görünür. Müşterileriniz \"Kaydet\"e bastığınızda görür.", "pv_dirty": "Kaydedilmemiş değişiklikler: yayınlamak için \"Kaydet\"e basın."}}).forEach(([l, v]) => { if (TRT[l]) Object.assign(TRT[l], v); });
+        let pvDirty = false, pvSendT = null;
+        function pvNote() {
+            ['pv-note', 'pv-full-note'].forEach(id => { const e = document.getElementById(id); if (!e) return; e.textContent = trT(pvDirty ? 'pv_dirty' : 'pv_note'); e.classList.toggle('dirty', pvDirty); });
+        }
+        // Στέλνει στη σελίδα πελατών (μέσα στο κινητό) τα στοιχεία όπως είναι τώρα στη φόρμα, πριν αποθηκευτούν
+        function pvDraft() {
+            const v = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+            return { type: 'tr-preview', info: { tagline: v('prof-tagline'), description: v('prof-description'), address: v('prof-address'), phone: v('prof-phone') },
+                hoursWeek: (typeof weekHours !== 'undefined' && weekHours) ? weekHours : null, coverPos: (typeof trCoverPos !== 'undefined' && trCoverPos) || null };
+        }
+        function pvSend() {
+            if (!pvUrl) return;
+            const msg = pvDraft();
+            ['pv-frame', 'pv-full-frame'].forEach(id => { const f = document.getElementById(id); try { if (f && f.dataset.src && f.contentWindow) f.contentWindow.postMessage(msg, location.origin); } catch (e) {} });
+        }
+        function pvChanged() { pvDirty = true; pvNote(); clearTimeout(pvSendT); pvSendT = setTimeout(pvSend, 200); }
+        document.addEventListener('input', e => { if (e.target && e.target.id && e.target.id.indexOf('prof-') === 0) pvChanged(); });
+        document.addEventListener('change', e => { if (e.target && e.target.closest && e.target.closest('#week-hours')) pvChanged(); });
+        document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('#week-hours .wh-add, #week-hours .wh-del, #btn-copy-mon')) pvChanged(); });
         let pvUrl = null, pvTimer = null;
         const pvPrefHidden = () => { try { return localStorage.getItem('tr_pv_hidden') === '1'; } catch (e) { return false; } };
         function pvLayout() {
@@ -4214,9 +4238,11 @@
             const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
             set('pv-lbl', trT('panel_lbl')); set('pv-open', trT('panel_open')); set('pv-hide', trT('pv_hide'));
             set('pv-fab', trT('pv_btn')); set('pv-full-lbl', trT('panel_lbl')); set('pv-full-close', trT('pv_close'));
+            pvNote();
         }
         function pvRefresh() {
             if (!pvUrl) return;
+            pvDirty = false; pvNote();
             clearTimeout(pvTimer);
             pvTimer = setTimeout(() => {
                 ['pv-frame', 'pv-full-frame'].forEach(id => { const f = document.getElementById(id); if (f && f.dataset.src) { f.src = pvUrl + '&r=' + Date.now(); } });
@@ -4239,6 +4265,7 @@
                 document.getElementById('pv-full').style.display = 'flex';
             };
             document.getElementById('pv-full-close').onclick = () => { document.getElementById('pv-full').style.display = 'none'; };
+            ['pv-frame', 'pv-full-frame'].forEach(id => document.getElementById(id).addEventListener('load', () => { if (pvDirty) setTimeout(pvSend, 300); }));
             window.addEventListener('resize', pvLayout);
             pvLayout();
         }

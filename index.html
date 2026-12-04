@@ -2184,6 +2184,29 @@
             return u.replace('/upload/', `/upload/f_auto,q_auto,c_limit,w_${w}/`);
         }
 
+        // Μέσα στο admin (πλαίσιο κινητού): ο ιδιοκτήτης βλέπει αμέσως όσα γράφει, πριν πατήσει Αποθήκευση.
+        // Δέχεται μηνύματα μόνο από την ίδια διεύθυνση (tablereserve.gr) και μόνο όταν η σελίδα είναι μέσα στο admin.
+        if (trInAdmin) window.addEventListener('message', (e) => {
+            if (e.origin !== location.origin || !e.data || e.data.type !== 'tr-preview') return;
+            const info = e.data.info || {};
+            const txt = (id, val, disp, inner) => {
+                const el = document.getElementById(id); if (!el) return;
+                const target = inner ? el.querySelector(inner) : el;
+                if (val) { target.innerText = val; el.style.display = disp; } else el.style.display = 'none';
+            };
+            txt('client-tagline', info.tagline, 'block');
+            txt('client-description', info.description, 'block');
+            txt('client-address', info.address, 'inline-flex', 'span');
+            const ph = document.getElementById('client-phone-pub'), pl = document.getElementById('client-phone-link');
+            if (ph && pl) { if (info.phone) { pl.innerText = info.phone; pl.href = 'tel:' + info.phone; ph.style.display = 'inline-flex'; } else ph.style.display = 'none'; }
+            if (e.data.hoursWeek && typeof whNormalize === 'function') {
+                shopHoursWeek = whNormalize(e.data.hoursWeek);
+                const ch = document.getElementById('client-hours');
+                if (ch) { ch.querySelector('span').innerText = whText(shopHoursWeek, currentLang); ch.style.display = 'inline-flex'; }
+            }
+            if (typeof e.data.coverPos === 'string' && /^\d{1,3}% \d{1,3}%$/.test(e.data.coverPos)) document.getElementById('client-cover-img').style.objectPosition = e.data.coverPos;
+        });
+
         function loadClientShopProfile(shopId) {
             // Διαβάζουμε μόνο τα δημόσια πεδία (το email ειδοποιήσεων μένει ιδιωτικό)
             const P = f => get(ref(db, `shop_profile/${shopId}/${f}`)).then(x => x.val()).catch(() => null);
