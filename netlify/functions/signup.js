@@ -106,5 +106,10 @@ exports.handler = async (event) => {
   // Email καλωσορίσματος με τα 3 βήματα και το βίντεο οδηγιών, στη γλώσσα της εγγραφής
   await sendWelcome(db, shopId);
 
-  return json(200, { ok: true, shopId, slug });
+  // Token για αυτόματη σύνδεση στη σελίδα εγγραφής, ώστε να μπει κατευθείαν στο admin του μαγαζιού
+  let loginToken = null;
+  try { loginToken = await admin.auth().createCustomToken(user.uid); }
+  catch (e) { console.error('custom token failed', e); }
+
+  return json(200, { ok: true, shopId, slug, loginToken });
 };

@@ -716,8 +716,14 @@ document.getElementById('partnerForm').addEventListener('submit', async function
     });
     const out = await res.json().catch(() => ({}));
     if (res.ok) {
-      try { await window.trSignIn(data.email, data.password); } catch (e) {}
-      window.location.href = '/admin?lang=tr';
+      try {
+        if (out.loginToken) await window.trSignInToken(out.loginToken);
+        else await window.trSignIn(data.email, data.password);
+        window.location.href = '/admin?lang=tr';
+      } catch (e) {
+        console.error('auto sign-in failed', e);
+        showErr("Hesabınız oluşturuldu ancak otomatik giriş tamamlanmadı. Lütfen aşağıdan \"Giriş yap\"ı kullanın." + ' (' + (e && (e.code || e.message)) + ')');
+      }
       return;
     }
     showErr(messages[out.error] || 'Bir şeyler ters gitti. Lütfen birazdan tekrar deneyin.');
@@ -731,7 +737,7 @@ document.getElementById('partnerForm').addEventListener('submit', async function
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, signInWithEmailAndPassword, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 const app = initializeApp({
   apiKey: "AIzaSyCEkDMQ2Q3N886s8SyG03p6ZgzwO3N4pX4",
@@ -741,6 +747,7 @@ const app = initializeApp({
 });
 const auth = getAuth(app);
 window.trSignIn = (e, p) => signInWithEmailAndPassword(auth, e, p);
+window.trSignInToken = (t) => signInWithCustomToken(auth, t);
 const db = getDatabase(app);
 
 // Κουμπιά πακέτων: αν ο χρήστης έχει κατάστημα, πηγαίνει κατευθείαν στην πληρωμή.
