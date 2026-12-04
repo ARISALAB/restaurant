@@ -676,7 +676,7 @@
             appId: "1:326928829934:web:f4c60a81f66f97ca2112ff"
         };
 
-        const SUPER_ADMIN_EMAIL = "aris@admin.com";
+        const SUPER_ADMIN_UID = "cGhWqj5Mtiey6AC8CMpiUZDxAGh1";
         const SHOP_BASE_URL = "https://tablereserve.gr/";
 
         const app = initializeApp(firebaseConfig);
@@ -694,7 +694,7 @@
 
         // Auth state
         onAuthStateChanged(auth, (user) => {
-            if (user && user.email === SUPER_ADMIN_EMAIL) {
+            if (user && user.uid === SUPER_ADMIN_UID) {
                 // Αυτός ο browser είναι του superadmin: οι επισκέψεις του στα προσχέδια δεν μετρούν ως ιδιοκτήτη
                 try { localStorage.setItem('tr_sa', '1'); } catch (e) {}
                 document.getElementById('login-section').style.display = 'none';
@@ -884,13 +884,19 @@
         // Delete shop
         window.deleteShop = async (shopId) => {
             const uids = (window._shopUids && window._shopUids[shopId]) || [];
-            if (!confirm(`Διαγραφή καταστήματος "${shopId}";\nΑυτό θα διαγράψει και τα δεδομένα στη Firebase` + (uids.length > 1 ? ` και τους ${uids.length} λογαριασμούς σύνδεσης.` : '.'))) return;
+            if (!confirm(`Οριστική διαγραφή καταστήματος "${shopId}";\nΣβήνονται οι κρατήσεις, το προφίλ, το link και ` + (uids.length > 1 ? `οι ${uids.length} λογαριασμοί σύνδεσης.` : 'ο λογαριασμός σύνδεσης.') + '\nΔεν αναιρείται.')) return;
             try {
-                for (const uid of uids) await remove(ref(db, `users_to_shops/${uid}`));
-                await remove(ref(db, `shop_details/${shopId}`));
-                showToast(`🗑️ Κατάστημα "${shopId}" διαγράφηκε.`, 'success');
+                const token = await auth.currentUser.getIdToken();
+                const res = await fetch('/.netlify/functions/admin-delete-shop', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ shopId })
+                });
+                const out = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(out.error || res.status);
+                showToast(`🗑️ Κατάστημα "${shopId}" διαγράφηκε (λογαριασμοί: ${out.usersDeleted || 0}).`, 'success');
             } catch(e) {
-                showToast('Σφάλμα κατά τη διαγραφή.', 'error');
+                showToast('Σφάλμα κατά τη διαγραφή: ' + e.message, 'error');
             }
         };
 

@@ -569,6 +569,7 @@ footer li{padding:3px 0}
     <form id="partnerForm" novalidate>
       <input type="hidden" name="plan" id="selectedPlan" value="">
       <div style="position:absolute;left:-9999px;" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <div id="tsBox"></div>
       <div class="plan-chip" id="planChip" style="display:none;margin-bottom:20px;padding:10px 16px;border-radius:10px;background:rgba(37,99,235,.1);border:0.5px solid rgba(37,99,235,.3);color:var(--accent-t);font-size:13px;font-weight:500;">
         ✓ Selected plan: <span id="planChipText"></span>
         <a href="#pricing" style="color:var(--muted);text-decoration:underline;margin-left:8px;font-weight:400;">change</a>
@@ -674,6 +675,7 @@ document.getElementById('partnerForm').addEventListener('submit', async function
     password: f.password.value,
     plan: f.plan.value,
     website: f.website.value,
+    cfToken: (window.trTurnstileToken ? window.trTurnstileToken() : ''),
     acceptTerms: f.acceptTerms.checked,
     lang: 'en'
   };
@@ -684,6 +686,8 @@ document.getElementById('partnerForm').addEventListener('submit', async function
   btn.textContent = 'Creating...';
   btn.disabled = true;
   const messages = {
+    disposable_email: "This looks like a temporary email. Please use your restaurant's regular email.",
+    captcha_failed: "The security check didn't complete. Wait a few seconds and try again.",
     email_in_use: 'An account with this email already exists. Please log in instead.',
     rate_limited: 'Too many sign-ups from this connection. Please try again in an hour or email info@tablereserve.gr.',
     invalid_email: 'That email address is not valid.',
@@ -792,5 +796,6 @@ btn.addEventListener('click', async () => {
 });
 </script>
 
+<script src="/turnstile.js" defer></script>
 </body>
 </html>

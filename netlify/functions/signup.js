@@ -7,6 +7,7 @@ const { json, preflightOk } = require('./_shared/respond');
 const { slugify, sendVerificationEmail, notifyOwner, ADMIN_URL } = require('./_shared/signup');
 const { termsFields, logTerms } = require('./_shared/terms');
 const { limited } = require('./_shared/ratelimit');
+const { isDisposable, turnstileOk } = require('./_shared/guard');
 // Όριο εγγραφών: 3 ανά IP την ώρα και 30 συνολικά την ώρα (σταματάει αυτόματα scripts)
 const SIGNUP_LIMIT = { perIp: 3, global: 30, windowMs: 60 * 60 * 1000 };
 const TRIAL_MS = 14 * 24 * 60 * 60 * 1000;
@@ -37,9 +38,11 @@ exports.handler = async (event) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { error: 'invalid_email' });
   if (/@tablereserve\.gr$/i.test(email))       return json(400, { error: "invalid_email" });
   if (password.length < 8)                     return json(400, { error: 'weak_password' });
+  if (isDisposable(email))                     return json(400, { error: 'disposable_email' });
 
   const db = getDb();
   if (await limited(db, event, 'signup', SIGNUP_LIMIT)) return json(429, { error: 'rate_limited' });
+  if (!(await turnstileOk(b.cfToken, event)))  return json(400, { error: 'captcha_failed' });
 
   // Μοναδικό ID καταστήματος από το όνομα
   const base = slugify(shopName);

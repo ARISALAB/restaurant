@@ -585,6 +585,7 @@ footer li{padding:3px 0}
     <form id="partnerForm" novalidate>
       <input type="hidden" name="plan" id="selectedPlan" value="">
       <div style="position:absolute;left:-9999px;" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <div id="tsBox"></div>
       <div class="plan-chip" id="planChip" style="display:none;margin-bottom:18px;padding:10px 14px;border-radius:6px;background:rgba(37,99,235,.1);border:1px solid var(--accent-t);color:var(--accent-t);font-size:14px;font-weight:500;">
         Επιλεγμένο πακέτο: <span id="planChipText"></span>
         <a href="#pricing" style="color:var(--muted);text-decoration:underline;margin-left:8px;font-weight:400;">αλλαγή</a>
@@ -690,6 +691,7 @@ document.getElementById('partnerForm').addEventListener('submit', async function
     password: f.password.value,
     plan: f.plan.value,
     website: f.website.value,
+    cfToken: (window.trTurnstileToken ? window.trTurnstileToken() : ''),
     acceptTerms: f.acceptTerms.checked,
     lang: 'el'
   };
@@ -700,6 +702,8 @@ document.getElementById('partnerForm').addEventListener('submit', async function
   btn.textContent = 'Δημιουργία...';
   btn.disabled = true;
   const messages = {
+    disposable_email: "Αυτό το email είναι προσωρινό. Χρησιμοποιήστε το κανονικό email του καταστήματος.",
+    captcha_failed: "Δεν ολοκληρώθηκε ο έλεγχος ασφαλείας. Περιμένετε λίγα δευτερόλεπτα και δοκιμάστε ξανά.",
     email_in_use: 'Υπάρχει ήδη λογαριασμός με αυτό το email. Συνδεθείτε από τη σελίδα Σύνδεσης.',
     rate_limited: 'Πολλές εγγραφές από αυτή τη σύνδεση. Δοκιμάστε ξανά σε μία ώρα ή γράψτε μας στο info@tablereserve.gr.',
     invalid_email: 'Το email δεν είναι έγκυρο.',
@@ -809,5 +813,6 @@ btn.addEventListener('click', async () => {
 </script>
 
 
+<script src="/turnstile.js" defer></script>
 </body>
 </html>

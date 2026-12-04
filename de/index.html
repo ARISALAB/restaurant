@@ -594,6 +594,7 @@ footer li{padding:3px 0}
     <form id="partnerForm" novalidate>
       <input type="hidden" name="plan" id="selectedPlan" value="">
       <div style="position:absolute;left:-9999px;" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <div id="tsBox"></div>
       <div class="plan-chip" id="planChip" style="display:none;margin-bottom:20px;padding:10px 16px;border-radius:10px;background:rgba(37,99,235,.1);border:0.5px solid rgba(37,99,235,.3);color:var(--accent);font-size:13px;font-weight:500;">
         ✓ Gewähltes Paket: <span id="planChipText"></span>
         <a href="#pricing" style="color:var(--muted);text-decoration:underline;margin-left:8px;font-weight:400;">ändern</a>
@@ -694,6 +695,7 @@ document.getElementById('partnerForm').addEventListener('submit', async function
     password: f.password.value,
     plan: f.plan.value,
     website: f.website.value,
+    cfToken: (window.trTurnstileToken ? window.trTurnstileToken() : ''),
     acceptTerms: f.acceptTerms.checked,
     lang: 'de'
   };
@@ -704,6 +706,8 @@ document.getElementById('partnerForm').addEventListener('submit', async function
   btn.textContent = 'Wird angelegt...';
   btn.disabled = true;
   const messages = {
+    disposable_email: "Das sieht nach einer Wegwerf-E-Mail aus. Bitte verwenden Sie die reguläre E-Mail Ihres Restaurants.",
+    captcha_failed: "Die Sicherheitsprüfung wurde nicht abgeschlossen. Warten Sie einige Sekunden und versuchen Sie es erneut.",
     email_in_use: 'Für diese E-Mail gibt es bereits ein Konto. Bitte melden Sie sich an.',
     rate_limited: 'Zu viele Registrierungen von dieser Verbindung. Bitte versuchen Sie es in einer Stunde erneut oder schreiben Sie an info@tablereserve.gr.',
     invalid_email: 'Diese E-Mail-Adresse ist ungültig.',
@@ -812,5 +816,6 @@ btn.addEventListener('click', async () => {
 });
 </script>
 
+<script src="/turnstile.js" defer></script>
 </body>
 </html>

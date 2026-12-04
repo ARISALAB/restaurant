@@ -1759,7 +1759,6 @@
             projectId: "reser-dfb9a",
         };
 
-        const SUPER_ADMIN_EMAIL = "aris@admin.com";
         const API = "/.netlify/functions";
 
         const app  = initializeApp(firebaseConfig);
@@ -3834,10 +3833,25 @@
 
         // ======= ΣΥΝΔΡΟΜΗ =======
         const PLANS = ['quarter', 'half', 'year'].map(key => ({ key }));
+        // Όταν ο ιδιοκτήτης γυρίσει από την πληρωμή στο Wix (άλλη καρτέλα), ξαναελέγχουμε τη συνδρομή
+        window.addEventListener('focus', () => { const a = renderBilling._args; if (a) renderBilling(a[0], a[1]).catch(() => {}); });
         async function renderBilling(shopId, user) {
             const box = document.getElementById('billing-banner');
             if (TR_TRIAL) { box.style.display = 'none'; return; }
-            const d = (await get(ref(db, `shop_details/${shopId}`))).val() || {};
+            let d = (await get(ref(db, `shop_details/${shopId}`))).val() || {};
+            // Κατάστημα από το Wix: ρωτάμε αμέσως το Wix, ώστε μια αγορά εκεί να φαίνεται χωρίς αναμονή
+            if (d.wixInstanceId && user) {
+                renderBilling._args = [shopId, user];
+                if (Date.now() - (renderBilling._at || 0) > 60000) {
+                    renderBilling._at = Date.now();
+                    try {
+                        const tk = await user.getIdToken();
+                        const r = await fetch('/.netlify/functions/wix-refresh', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tk } });
+                        const o = await r.json().catch(() => ({}));
+                        if (o.changed) d = (await get(ref(db, `shop_details/${shopId}`))).val() || {};
+                    } catch (e) {}
+                }
+            }
             if (!d.paidUntil) { box.style.display = 'none'; return; }
             const daysLeft = Math.ceil((d.paidUntil - Date.now()) / 86400000);
             const dateStr = new Date(d.paidUntil).toLocaleDateString(trLocale());
