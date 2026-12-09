@@ -10,5 +10,7 @@
   schedule = "*/15 * * * *"
 [functions."wix-sync"]
   schedule = "@daily"
+[functions."gbp-sync"]
+  schedule = "@daily"
 [functions."setup-nudge"]
   schedule = "@hourly"
