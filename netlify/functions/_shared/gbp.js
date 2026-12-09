@@ -212,7 +212,7 @@ function phoneOf(loc) {
 async function toCloudinary(url, shop, kind) {
   const u = String(url).replace(/=[swh]\d+[^/]*$/, '') + '=s1600';
   const body = new URLSearchParams({ file: u, upload_preset: CLD_PRESET, tags: ['tablereserve', shop, kind, 'google'].join(',') });
-  const r = await fetch(`https://api.cloudinary.com/v1_1/${CLD_CLOUD}/image/upload`, { method: 'POST', body });
+  const r = await fetch(`https://api.cloudinary.com/v1_1/${CLD_CLOUD}/image/upload`, { method: 'POST', body, signal: AbortSignal.timeout(6000) });
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d.secure_url) throw new Error('cloudinary ' + ((d.error && d.error.message) || r.status));
   return d.secure_url;
@@ -265,21 +265,20 @@ async function importLocation(db, shop, at, { account, location, mode = 'fill', 
   const cat = m => (m.locationAssociation && m.locationAssociation.category) || '';
   const used = new Set();
   const take = (cats) => { const m = media.find(x => cats.includes(cat(x)) && !used.has(x.name)); if (m) used.add(m.name); return m; };
-  try {
-    if (!prof.logoPhoto) { const m = take(['LOGO', 'PROFILE']); if (m) { upd[`shop_profile/${shop}/logoPhoto`] = await toCloudinary(m.googleUrl, shop, 'logo'); photos++; } }
-    if (!prof.coverPhoto) { const m = take(['COVER']) || take(['EXTERIOR', 'INTERIOR', 'AT_WORK', 'ADDITIONAL']); if (m) { upd[`shop_profile/${shop}/coverPhoto`] = await toCloudinary(m.googleUrl, shop, 'cover'); photos++; } }
-    if (!prof.gallery) {
-      const pool = media.filter(x => !used.has(x.name) && ['FOOD_AND_DRINK', 'INTERIOR', 'EXTERIOR', 'MENU', 'AT_WORK', 'ADDITIONAL', 'TEAMS', 'COMMON_AREA', 'ROOMS'].includes(cat(x))).slice(0, 6);
-      let i = 0;
-      for (const m of pool) {
-        try {
-          const url = await toCloudinary(m.googleUrl, shop, 'gallery');
-          upd[`shop_profile/${shop}/gallery/${Date.now()}_g${i++}`] = { data: url, name: '', uploadedAt: Date.now(), source: 'google' };
-          photos++;
-        } catch (e) { console.warn('[gbp] gallery', e.message); }
-      }
-    }
-  } catch (e) { console.warn('[gbp] photos', e.message); }
+  // Όλα τα ανεβάσματα παράλληλα, για να τελειώνει η εισαγωγή μέσα στο όριο χρόνου του Netlify
+  const jobs = [];
+  if (!prof.logoPhoto) { const m = take(['LOGO', 'PROFILE']); if (m) jobs.push({ key: `shop_profile/${shop}/logoPhoto`, url: m.googleUrl, kind: 'logo' }); }
+  if (!prof.coverPhoto) { const m = take(['COVER']) || take(['EXTERIOR', 'INTERIOR', 'AT_WORK', 'ADDITIONAL']); if (m) jobs.push({ key: `shop_profile/${shop}/coverPhoto`, url: m.googleUrl, kind: 'cover' }); }
+  if (!prof.gallery) {
+    media.filter(x => !used.has(x.name) && ['FOOD_AND_DRINK', 'INTERIOR', 'EXTERIOR', 'MENU', 'AT_WORK', 'ADDITIONAL', 'TEAMS', 'COMMON_AREA', 'ROOMS'].includes(cat(x)))
+      .slice(0, 6).forEach((m, i) => jobs.push({ key: `shop_profile/${shop}/gallery/${Date.now()}_g${i}`, url: m.googleUrl, kind: 'gallery' }));
+  }
+  const done = await Promise.allSettled(jobs.map(j => toCloudinary(j.url, shop, j.kind)));
+  done.forEach((r, i) => {
+    if (r.status !== 'fulfilled') { console.warn('[gbp] photo', jobs[i].kind, r.reason && r.reason.message); return; }
+    upd[jobs[i].key] = jobs[i].kind === 'gallery' ? { data: r.value, name: '', uploadedAt: Date.now(), source: 'google' } : r.value;
+    photos++;
+  });
   if (photos) got.push('photos');
 
   // Κουμπί «Κράτηση» στη Google
@@ -295,6 +294,7 @@ async function importLocation(db, shop, at, { account, location, mode = 'fill', 
   upd[`gbp/${shop}/placeId`] = placeId || null;
   upd[`gbp/${shop}/importedAt`] = Date.now();
   upd[`gbp/${shop}/choices`] = null;
+  upd[`gbp/${shop}/wantLink`] = null;
   upd[`gbp/${shop}/last`] = { address: address || null, phone: phone || null, hoursKey: weekKey(week) || null };
   upd[`gbp/${shop}/result`] = { got, photos, link: linkResult, linkError, at: Date.now() };
   if (linkResult) upd[`gbp/${shop}/linkSet`] = Date.now();

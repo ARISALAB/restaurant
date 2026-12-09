@@ -71,7 +71,7 @@ exports.handler = async (event) => {
     if (action === 'pick') {
       const choice = (Array.isArray(g.choices) ? g.choices : []).find(c => c.location === b.location);
       if (!choice) return json(400, { error: 'bad_location' });
-      const r = await G.importLocation(db, shop, at, { account: choice.account, location: choice.location, mode: 'fill', link: b.link !== false, bookingUri: G.bookingUri(shop, det) });
+      const r = await G.importLocation(db, shop, at, { account: choice.account, location: choice.location, mode: 'fill', link: typeof b.link === 'boolean' ? b.link : g.wantLink === true, bookingUri: G.bookingUri(shop, det) });
       return json(200, { ok: true, ...r });
     }
     if (!g.location) return json(409, { error: 'no_location' });

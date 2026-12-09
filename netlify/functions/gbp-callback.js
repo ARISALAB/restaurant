@@ -40,7 +40,7 @@ exports.handler = async (event) => {
   if (locs.length > 1) {
     // Αν το ίδιο μαγαζί ήταν ήδη συνδεδεμένο, το κρατάμε χωρίς να ρωτήσουμε ξανά
     const same = old.location && locs.find(l => l.location === old.location);
-    if (!same) { await db.ref(`gbp/${shop}/choices`).set(locs.slice(0, 50)); return back('pick'); }
+    if (!same) { await db.ref(`gbp/${shop}`).update({ choices: locs.slice(0, 50), wantLink: !!st.link }); return back('pick'); }
     locs = [same];
   }
 

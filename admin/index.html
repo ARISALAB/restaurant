@@ -4304,7 +4304,7 @@
                 card.querySelectorAll('.gb-pick').forEach(b => b.onclick = async () => {
                     const c = s.choices[+b.dataset.i];
                     gbFlash = { kind: 'working' }; s.choices = null; gbRender();
-                    try { await gbCall({ action: 'pick', location: c.location, link: true }); await gbLoad('done'); loadShopProfile(currentAdminShop); lcInit(currentAdminShop).catch(() => {}); if (typeof pvRefresh === 'function') pvRefresh(); }
+                    try { await gbCall({ action: 'pick', location: c.location }); await gbLoad('done'); loadShopProfile(currentAdminShop); lcInit(currentAdminShop).catch(() => {}); if (typeof pvRefresh === 'function') pvRefresh(); }
                     catch (e) { await gbLoad('error'); }
                 });
             } else if (s.connected) {
