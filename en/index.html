@@ -205,6 +205,11 @@ section{padding:96px 0}
 .step:last-child{border-right:none}
 .step .n{width:32px;height:32px;border-radius:50%;background:rgba(37,99,235,.14);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--accent-t);margin-bottom:16px}
 .step p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.gdata{margin-top:28px;padding:26px 30px;border:0.5px solid var(--border2);border-radius:18px;background:var(--card)}
+.gdata h3{margin:0 0 10px}
+.gdata p,.gdata li{font-size:13.5px;color:var(--muted);line-height:1.7}
+.gdata ul{margin:8px 0 0 18px}
+.gdata a{color:var(--accent-t)}
 
 /* Τιμές */
 #pricing{background:var(--bg2);border-top:0.5px solid var(--border2);border-bottom:0.5px solid var(--border2)}
@@ -508,6 +513,16 @@ footer li{padding:3px 0}
    <div class="step"><div class="n">01</div><h3>Sign up</h3><p>Restaurant name, email and password, or your Google account. No card required.</p></div>
    <div class="step"><div class="n">02</div><h3>Connect your Google Business Profile</h3><p>One click brings over your address, phone, opening hours and photos from Google. You only add your tables and, if you like, your floor plan.</p></div>
    <div class="step"><div class="n">03</div><h3>Share your link</h3><p>If you want, the “Book” button is added to your Google Maps profile automatically. Put tablereserve.gr/your-restaurant on Instagram and your website too.</p></div>
+  </div>
+  <div class="gdata" id="google-data">
+   <h3>How TableReserve uses your Google data</h3>
+   <p>TableReserve is a table reservation system for restaurants, operated by AR Akron Services (Athens, Greece). Connecting a Google Business Profile is optional. When a restaurant owner clicks “Connect with Google” in the TableReserve admin and gives permission, we use the Google Business Profile APIs only to:</p>
+   <ul>
+    <li>read the business details of the location the owner chooses (name, address, phone, website, opening hours, description, photos the owner uploaded, Place ID) and copy them into that restaurant's own booking page;</li>
+    <li>only if the owner ticks the option, add a “Book” link to that location on Google Maps, pointing to its TableReserve booking page;</li>
+    <li>once a day, re-read opening hours, phone and address, so changes made on Google also appear on the booking page.</li>
+   </ul>
+   <p>We do not read reviews or insights, we never sell or share Google user data, we do not use it for advertising, and we do not use it to develop, improve or train AI or machine-learning models. The owner can disconnect at any time from the admin, which revokes access immediately. Details: <a href="/privacy?lang=en#google-data">Privacy Policy, “Connecting a Google Business Profile”</a>.</p>
   </div>
  </div>
 </section>

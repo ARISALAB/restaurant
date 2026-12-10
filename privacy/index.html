@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,9 +65,9 @@ footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--mut
   </div>
 </div></header>
 <main>
-<div class="lang-block" data-lang="el">
+<div class="lang-block" data-lang="el" hidden>
 <h1>Πολιτική Απορρήτου</h1>
-<p class="updated">Τελευταία ενημέρωση: 6 Δεκεμβρίου 2026</p>
+<p class="updated">Τελευταία ενημέρωση: 10 Δεκεμβρίου 2026</p>
 
 <div class="summary">
 <p><strong>Με λίγα λόγια:</strong> Κρατάμε μόνο τα στοιχεία που χρειάζονται για να γίνει μια κράτηση και για να λειτουργεί ο λογαριασμός ενός εστιατορίου. Δεν πουλάμε δεδομένα, δεν δείχνουμε διαφημίσεις και δεν χρησιμοποιούμε cookies παρακολούθησης.</p>
@@ -95,8 +95,16 @@ footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--mut
 <p>Το εστιατόριο μπορεί επίσης να κρατά, για δική του χρήση, σημειώσεις και ετικέτες για τους πελάτες του (π.χ. προτίμηση τραπεζιού ή αλλεργία που του αναφέρατε), καθώς και αν προσήλθατε στην κράτηση. Τα στοιχεία αυτά τα βλέπει μόνο το συγκεκριμένο εστιατόριο.</p>
 <h3>Όταν ένα εστιατόριο δημιουργεί λογαριασμό</h3>
 <p>Email και κωδικό σύνδεσης (ο κωδικός αποθηκεύεται κρυπτογραφημένος και δεν τον βλέπουμε), όνομα καταστήματος, τηλέφωνο επικοινωνίας, είδος καταστήματος και πλάνο που επιλέχθηκε κατά την εγγραφή, το δημόσιο όνομα του link κρατήσεων, και στοιχεία προφίλ όπως διεύθυνση, email ειδοποιήσεων, περιγραφή, ωράριο, λογότυπο και φωτογραφίες. Αν η εγγραφή γίνει με λογαριασμό Google, λαμβάνουμε από τη Google μόνο το email και το όνομα του λογαριασμού.</p>
-<h3>Σύνδεση με το Google Business Profile</h3>
-<p>Αν το εστιατόριο επιλέξει «Σύνδεση με Google» στο admin, με την άδειά του διαβάζουμε από το προφίλ του στο Google μόνο τα στοιχεία του καταστήματος: όνομα, διεύθυνση, τηλέφωνο, site, ωράριο, περιγραφή, φωτογραφίες που έχει ανεβάσει ο ίδιος και το Place ID. Με την ίδια άδεια, και μόνο αν το επιλέξει, προσθέτουμε στο προφίλ του το κουμπί «Κράτηση» με το link του TableReserve. Δεν αλλάζουμε τίποτα άλλο, δεν διαβάζουμε κριτικές ή στατιστικά και δεν χρησιμοποιούμε τα στοιχεία για διαφήμιση. Τα στοιχεία που λαμβάνουμε από τα API της Google χρησιμοποιούνται σύμφωνα με την <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Πολιτική Δεδομένων Χρηστών των Υπηρεσιών API της Google</a>, συμπεριλαμβανομένων των απαιτήσεων Περιορισμένης Χρήσης (Limited Use). Το εστιατόριο μπορεί να αποσυνδεθεί οποιαδήποτε στιγμή από το admin ή από τη σελίδα <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>· τότε διαγράφουμε την άδεια πρόσβασης.</p>
+<h3 id="google-data-el">Σύνδεση με το Google Business Profile</h3>
+<p>Η σύνδεση με το Google Business Profile είναι προαιρετική. Αν το εστιατόριο επιλέξει «Σύνδεση με Google» στο admin του TableReserve, η Google του ζητά άδεια (scope <code>business.manage</code>). Με αυτή την άδεια:</p>
+<ul>
+<li><strong>Σε τι έχουμε πρόσβαση:</strong> μόνο στα στοιχεία του καταστήματος που επιλέγει το εστιατόριο: όνομα, διεύθυνση, τηλέφωνο, site, ωράριο, περιγραφή, φωτογραφίες που ανέβασε η ίδια η επιχείρηση, συντεταγμένες και Place ID. Δεν έχουμε πρόσβαση σε κριτικές, μηνύματα, στατιστικά ή άλλα δεδομένα του λογαριασμού Google.</li>
+<li><strong>Πώς τα χρησιμοποιούμε:</strong> για να συμπληρωθεί η σελίδα κρατήσεων του ίδιου του εστιατορίου χωρίς να τα πληκτρολογήσει ξανά· μία φορά τη μέρα, για να ξαναδιαβάσουμε ωράριο, τηλέφωνο και διεύθυνση, ώστε οι αλλαγές στο Google να φαίνονται και στη σελίδα κρατήσεων (το εστιατόριο μπορεί να το απενεργοποιήσει)· και, μόνο αν το επιλέξει, για να προσθέσουμε στο Google Maps το κουμπί «Κράτηση» με το link του TableReserve. Δεν αλλάζουμε τίποτα άλλο στο προφίλ.</li>
+<li><strong>Αποθήκευση και προστασία:</strong> η άδεια πρόσβασης (refresh token) αποθηκεύεται κρυπτογραφημένη στους servers μας (Google Firebase, περιοχή ΕΕ) και δεν στέλνεται ποτέ στον browser. Τα στοιχεία που περνούν γίνονται μέρος του προφίλ του εστιατορίου· οι φωτογραφίες αποθηκεύονται στο Cloudinary μόνο για να εμφανίζονται στη σελίδα κρατήσεων.</li>
+<li><strong>Κοινοποίηση:</strong> δεν πουλάμε δεδομένα χρηστών της Google, δεν τα μοιραζόμαστε με τρίτους πέρα από τους εκτελούντες την επεξεργασία της ενότητας 5 που τα φιλοξενούν για εμάς, δεν τα χρησιμοποιούμε για διαφήμιση και δεν τα χρησιμοποιούμε για την ανάπτυξη, βελτίωση ή εκπαίδευση γενικών μοντέλων τεχνητής νοημοσύνης ή μηχανικής μάθησης.</li>
+<li><strong>Διατήρηση και διαγραφή:</strong> το εστιατόριο μπορεί να αποσυνδεθεί οποιαδήποτε στιγμή από το admin ή από τη σελίδα <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>· τότε ανακαλούμε και διαγράφουμε αμέσως την άδεια πρόσβασης. Τα στοιχεία που πέρασαν αλλάζουν ή διαγράφονται από το admin οποιαδήποτε στιγμή και διαγράφονται μαζί με τον λογαριασμό ή κατόπιν αιτήματος στο <a href="mailto:info@tablereserve.gr">info@tablereserve.gr</a>.</li>
+</ul>
+<p>Η χρήση και μεταφορά πληροφοριών που λαμβάνει το TableReserve από τα API της Google ακολουθεί την <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Πολιτική Δεδομένων Χρηστών των Υπηρεσιών API της Google</a>, συμπεριλαμβανομένων των απαιτήσεων Περιορισμένης Χρήσης (Limited Use).</p>
 <h3>Όταν υπάρχει συνδρομή επί πληρωμή</h3>
 <p>Τις πληρωμές τις διεκπεραιώνει η Lemon Squeezy, που λειτουργεί ως μεταπωλητής (merchant of record) και είναι υπεύθυνη για τα στοιχεία πληρωμής. Εμείς δεν βλέπουμε και δεν αποθηκεύουμε στοιχεία κάρτας. Λαμβάνουμε μόνο την κατάσταση της συνδρομής και τα στοιχεία τιμολόγησης.</p>
 
@@ -147,9 +155,9 @@ footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--mut
 <h2>10. Αλλαγές</h2>
 <p>Αν αλλάξουμε αυτή την πολιτική, θα ενημερώσουμε την ημερομηνία στην κορυφή. Για σημαντικές αλλαγές θα ειδοποιήσουμε τα εστιατόρια με email.</p>
 </div>
-<div class="lang-block" data-lang="en" hidden>
+<div class="lang-block" data-lang="en">
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: 6 December 2026</p>
+<p class="updated">Last updated: 10 December 2026</p>
 
 <div class="summary">
 <p><strong>In short:</strong> We keep only the information needed to make a reservation and to run a restaurant's account. We don't sell data, we don't show ads and we don't use tracking cookies.</p>
@@ -177,8 +185,16 @@ footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--mut
 <p>The restaurant may also keep, for its own use, notes and tags about its guests (for example a seating preference or an allergy you mentioned), as well as whether you showed up for your booking. Only that restaurant can see this information.</p>
 <h3>When a restaurant creates an account</h3>
 <p>Login email and password (the password is stored encrypted and we cannot see it), shop name, contact phone, business type and the plan chosen at sign-up, the public name of the booking link, and profile details such as address, notification email, description, opening hours, logo and photos. If you sign up with a Google account, we receive only the account's email and name from Google.</p>
-<h3>Connecting a Google Business Profile</h3>
-<p>If a restaurant chooses "Connect with Google" in the admin, with its permission we read from its Google profile only the business details: name, address, phone, website, opening hours, description, photos it uploaded itself and the Place ID. With the same permission, and only if the restaurant chooses so, we add the "Book" button with its TableReserve link to its profile. We change nothing else, we do not read reviews or statistics, and we do not use the data for advertising. TableReserve's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. The restaurant can disconnect at any time from the admin or at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>; we then delete the access permission.</p>
+<h3 id="google-data">Connecting a Google Business Profile</h3>
+<p>Connecting a Google Business Profile is optional. If a restaurant chooses "Connect with Google" in the TableReserve admin, it is asked by Google to give permission (scope <code>business.manage</code>). With that permission:</p>
+<ul>
+<li><strong>What we access:</strong> only the business details of the location the restaurant chooses: name, address, phone number, website, regular opening hours, description, photos uploaded by the business itself, coordinates and Place ID. We do not access reviews, messages, insights or any other Google account data.</li>
+<li><strong>How we use it:</strong> to fill in the restaurant's own TableReserve booking page so it does not have to type the details again; once a day, to re-read opening hours, phone number and address so that changes made on Google also appear on the booking page (the restaurant can turn this off); and, only if the restaurant ticks the option, to add a "Book" link to that location on Google Maps pointing to its TableReserve booking page. We change nothing else on the profile.</li>
+<li><strong>Storage and protection:</strong> the access permission (refresh token) is stored encrypted on our servers (Google Firebase, EU region) and is never sent to the browser. The imported details become part of the restaurant's profile; photos are stored with Cloudinary only to display them on the booking page.</li>
+<li><strong>Sharing:</strong> we do not sell Google user data, we do not share it with third parties except the processors listed in section 5 that host it for us, we do not use it for advertising, and we do not use it to develop, improve or train generalized artificial intelligence or machine-learning models.</li>
+<li><strong>Retention and deletion:</strong> the restaurant can disconnect at any time from the admin or at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>; we then revoke and delete the access permission immediately. Imported details can be edited or deleted in the admin at any time and are deleted with the account, or on request to <a href="mailto:info@tablereserve.gr">info@tablereserve.gr</a>.</li>
+</ul>
+<p>TableReserve's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <h3>When there is a paid subscription</h3>
 <p>Payments are handled by Lemon Squeezy, which acts as merchant of record and is responsible for payment details. We never see or store card details. We only receive the subscription status and billing details.</p>
 
@@ -729,8 +745,8 @@ footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--mut
 </div>
 </main>
 <footer>
-  <span class="lang-block" data-lang="el">AR Akron Services · <a href="/terms">Όροι Χρήσης</a></span>
-  <span class="lang-block" data-lang="en" hidden>AR Akron Services · <a href="/terms">Terms of Service</a></span>
+  <span class="lang-block" data-lang="el" hidden>AR Akron Services · <a href="/terms">Όροι Χρήσης</a></span>
+  <span class="lang-block" data-lang="en">AR Akron Services · <a href="/terms">Terms of Service</a></span>
   <span class="lang-block" data-lang="de" hidden>AR Akron Services · <a href="/terms">Nutzungsbedingungen</a></span>
   <span class="lang-block" data-lang="fr" hidden>AR Akron Services · <a href="/terms">Conditions d'utilisation</a></span>
   <span class="lang-block" data-lang="it" hidden>AR Akron Services · <a href="/terms">Termini di servizio</a></span>
