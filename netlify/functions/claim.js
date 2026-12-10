@@ -31,11 +31,11 @@ exports.handler = async (event) => {
 
   const h = event.headers.authorization || event.headers.Authorization || '';
   if (!h.startsWith('Bearer ')) return json(401, { error: 'no_token' });
+  const db = getDb();   // init Firebase Admin before verifyIdToken (cold start)
   let who;
   try { who = await admin.auth().verifyIdToken(h.slice(7)); }
   catch { return json(401, { error: 'invalid_token' }); }
 
-  const db = getDb();
   const shop = (await db.ref(`users_to_shops/${who.uid}`).get()).val();
   if (!shop) return json(404, { error: 'no_shop' });
   const details = (await db.ref(`shop_details/${shop}`).get()).val();
