@@ -1309,6 +1309,7 @@
         <p class="sub" id="tr-a-sub"></p>
         <ul class="tr-perks"><li id="tr-a-p1"></li><li id="tr-a-p2"></li><li id="tr-a-p3"></li></ul>
         <label class="tr-terms"><input type="checkbox" id="tr-a-terms"><span id="tr-a-terms-t"></span></label>
+        <label class="tr-terms" id="tr-a-gbp-row"><input type="checkbox" id="tr-a-gbp" checked><span id="tr-a-gbp-t"></span></label>
         <button type="button" class="tr-gbtn" id="tr-a-google"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="tr-a-google-t"></span></button>
         <div class="tr-or" id="tr-a-or"></div>
         <form class="tr-form" id="tr-a-form" novalidate>
@@ -4237,6 +4238,7 @@
 
         // «Δωρεάν για πάντα» (ορίζεται από τον superadmin στο προσχέδιο)
         Object.entries({"el": {"a_p1f": "Δωρεάν για πάντα, χωρίς κάρτα"}, "en": {"a_p1f": "Free forever, no card"}, "de": {"a_p1f": "Für immer kostenlos, ohne Karte"}, "fr": {"a_p1f": "Gratuit pour toujours, sans carte"}, "it": {"a_p1f": "Gratis per sempre, senza carta"}, "es": {"a_p1f": "Gratis para siempre, sin tarjeta"}, "pt": {"a_p1f": "Grátis para sempre, sem cartão"}, "tr": {"a_p1f": "Sonsuza kadar ücretsiz, kart gerekmez"}}).forEach(([l, v]) => { if (TRT[l]) Object.assign(TRT[l], v); });
+        Object.entries({"el": {"a_gbp": "Σύνδεση και με το προφίλ μου στο Google Maps: περνάνε μόνα τους ωράριο, φωτογραφίες, στοιχεία και μπαίνει το κουμπί «Κράτηση»"}, "en": {"a_gbp": "Also connect my Google Maps profile: hours, photos and details come over by themselves and the \"Book\" button is added"}, "de": {"a_gbp": "Auch mein Google-Maps-Profil verbinden: Öffnungszeiten, Fotos und Daten werden automatisch übernommen und der Button „Reservieren“ wird hinzugefügt"}, "fr": {"a_gbp": "Connecter aussi ma fiche Google Maps : horaires, photos et informations arrivent tout seuls et le bouton « Réserver » est ajouté"}, "it": {"a_gbp": "Collega anche il mio profilo Google Maps: orari, foto e dati arrivano da soli e viene aggiunto il pulsante «Prenota»"}, "es": {"a_gbp": "Conectar también mi perfil de Google Maps: horario, fotos y datos se pasan solos y se añade el botón «Reservar»"}, "pt": {"a_gbp": "Ligar também o meu perfil do Google Maps: horário, fotos e dados passam sozinhos e é adicionado o botão «Reservar»"}, "tr": {"a_gbp": "Google Haritalar profilimi de bağla: çalışma saatleri, fotoğraflar ve bilgiler kendiliğinden gelir ve \"Rezervasyon\" düğmesi eklenir"}}).forEach(([l, v]) => { if (TRT[l]) Object.assign(TRT[l], v); });
         let trInfo = null, trTestIds = null;
         const trFrameUrl = () => trInfo ? trInfo.previewUrl + '&inadmin=1&lang=' + currentLang : 'about:blank';
         function trTexts() {
@@ -4254,7 +4256,7 @@
             set('tr-w-title', trT('w_title').replace('{name}', name)); set('tr-w-sub', trT('w_sub'));
             ['admin_t', 'admin_p', 'admin_go', 'cust_t', 'cust_p', 'cust_go'].forEach(k => set('tr-w-' + k.replace('_', '-'), trT('w_' + k)));
             ['title', 'sub', 'p1', 'p2', 'p3', 'or', 'close'].forEach(k => set('tr-a-' + k, trT('a_' + k)));
-            set('tr-a-terms-t', trT('a_terms'), true); set('tr-a-google-t', trT('a_google'));
+            set('tr-a-terms-t', trT('a_terms'), true); set('tr-a-google-t', trT('a_google')); set('tr-a-gbp-t', trT('a_gbp'));
             set('tr-a-pass-l', trT('a_pass')); set('tr-a-phone-l', trT('a_phone')); set('tr-a-submit', trT('a_submit'));
             if (trInfo && trInfo.free) {
                 set('tr-a-p1', trT('a_p1f'));
@@ -4633,6 +4635,14 @@
             const res = await fetch(`${API}/claim`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${await auth.currentUser.getIdToken(true)}` },
                 body: JSON.stringify({ acceptTerms: true, lang: currentLang, phone: document.getElementById('tr-a-phone').value.trim() }) });
             const out = await res.json().catch(() => ({}));
+            if (res.ok && out.status === 'active' && document.getElementById('tr-a-gbp').checked) {
+                // Αμέσως μετά την ενεργοποίηση: άδεια στη Google για το προφίλ του μαγαζιού (γυρίζει στο /admin?gbp=...)
+                try {
+                    const g = await fetch(`${API}/gbp`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${await auth.currentUser.getIdToken()}` }, body: JSON.stringify({ action: 'start', link: true }) });
+                    const go = await g.json().catch(() => ({}));
+                    if (g.ok && go.url) { location.href = go.url; return true; }
+                } catch (e) {}
+            }
             if (res.ok || out.error === 'not_draft') { location.replace('/admin'); return true; }
             trErr(trT('e_generic')); return false;
         }
