@@ -323,7 +323,7 @@ footer li{padding:3px 0}
   .adm .card-header{padding:9px 10px}
   .adm .card-body{padding:10px}
 }
-.hero-award{margin-top:30px;padding:24px 0 0 22px;border-top:0.5px solid var(--border2);position:relative}.hero-award::before{content:'';position:absolute;left:0;top:28px;bottom:4px;width:2px;background:var(--accent-t)}.ha-h{font-family:'Playfair Display',serif;font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.4px;color:var(--text);margin:0 0 10px;font-weight:500}.ha-h em{color:var(--accent-t)}.ha-s{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 16px}.ha-b{display:inline-flex;align-items:center;gap:14px;font-size:13px;color:var(--accent-t);text-decoration:none}.ha-b img{width:190px;height:auto;display:block}.ha-b:hover span{text-decoration:underline}@media(max-width:560px){.ha-b{flex-direction:column;align-items:flex-start;gap:8px}}
+.award{position:relative;overflow:hidden;background:var(--bg2);border-top:0.5px solid var(--border2);border-bottom:0.5px solid var(--border2)}.aw-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}.award h2 em{color:var(--accent-t)}.aw-board{border-top:1px solid var(--text);padding-top:28px}.aw-top{display:flex;align-items:flex-end;gap:22px;padding-bottom:26px;border-bottom:0.5px solid var(--border2)}.aw-big{font-family:'Playfair Display',serif;font-size:clamp(110px,12vw,170px);line-height:.8;font-weight:500;letter-spacing:-5px;color:var(--accent-t)}.aw-big sup{font-size:.28em;letter-spacing:0;font-style:italic;vertical-align:top;position:relative;top:.2em;margin-left:4px}.aw-who{padding-bottom:6px}.aw-who small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}.aw-who strong{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;color:var(--text)}.aw-who span{display:block;font-size:14px;color:var(--muted);margin-top:6px}.aw-flag{width:30px;height:20px;flex:none;border-radius:2px}.aw-sc{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:16px 0;border-bottom:0.5px solid var(--border2);font-size:15px;color:var(--muted)}.aw-sc b{font-family:'Playfair Display',serif;font-size:30px;font-weight:500;color:var(--text)}.aw-sc b i{font-style:normal;font-size:15px;color:var(--dim);margin-left:2px}.aw-note{font-size:14px;color:var(--dim);margin:18px 0 26px}.aw-cta{display:inline-flex;align-items:center;gap:16px;color:var(--accent-t);font-size:14px;text-decoration:none}.aw-cta img{width:210px;height:auto;display:block}.aw-cta:hover span{text-decoration:underline}@media(max-width:900px){.aw-grid{grid-template-columns:minmax(0,1fr);gap:44px}.award::after{font-size:90vw;right:-10%}}@media(max-width:560px){.aw-cta{flex-direction:column;align-items:flex-start;gap:10px}}
 </style>
 
 <style>.foot-old{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}.foot-old p{font-size:13px;color:var(--muted)}.foot-old .logo{margin:0}</style>
@@ -375,7 +375,7 @@ footer li{padding:3px 0}
     <a href="/test-restaurant?lang=fr" target="_blank" rel="noopener" class="btn btn-line">Voir la démo ↗</a>
    </div>
    <ul class="hero-terms"><li>14 jours gratuits</li><li>Sans carte bancaire</li><li>Ensuite 99 € par an</li></ul>
-   <div class="hero-award"><p class="ha-h">Parmi les <em>meilleures</em> applications de réservation d’Europe</p><p class="ha-s">4e sur 15 dans le comparatif européen TechForMerchant · déc. 2026</p><a class="ha-b" href="https://techformerchant.eu/s/tablereserve/" target="_blank" rel="noopener"><img src="https://techformerchant.eu/badge/tablereserve.svg" alt="Ranked on TechForMerchant: TableReserve" width="320" height="64" loading="lazy"><span>Voir le classement ↗</span></a></div>
+   
   </div>
 <div class="hero-vid"><video autoplay muted loop playsinline preload="auto" poster="/media/hero/hero-fr.jpg" aria-label="Une réservation faite sur mobile apparaît aussitôt dans le tableau de bord TableReserve" width="720" height="870"><source src="/media/hero/hero-fr.webm" type="video/webm"><source src="/media/hero/hero-fr.mp4" type="video/mp4"></video></div><script>(function(){var v=document.currentScript.previousElementSibling.querySelector("video");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}})();</script>
  </div>
@@ -402,6 +402,20 @@ footer li{padding:3px 0}
    <div class="ev"><div class="ev-time">20:30</div><div><h3>M. Konstantinou arrive</h3><p>Sa fiche indique : septième visite, allergie aux fruits à coque, préfère la terrasse. Sa réservation est déjà à la bonne table sur le plan de salle, tables réunies pour six.</p></div><div class="ev-link"></div></div>
    <div class="ev"><div class="ev-time">10:00<small>Samedi</small></div><div><h3>Il demande des avis Google pour vous</h3><p>Tous les clients d’hier soir reçoivent un court e-mail leur proposant de laisser un avis. Vous n’avez rien à penser.</p></div><div class="ev-link"></div></div>
   </div>
+ </div>
+</section>
+
+<!-- ΔΙΑΚΡΙΣΗ -->
+<section class="award" id="award">
+ <div class="wrap aw-grid">
+  <div>
+   <p class="kicker">Distinction européenne · décembre 2026</p>
+   <h2>La seule application grecque parmi les <em>meilleures</em> d’Europe</h2>
+   <p class="lead" style="margin-top:16px">Le comparatif européen TechForMerchant a évalué 15 systèmes de réservation de 8 pays. TableReserve se hisse parmi les meilleurs, avec la note maximale pour le prix et la mise en place.</p>
+   <p class="aw-note">Aucune place payante. Le classement ne s’achète pas.</p>
+   <a class="aw-cta" href="https://techformerchant.eu/s/tablereserve/" target="_blank" rel="noopener"><img src="https://techformerchant.eu/badge/tablereserve.svg" alt="Ranked on TechForMerchant: TableReserve" width="320" height="64" loading="lazy"><span>Voir tout le classement ↗</span></a>
+  </div>
+  <div class="aw-board"><div class="aw-top"><div class="aw-who"><small>TechForMerchant</small><strong><svg class="aw-flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><g fill="#fff"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#0D5EAF"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg>TableReserve</strong><span>La seule application grecque, parmi des systèmes de 8 pays</span></div></div><div class="aw-sc"><span>Prix et conditions</span><b>10<i>/10</i></b></div><div class="aw-sc"><span>Mise en place</span><b>10<i>/10</i></b></div><div class="aw-sc"><span>Facilité d’usage</span><b>9<i>/10</i></b></div></div>
  </div>
 </section>
 
