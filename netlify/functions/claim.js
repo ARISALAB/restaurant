@@ -54,6 +54,8 @@ exports.handler = async (event) => {
   if (!tx.committed) return json(409, { error: 'already_claimed' });
 
   const now = Date.now();
+  // «Δωρεάν για πάντα» από τον superadmin: χωρίς λήξη (όπως τα παλιά δωρεάν καταστήματα)
+  const free = (await db.ref(`drafts/${shop}/free`).get()).val() === true;
   const shopName = details.displayName || shop;
   const terms = termsFields(event, who.uid, viaGoogle ? 'claim-google' : 'claim', now);
   const upd = {
@@ -62,8 +64,8 @@ exports.handler = async (event) => {
     [`shop_details/${shop}/source`]: 'draft',
     [`shop_details/${shop}/claimedAt`]: now,
     [`shop_details/${shop}/lang`]: lang,
-    [`shop_details/${shop}/paidUntil`]: now + PILOT_MS,
-    [`shop_details/${shop}/billingStatus`]: 'trial',
+    [`shop_details/${shop}/paidUntil`]: free ? null : now + PILOT_MS,
+    [`shop_details/${shop}/billingStatus`]: free ? 'free' : 'trial',
     [`shop_details/${shop}/pilot`]: true,
     [`shop_profile/${shop}/info/notificationEmail`]: email,
     [`drafts/${shop}/token`]: null,
@@ -102,7 +104,7 @@ exports.handler = async (event) => {
     } catch (e) { console.error('[claim] verification email failed', e); }
   }
   try {
-    await notifyOwner({ shopId: shop, shopName, email, phone, type: 'πιλοτικό', plan: '6 μήνες δωρεάν',
+    await notifyOwner({ shopId: shop, shopName, email, phone, type: 'πιλοτικό', plan: free ? 'δωρεάν για πάντα' : '6 μήνες δωρεάν',
       status: verified ? 'ενεργοποιήθηκε από προσχέδιο' : 'ενεργοποίηση από προσχέδιο, αναμονή επιβεβαίωσης email' });
   } catch (e) { console.error('[claim] owner notify failed', e); }
 

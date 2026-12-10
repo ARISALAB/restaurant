@@ -19,6 +19,7 @@
 //   { action:'renew', shop }                           superadmin: νέο link (το παλιό σταματά να ισχύει)
 //   { action:'get', shop }                             superadmin: τα στοιχεία για επεξεργασία
 //   { action:'update', shop, displayName, slug?, ... } superadmin: διόρθωση προσχεδίου (το link δεν αλλάζει)
+//   { action:'free', shop, free:true|false }           superadmin: «Δωρεάν για πάντα» (η ενεργοποίηση δεν βάζει λήξη)
 
 const crypto = require('crypto');
 const admin = require('firebase-admin');
@@ -146,7 +147,7 @@ exports.handler = async (event) => {
     const expiresAt = expiresOf(draft);
     if (expiresAt < Date.now()) return json(410, { error: 'expired', expiresAt });
     return json(200, { ok: true, shop, expiresAt, token: draft.token, slug: details.slug || null,
-      previewUrl: previewUrl(details.slug, shop, draft.token) });
+      previewUrl: previewUrl(details.slug, shop, draft.token), free: draft.free === true });
   }
 
   if (!(await isSuperadmin(event))) return json(403, { error: 'not_superadmin' });
@@ -215,7 +216,7 @@ exports.handler = async (event) => {
         entries: d.entries || 0, lastEnteredAt: d.lastEnteredAt || null, testBookings: d.testBookings || 0,
         selfEntries: d.selfEntries || 0, lastSelfAt: d.lastSelfAt || null,
         views: d.views || 0, lastViewedAt: d.lastViewedAt || null,
-        claimedAt: d.claimedAt || null, claimedBy: d.claimedBy || null,
+        claimedAt: d.claimedAt || null, claimedBy: d.claimedBy || null, free: d.free === true,
         url: d.token && s.status === 'draft' ? adminUrl(id, d.token, s.lang) : null,
       };
     }).filter(x => x.status !== 'deleted').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -279,6 +280,16 @@ exports.handler = async (event) => {
     await db.ref().update(upd);
     const token = (await db.ref(`drafts/${shop}/token`).get()).val();
     return json(200, { ok: true, shopId: shop, slug, url: token ? adminUrl(shop, token, validTz(b.tz) ? sampleLang(b.tz) : details.lang) : null });
+  }
+
+  // ── Δωρεάν για πάντα: η ενεργοποίηση (claim.js) δεν βάζει ημερομηνία λήξης ──
+  if (action === 'free') {
+    const shop = str(b.shop, 60);
+    if (!/^[A-Za-z0-9_-]{1,60}$/.test(shop)) return json(400, { error: 'bad_request' });
+    const status = (await db.ref(`shop_details/${shop}/status`).get()).val();
+    if (status !== 'draft') return json(409, { error: 'not_draft' });
+    await db.ref(`drafts/${shop}/free`).set(b.free === true ? true : null);
+    return json(200, { ok: true, free: b.free === true });
   }
 
   // ── Νέο link (το παλιό σταματά να ισχύει) ──

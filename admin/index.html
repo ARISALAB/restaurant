@@ -4235,6 +4235,8 @@
             const sp = document.getElementById('splash'); if (sp) sp.style.display = 'none';
         }
 
+        // «Δωρεάν για πάντα» (ορίζεται από τον superadmin στο προσχέδιο)
+        Object.entries({"el": {"a_p1f": "Δωρεάν για πάντα, χωρίς κάρτα"}, "en": {"a_p1f": "Free forever, no card"}, "de": {"a_p1f": "Für immer kostenlos, ohne Karte"}, "fr": {"a_p1f": "Gratuit pour toujours, sans carte"}, "it": {"a_p1f": "Gratis per sempre, senza carta"}, "es": {"a_p1f": "Gratis para siempre, sin tarjeta"}, "pt": {"a_p1f": "Grátis para sempre, sem cartão"}, "tr": {"a_p1f": "Sonsuza kadar ücretsiz, kart gerekmez"}}).forEach(([l, v]) => { if (TRT[l]) Object.assign(TRT[l], v); });
         let trInfo = null, trTestIds = null;
         const trFrameUrl = () => trInfo ? trInfo.previewUrl + '&inadmin=1&lang=' + currentLang : 'about:blank';
         function trTexts() {
@@ -4254,6 +4256,10 @@
             ['title', 'sub', 'p1', 'p2', 'p3', 'or', 'close'].forEach(k => set('tr-a-' + k, trT('a_' + k)));
             set('tr-a-terms-t', trT('a_terms'), true); set('tr-a-google-t', trT('a_google'));
             set('tr-a-pass-l', trT('a_pass')); set('tr-a-phone-l', trT('a_phone')); set('tr-a-submit', trT('a_submit'));
+            if (trInfo && trInfo.free) {
+                set('tr-a-p1', trT('a_p1f'));
+                const p3 = document.getElementById('tr-a-p3'); if (p3) p3.style.display = 'none';
+            }
             const live = document.querySelector('.dash-live'); if (live) { live.style.color = '#b45309'; const sp = live.querySelector('span'); if (sp) sp.textContent = trT('bar_title'); }
         }
 

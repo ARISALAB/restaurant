@@ -732,7 +732,7 @@
 
         // Load shops
         function paidLabel(info) {
-            if (!info.paidUntil) return '<span style="color:#64748b;">Χωρίς όριο (παλιό κατάστημα)</span>';
+            if (!info.paidUntil) return info.billingStatus === 'free' ? '<span style="color:#16a34a;font-weight:600;">Δωρεάν για πάντα</span>' : '<span style="color:#64748b;">Χωρίς όριο (παλιό κατάστημα)</span>';
             const left = Math.ceil((info.paidUntil - Date.now()) / 86400000);
             const date = new Date(info.paidUntil).toLocaleDateString('el-GR');
             const color = left <= 0 ? '#dc2626' : left <= 3 ? '#d97706' : '#16a34a';
@@ -1153,6 +1153,7 @@
             if (d.selfEntries > 0) out.push(`<span class="g-badge none">🔧 Έλεγχος από εσένα: ${d.selfEntries === 1 ? '1 φορά' : d.selfEntries + ' φορές'}</span>`);
             if (d.testBookings > 0) out.push(`<span class="g-badge ok">🧪 ${d.testBookings === 1 ? '1 δοκιμαστική κράτηση' : d.testBookings + ' δοκιμαστικές κρατήσεις'}</span>`);
             if (d.expiresAt && d.expiresAt >= Date.now()) out.push(`<span class="g-badge none">Λήγει ${new Date(d.expiresAt).toLocaleDateString('el-GR')}</span>`);
+            if (d.free) out.push(`<span class="g-badge ok">🎁 Δωρεάν για πάντα</span>`);
             return out.join(' ');
         }
 
@@ -1181,6 +1182,7 @@
                             <button class="btn-icon copy" title="Επεξεργασία" onclick="editDraft('${d.shopId}')">✏️</button>
                             <button class="btn-icon copy" title="Αντιγραφή μηνύματος για DM" onclick="copyDraftMsg(window._drafts['${d.shopId}'])">💬</button>
                             <button class="btn-icon copy" title="Αντιγραφή link" onclick="copyUrl(window._drafts['${d.shopId}'].url)">🔗</button>
+                            <button class="btn-icon copy" title="${d.free ? 'Δωρεάν για πάντα: ΝΑΙ (πάτα για να γίνει κανονικό pilot 6 μηνών)' : 'Δωρεάν για πάντα: όχι (πάτα για να μην έχει ποτέ λήξη)'}" onclick="toggleFreeDraft('${d.shopId}')" style="${d.free ? 'outline:2px solid #16a34a;' : ''}">🎁</button>
                             <button class="btn-icon copy" title="Νέο link και άλλες 30 ημέρες (το παλιό link σταματά, όποιος έχει μπει συνεχίζει)" onclick="renewDraft('${d.shopId}')">🔄</button>
                             ${(d.entries || d.views || d.testBookings || d.selfEntries) ? `<button class="btn-icon copy" title="Μηδενισμός μετρητών (επισκέψεις, δοκιμαστικές κρατήσεις)" onclick="resetDraftStats('${d.shopId}')">🧹</button>` : ''}
                             <button class="btn-icon del" title="Διαγραφή προσχεδίου" onclick="deleteDraft('${d.shopId}')">🗑️</button>` : ''}
@@ -1190,6 +1192,18 @@
             } catch (e) {
                 list.innerHTML = "<div class='no-data'>Σφάλμα φόρτωσης</div>";
             }
+        };
+
+        window.toggleFreeDraft = async (shopId) => {
+            const d = (window._drafts || {})[shopId] || {};
+            const on = !d.free;
+            if (!confirm(on
+                ? `«${d.name || shopId}»: δωρεάν για πάντα;\nΜε την ενεργοποίηση δεν θα μπει ημερομηνία λήξης, και ο ιδιοκτήτης δεν θα δει τιμές (6 μήνες / 99 €).`
+                : `«${d.name || shopId}»: να γίνει ξανά κανονικό pilot;\nΜε την ενεργοποίηση θα πάρει 6 μήνες δωρεάν και μετά συνδρομή.`)) return;
+            const out = await drCall({ action: 'free', shop: shopId, free: on }).catch(() => ({}));
+            if (!out.ok) return showToast('Σφάλμα', 'error');
+            showToast(on ? '🎁 Δωρεάν για πάντα' : 'Κανονικό pilot 6 μηνών', 'success');
+            loadDrafts();
         };
 
         window.renewDraft = async (shopId) => {
