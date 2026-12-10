@@ -323,7 +323,7 @@ footer li{padding:3px 0}
   .adm .card-header{padding:9px 10px}
   .adm .card-body{padding:10px}
 }
-.hero-award{display:flex;align-items:center;gap:16px;margin-top:26px;padding-top:22px;border-top:0.5px solid var(--border2)}.hero-award a{flex:none;line-height:0}.hero-award img{width:200px;height:auto}.hero-award p{font-size:13px;line-height:1.45;color:var(--muted);max-width:240px;margin:0}@media(max-width:560px){.hero-award{flex-direction:column;align-items:flex-start;gap:10px}}
+.hero-award{margin-top:30px;padding:24px 0 0 22px;border-top:0.5px solid var(--border2);position:relative}.hero-award::before{content:'';position:absolute;left:0;top:28px;bottom:4px;width:2px;background:var(--accent-t)}.ha-h{font-family:'Playfair Display',serif;font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.4px;color:var(--text);margin:0 0 10px;font-weight:500}.ha-h em{color:var(--accent-t)}.ha-s{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 16px}.ha-b{display:inline-flex;align-items:center;gap:14px;font-size:13px;color:var(--accent-t);text-decoration:none}.ha-b img{width:190px;height:auto;display:block}.ha-b:hover span{text-decoration:underline}@media(max-width:560px){.ha-b{flex-direction:column;align-items:flex-start;gap:8px}}
 </style>
 
 <style>.foot-old{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}.foot-old p{font-size:13px;color:var(--muted)}.foot-old .logo{margin:0}</style>
@@ -375,7 +375,7 @@ footer li{padding:3px 0}
     <a href="/test-restaurant?lang=fr" target="_blank" rel="noopener" class="btn btn-line">Voir la démo ↗</a>
    </div>
    <ul class="hero-terms"><li>14 jours gratuits</li><li>Sans carte bancaire</li><li>Ensuite 99 € par an</li></ul>
-   <div class="hero-award"><a href="https://techformerchant.eu/s/tablereserve/" target="_blank" rel="noopener"><img src="https://techformerchant.eu/badge/tablereserve.svg" alt="Ranked on TechForMerchant: TableReserve" width="320" height="64" loading="lazy"></a><p>4e sur 15 systèmes de réservation dans le comparatif européen TechForMerchant</p></div>
+   <div class="hero-award"><p class="ha-h">Parmi les <em>meilleures</em> applications de réservation d’Europe</p><p class="ha-s">4e sur 15 dans le comparatif européen TechForMerchant · déc. 2026</p><a class="ha-b" href="https://techformerchant.eu/s/tablereserve/" target="_blank" rel="noopener"><img src="https://techformerchant.eu/badge/tablereserve.svg" alt="Ranked on TechForMerchant: TableReserve" width="320" height="64" loading="lazy"><span>Voir le classement ↗</span></a></div>
   </div>
 <div class="hero-vid"><video autoplay muted loop playsinline preload="auto" poster="/media/hero/hero-fr.jpg" aria-label="Une réservation faite sur mobile apparaît aussitôt dans le tableau de bord TableReserve" width="720" height="870"><source src="/media/hero/hero-fr.webm" type="video/webm"><source src="/media/hero/hero-fr.mp4" type="video/mp4"></video></div><script>(function(){var v=document.currentScript.previousElementSibling.querySelector("video");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}})();</script>
  </div>
