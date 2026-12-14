@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Σύνδεση με Google Business Profile και κουμπί Κράτησης στο Google Maps | TableReserve</title>
+<meta name="description" content="Το προφίλ του εστιατορίου σας περνάει από το Google στο TableReserve με ένα κλικ: διεύθυνση, τηλέφωνο, ωράριο, φωτογραφίες. Και κουμπί «Κράτηση» στο Google Maps.">
+<link rel="canonical" href="https://tablereserve.gr/leitourgies/syndesi-google/">
+<link rel="alternate" hreflang="el" href="https://tablereserve.gr/leitourgies/syndesi-google/">
+<link rel="alternate" hreflang="x-default" href="https://tablereserve.gr/leitourgies/syndesi-google/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:site_name" content="TableReserve">
+<meta property="og:title" content="Σύνδεση με Google Business Profile και κουμπί Κράτησης στο Google Maps | TableReserve">
+<meta property="og:description" content="Το προφίλ του εστιατορίου σας περνάει από το Google στο TableReserve με ένα κλικ: διεύθυνση, τηλέφωνο, ωράριο, φωτογραφίες. Και κουμπί «Κράτηση» στο Google Maps.">
+<meta property="og:url" content="https://tablereserve.gr/leitourgies/syndesi-google/">
+<meta property="og:image" content="https://tablereserve.gr/og-el.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090a">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Syne:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#09090a;--bg2:#111113;--bg3:#161618;--card:#131315;--accent:#2563eb;--accent2:#1d4ed8;--accent-t:#6b9bff;--text:#ede8df;--muted:#c8c4bb;--dim:#8f8b83;--border:rgba(37,99,235,0.14);--border2:rgba(255,255,255,0.07);--ok:#4ade80;--warn:#fbbf24;--teal:#0f766e}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+a{color:var(--accent-t)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-t);outline-offset:3px;border-radius:6px}
+img{max-width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:200;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;backdrop-filter:blur(16px);background:rgba(9,9,10,0.86);border-bottom:0.5px solid var(--border2)}
+.logo{font-family:'Playfair Display',serif;font-size:21px;letter-spacing:-.3px;color:var(--text);text-decoration:none}
+.logo em{font-style:normal;color:var(--accent)}
+.nav-r{display:flex;align-items:center;gap:18px}
+.nav-login{color:var(--text);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
+.nav-cta{background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:10px 22px;border-radius:40px;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px)}
+.crumbs{padding:22px 6% 0;font-size:12.5px;color:var(--dim)}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.crumbs li+li::before{content:'›';margin-right:8px;color:var(--dim)}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--text)}
+.hero{padding:56px 6% 80px;position:relative;overflow:hidden;isolation:isolate}
+.hero-in{max-width:880px}
+.hero::after{content:'';position:absolute;right:-10%;top:-40px;width:620px;height:620px;background:radial-gradient(closest-side,rgba(37,99,235,.16),transparent);pointer-events:none;z-index:-1}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-t);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--accent-t)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,70px);line-height:1.06;letter-spacing:-1.5px;margin-bottom:26px;font-weight:500}
+h1 em,h2 em{font-style:italic;color:var(--accent-t)}
+.lead{font-size:18px;color:var(--muted);max-width:640px;line-height:1.75;margin-bottom:36px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn-main{background:var(--accent);color:#fff;font-size:15px;font-weight:500;font-family:'Syne',sans-serif;padding:16px 32px;border-radius:40px;text-decoration:none;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-main:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-outline{border:0.5px solid rgba(237,232,223,.2);color:var(--text);font-size:15px;padding:16px 32px;border-radius:40px;text-decoration:none;transition:border-color .2s,color .2s;display:inline-flex;align-items:center}
+.btn-outline:hover{border-color:var(--accent-t);color:var(--accent-t)}
+.badges{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;margin-top:30px;font-size:14px;color:var(--muted)}
+.badges li{display:flex;align-items:center;gap:8px}.badges svg{color:var(--accent-t);flex-shrink:0}
+section{padding:96px 6%}
+section.alt{background:var(--bg2);border-top:0.5px solid var(--border2);border-bottom:0.5px solid var(--border2)}
+h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4.2vw,50px);line-height:1.1;letter-spacing:-1.2px;margin-bottom:18px;max-width:760px;font-weight:500}
+h3{font-size:16px;font-weight:500;margin-bottom:8px}
+.sub{font-size:16px;color:var(--muted);max-width:620px;line-height:1.75}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:center;margin-top:56px}
+.split.rev{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.split.rev>.copy{order:2}
+@media(max-width:900px){.split,.split.rev{grid-template-columns:minmax(0,1fr);gap:32px}.split.rev>.copy{order:0}}
+.copy p{color:var(--muted);font-size:15px;line-height:1.75;margin-bottom:18px}
+.ticks{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.ticks li{display:flex;gap:12px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.ticks li::before{content:'✓';flex-shrink:0;width:22px;height:22px;border-radius:50%;background:rgba(37,99,235,.14);color:var(--accent-t);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin-top:1px}
+.ticks b{color:var(--text);font-weight:500}
+.shot{border-radius:16px;overflow:hidden;border:0.5px solid var(--border2);box-shadow:0 30px 80px rgba(0,0,0,.45);background:#fff}
+.shot-cap{font-size:12.5px;color:var(--dim);margin-top:12px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:56px;border:0.5px solid var(--border2);border-radius:18px;overflow:hidden}
+.step{background:var(--card);padding:34px 30px;border-right:0.5px solid var(--border2)}
+.step:last-child{border-right:none}
+@media(max-width:760px){.step{border-right:none;border-bottom:0.5px solid var(--border2)}.step:last-child{border-bottom:none}}
+.step-n{width:32px;height:32px;border-radius:50%;background:rgba(37,99,235,.14);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--accent-t);margin-bottom:16px}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:56px}
+.card{background:var(--card);border:0.5px solid var(--border2);border-radius:16px;padding:28px 26px;position:relative}
+a.card{text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.card .ic{width:42px;height:42px;border-radius:12px;background:rgba(37,99,235,.1);color:var(--accent-t);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card .more{display:inline-block;margin-top:14px;font-size:13px;font-weight:500;color:var(--accent-t)}
+.tag{position:absolute;top:22px;right:22px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-t);background:rgba(37,99,235,.12);border:0.5px solid rgba(37,99,235,.4);padding:3px 9px;border-radius:40px}
+.note{margin-top:28px;padding:18px 22px;border-radius:14px;background:rgba(37,99,235,.08);border:0.5px solid rgba(37,99,235,.3);font-size:14px;color:var(--muted);line-height:1.7;max-width:760px}
+.note b{color:var(--text);font-weight:500}
+.faq{max-width:780px;margin-top:40px}
+.faq details{border-bottom:0.5px solid var(--border2)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:16px;font-weight:500;color:var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--accent-t)}
+.faq summary::after{content:'+';font-size:22px;font-weight:300;color:var(--accent-t);flex-shrink:0;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);font-size:14.5px;line-height:1.75;padding:0 0 22px;max-width:700px}
+.cta-band{text-align:center;padding:96px 6%;background:radial-gradient(ellipse at center,rgba(37,99,235,.18),transparent 70%)}
+.cta-band h2{margin:0 auto 16px}
+.cta-band .sub{margin:0 auto 32px}
+.cta-band .ctas{justify-content:center}
+footer{border-top:0.5px solid var(--border2);padding:40px 6%;display:flex;flex-direction:column;gap:22px}
+.f-links{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13.5px}
+.f-links a{color:var(--muted);text-decoration:none}.f-links a:hover{color:var(--accent-t)}
+.f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+footer p{font-size:12.5px;color:var(--dim)}
+footer p a{color:var(--dim);text-decoration:none}footer p a:hover{color:var(--accent-t)}
+.sticky-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;background:rgba(9,9,10,0.95);backdrop-filter:blur(12px);border-top:0.5px solid var(--border2);padding:12px 18px;align-items:center;justify-content:space-between;gap:12px}
+.sticky-bar p{font-size:13px;color:var(--muted)}
+.sticky-bar a{background:var(--accent);color:#fff;font-size:14px;font-weight:500;padding:11px 22px;border-radius:40px;text-decoration:none;white-space:nowrap}
+
+@media(max-width:768px){.sticky-bar{display:flex}footer{padding-bottom:100px}section{padding:72px 6%}.hero{padding:40px 6% 64px}.lead{font-size:16.5px}}
+@media(max-width:600px){nav{padding:14px 5%}.nav-cta{display:none}}
+@media(max-width:900px){.nav-login{display:none}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+nav ul.tn{display:flex;gap:30px;list-style:none;align-items:center}
+nav ul.tn>li>a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .2s;padding:8px 0;display:inline-block}
+nav ul.tn>li>a:hover,nav ul.tn>li>a[aria-current="page"]{color:var(--text)}
+nav ul.tn>li>a[aria-current="page"]{box-shadow:inset 0 -1px 0 var(--accent)}
+nav ul.tn>li>a span{font-size:10px;opacity:.7}
+.dd{position:relative}
+.dd-p{display:none;position:absolute;top:100%;left:-18px;min-width:290px;padding:8px;margin-top:6px;background:#131315;border:0.5px solid rgba(255,255,255,.1);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);flex-direction:column;z-index:300}
+.dd-p::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
+.dd:hover .dd-p,.dd:focus-within .dd-p{display:flex}
+.dd-p a{display:block;padding:11px 14px;border-radius:10px;text-decoration:none;color:var(--text)}
+.dd-p a:hover,.dd-p a[aria-current="page"]{background:rgba(37,99,235,.12)}
+.dd-p b{display:block;font-size:13.5px;font-weight:500}
+.dd-p small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.mnav{display:none;position:static}
+.mnav summary{list-style:none;cursor:pointer;width:42px;height:42px;border-radius:12px;border:0.5px solid rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary span{width:18px;height:1.5px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+.mnav[open] summary span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.mnav[open] summary span:nth-child(2){opacity:0}
+.mnav[open] summary span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.mnav-p{position:absolute;left:0;right:0;top:100%;background:#0d0d0f;border-bottom:0.5px solid rgba(255,255,255,.1);padding:10px 5% 18px;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.6);max-height:calc(100vh - 70px);overflow:auto}
+.mnav-p a{padding:14px 4px;border-bottom:0.5px solid rgba(255,255,255,.06);color:var(--text);text-decoration:none;font-size:16px}
+.mnav-p a:last-child{border-bottom:none;color:var(--accent-t,#6b9bff)}
+.mnav-p a[aria-current="page"]{color:var(--accent-t,#6b9bff)}
+@media(max-width:900px){nav ul.tn{display:none}.mnav{display:block}}
+/* ===== Σύνδεση με Google ===== */
+.gconn{border-top:0.5px solid var(--border2)}
+.gc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center}
+.gc-copy ul{list-style:none;margin:30px 0 34px}
+.gc-copy li{padding:14px 0;border-bottom:0.5px solid rgba(255,255,255,.05);font-size:13.5px;color:var(--muted);line-height:1.65}
+.gc-copy li:last-child{border-bottom:none}
+.gc-copy li b{display:block;color:var(--text);font-weight:500;margin-bottom:2px;font-size:14.5px}
+.gc-note{font-size:12.5px;color:var(--dim);margin-top:16px}
+.gc-vis{position:relative;font-family:'DM Sans',sans-serif}
+.gc-adm{background:#fff;color:#0f172a;border-radius:14px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.gc-adm-h{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;margin-bottom:12px}
+.gc-adm-ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:8px;padding:8px 11px;font-size:12.5px;font-weight:600;margin-bottom:8px}
+.gc-row{display:grid;grid-template-columns:18px 92px minmax(0,1fr);align-items:baseline;gap:8px;padding:7px 2px;border-bottom:1px solid #f1f5f9;font-size:13px}
+.gc-row:last-child{border-bottom:none}
+.gc-row i{font-style:normal;color:#16a34a;font-weight:700}
+.gc-row span{color:#64748b}
+.gc-row b{font-weight:600;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-thumbs{display:flex;gap:4px}
+.gc-thumbs em{width:26px;height:20px;border-radius:4px;display:block}
+.gc-join{height:34px;margin-left:44px;border-left:1px dashed rgba(107,155,255,.55)}
+.gc-map{background:#fff;color:#202124;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);margin-left:28px}
+.gc-map-top{height:74px;background:#e8eaed;position:relative;overflow:hidden}
+.gc-map-top::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,#fff 46%,#fff 49%,transparent 49%),linear-gradient(0deg,transparent 40%,#fdfdfd 40%,#fdfdfd 46%,transparent 46%);opacity:.9}
+.gc-pin{position:absolute;left:50%;top:16px;width:22px;height:22px;margin-left:-11px;background:#ea4335;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.gc-pin::after{content:'';position:absolute;width:8px;height:8px;background:#a50e0e;border-radius:50%;left:7px;top:7px}
+.gc-map-in{padding:14px 16px 16px}
+.gc-name{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.gc-sub{font-size:12.5px;color:#5f6368;margin:2px 0 1px}
+.gc-open{font-size:12.5px;color:#188038;font-weight:600}
+.gc-open span{color:#5f6368;font-weight:400}
+.gc-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.gc-act{font-size:12.5px;font-weight:600;color:#0b57d0;border:1px solid #c4c7c5;border-radius:18px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
+.gc-act.book{background:#0b57d0;border-color:#0b57d0;color:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.22)}
+.gc-cap{font-size:12px;color:var(--accent-t);margin:12px 0 0 28px;display:flex;align-items:center;gap:8px}
+.gc-cap::before{content:'';width:18px;height:1px;background:var(--accent-t)}
+@media(max-width:900px){
+  .gc-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .gc-vis{max-width:460px}
+}
+@media(max-width:480px){
+  .gc-map{margin-left:0}.gc-cap{margin-left:0}.gc-join{margin-left:28px}
+  .gc-row{grid-template-columns:18px 80px minmax(0,1fr)}
+}
+
+.gc-vis.solo .gc-map{margin-left:0}
+.gc-vis.solo .gc-cap{margin-left:0}
+.gc-list{list-style:none;margin-top:10px;border-top:0.5px solid var(--border2)}
+.gc-list li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:0.5px solid var(--border2);font-size:14.5px;color:var(--muted);line-height:1.65}
+.gc-list li b{color:var(--text);font-weight:500}
+.gc-list li.no b{color:var(--dim)}
+@media(max-width:600px){.gc-list li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Αρχική", "item": "https://tablereserve.gr/"}, {"@type": "ListItem", "position": 2, "name": "Λειτουργίες", "item": "https://tablereserve.gr/leitourgies/"}, {"@type": "ListItem", "position": 3, "name": "Σύνδεση με Google", "item": "https://tablereserve.gr/leitourgies/syndesi-google/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Τι χρειάζομαι για να συνδεθώ;", "acceptedAnswer": {"@type": "Answer", "text": "Ένα προφίλ του μαγαζιού στο Google (Google Business Profile) και τον λογαριασμό Google με τον οποίο το διαχειρίζεστε, ως ιδιοκτήτης ή διαχειριστής. Αν δεν έχετε προφίλ, συμπληρώνετε τα στοιχεία μόνοι σας στο admin."}}, {"@type": "Question", "name": "Τι ακριβώς περνάει από το Google;", "acceptedAnswer": {"@type": "Answer", "text": "Διεύθυνση, τηλέφωνο, ωράριο, περιγραφή, λογότυπο και φωτογραφίες του μαγαζιού. Δεν διαβάζουμε κριτικές, μηνύματα ή στατιστικά του προφίλ σας."}}, {"@type": "Question", "name": "Θα σβηστούν όσα έχω ήδη γράψει;", "acceptedAnswer": {"@type": "Answer", "text": "Όχι. Η σύνδεση συμπληρώνει ό,τι λείπει. Μετά ελέγχετε τα στοιχεία και αλλάζετε ό,τι θέλετε."}}, {"@type": "Question", "name": "Αν αλλάξω το ωράριο στο Google;", "acceptedAnswer": {"@type": "Answer", "text": "Κάθε μέρα ελέγχουμε το ωράριο, το τηλέφωνο και τη διεύθυνση στο Google και τα ενημερώνουμε και στη σελίδα κρατήσεων. Ό,τι έχετε αλλάξει μόνοι σας στο TableReserve το κρατάμε όπως το αφήσατε."}}, {"@type": "Question", "name": "Τι αλλάζει στο προφίλ μου στο Google;", "acceptedAnswer": {"@type": "Answer", "text": "Τίποτα, εκτός από το κουμπί «Κράτηση», και μόνο αν το τικάρετε. Δεν αλλάζουμε ωράριο, φωτογραφίες ή οτιδήποτε άλλο στο Google."}}, {"@type": "Question", "name": "Είναι το ίδιο με το Reserve with Google;", "acceptedAnswer": {"@type": "Answer", "text": "Όχι. Το κουμπί «Κράτηση» στο Google Maps ανοίγει τη σελίδα κρατήσεών σας στο TableReserve και ο πελάτης κλείνει εκεί τραπέζι. Δεν πληρώνετε προμήθεια σε κανέναν."}}, {"@type": "Question", "name": "Έχω πολλά μαγαζιά στον ίδιο λογαριασμό Google.", "acceptedAnswer": {"@type": "Answer", "text": "Μετά τη σύνδεση σας ρωτάμε ποιο είναι το μαγαζί και περνάμε μόνο τα δικά του στοιχεία."}}, {"@type": "Question", "name": "Μπορώ να αποσυνδεθώ;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, όποτε θέλετε, από το admin ή από τις ρυθμίσεις του λογαριασμού σας στο Google. Η άδεια διαγράφεται αμέσως. Τα στοιχεία που περάσαμε μένουν και σταματάει μόνο η αυτόματη ενημέρωση."}}, {"@type": "Question", "name": "Κοστίζει επιπλέον;", "acceptedAnswer": {"@type": "Answer", "text": "Όχι. Περιλαμβάνεται σε όλα τα πακέτα."}}]}]}</script>
+</head>
+<body>
+<nav aria-label="Κύριο μενού">
+  <a class="logo" href="/">Table<em>Reserve</em></a>
+  <ul class="tn"><li><a href="/#how">Πώς λειτουργεί</a></li><li class="dd"><a href="/leitourgies/" aria-current="page" aria-haspopup="true">Λειτουργίες <span aria-hidden="true">▾</span></a><div class="dd-p"><a href="/leitourgies/online-kratiseis/"><b>Online κρατήσεις</b><small>Link, κουμπί για το site, Google Maps</small></a><a href="/leitourgies/tilefonikes-kratiseis/"><b>Τηλεφωνικές και walk-in</b><small>Νέα κράτηση σε δευτερόλεπτα</small></a><a href="/leitourgies/katopsi-trapezion/"><b>Κάτοψη τραπεζιών</b><small>Ζωντανή σάλα και αυτόματη ανάθεση</small></a><a href="/leitourgies/ligoteres-akyroseis/"><b>Λιγότερα no-show</b><small>Υπενθυμίσεις, Wallet, λίστα αναμονής</small></a><a href="/leitourgies/pelates-statistika/"><b>Πελάτες και στατιστικά</b><small>Καρτέλα πελάτη, γραφήματα, αναφορά PDF</small></a><a href="/leitourgies/kritikes-google/"><b>Κριτικές Google</b><small>Αυτόματο αίτημα κριτικής κάθε πρωί</small></a><a href="/leitourgies/syndesi-google/" aria-current="page"><b>Σύνδεση με Google</b><small>Προφίλ και κουμπί «Κράτηση» με ένα κλικ</small></a><a href="/leitourgies/glosses/"><b>8 γλώσσες</b><small>Για τουρίστες και μαγαζιά στο εξωτερικό</small></a><a href="/leitourgies/"><b>Όλες οι λειτουργίες</b><small>Όλα όσα περιλαμβάνει η συνδρομή</small></a></div></li><li><a href="/odigoi/">Οδηγοί</a></li><li><a href="/times/">Τιμές</a></li><li><a href="/#faq">Ερωτήσεις</a></li><li><a href="/#contact">Επικοινωνία</a></li></ul>
+  <div class="nav-r"><a class="nav-login" href="/admin?lang=el">Σύνδεση</a><a class="nav-cta" href="/#contact">Ξεκινήστε δωρεάν →</a><details class="mnav"><summary aria-label="Μενού"><span></span><span></span><span></span></summary><div class="mnav-p"><a href="/#how">Πώς λειτουργεί</a><a href="/leitourgies/online-kratiseis/">Online κρατήσεις</a><a href="/leitourgies/tilefonikes-kratiseis/">Τηλεφωνικές και walk-in</a><a href="/leitourgies/katopsi-trapezion/">Κάτοψη τραπεζιών</a><a href="/leitourgies/ligoteres-akyroseis/">Λιγότερα no-show</a><a href="/leitourgies/pelates-statistika/">Πελάτες και στατιστικά</a><a href="/leitourgies/kritikes-google/">Κριτικές Google</a><a href="/leitourgies/syndesi-google/" aria-current="page">Σύνδεση με Google</a><a href="/leitourgies/glosses/">8 γλώσσες</a><a href="/leitourgies/">Όλες οι λειτουργίες</a><a href="/odigoi/">Οδηγοί</a><a href="/times/">Τιμές</a><a href="/#faq">Ερωτήσεις</a><a href="/#contact">Επικοινωνία</a><a href="/admin?lang=el">Σύνδεση</a></div></details></div>
+</nav>
+<div class="crumbs" aria-label="Διαδρομή"><ol><li><a href="/">Αρχική</a></li><li><a href="/leitourgies/">Λειτουργίες</a></li><li><span aria-current="page">Σύνδεση με Google</span></li></ol></div>
+<main>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Σύνδεση με Google</div>
+    <h1>Το προφίλ σας από το Google, <em>με ένα κλικ</em></h1>
+    <p class="lead">Αν το μαγαζί σας είναι στο Google Maps, δεν χρειάζεται να πληκτρολογήσετε τίποτα. Πατάτε «Σύνδεση με Google» και διεύθυνση, τηλέφωνο, ωράριο, λογότυπο και φωτογραφίες περνάνε μόνα τους στη σελίδα κρατήσεών σας.</p>
+    <div class="ctas"><a class="btn-main" href="/#contact">Ξεκινήστε δωρεάν →</a><a class="btn-outline" href="/times/">Δείτε τις τιμές</a></div>
+    <ul class="badges"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Χωρίς πληκτρολόγηση</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Κουμπί «Κράτηση» στο Google Maps</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Ενημέρωση κάθε μέρα</li></ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="reveal">
+    <div class="eyebrow">Πώς λειτουργεί</div>
+    <h2>Τρία πατήματα, <em>και το μαγαζί είναι έτοιμο</em></h2>
+  </div>
+  <div class="steps reveal">
+    <div class="step"><div class="step-n">01</div><h3>«Σύνδεση με Google»</h3><p>Στο Προφίλ του admin, με τον λογαριασμό Google που διαχειρίζεται το μαγαζί. Αν θέλετε το κουμπί «Κράτηση» στο Google Maps, αφήνετε το τικ.</p></div>
+    <div class="step"><div class="step-n">02</div><h3>Δίνετε άδεια</h3><p>Η Google σας δείχνει τι ζητάμε και πατάτε «Να επιτρέπεται». Αν ο λογαριασμός έχει πολλά μαγαζιά, διαλέγετε ποιο είναι το δικό σας.</p></div>
+    <div class="step"><div class="step-n">03</div><h3>Τα στοιχεία είναι στη θέση τους</h3><p>Τα βλέπετε αμέσως στο admin και στην προεπισκόπηση της σελίδας κρατήσεων. Αλλάζετε ό,τι θέλετε και πατάτε «Αποθήκευση».</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <div class="copy reveal">
+      <div class="eyebrow">Τι περνάει</div>
+      <h2>Μόνο τα στοιχεία <em>του μαγαζιού</em></h2>
+      <p>Η σύνδεση συμπληρώνει ό,τι λείπει από τη σελίδα κρατήσεών σας. Όσα έχετε ήδη γράψει δεν τα πειράζει.</p>
+      <ul class="gc-list">
+        <li><b>Διεύθυνση, τηλέφωνο, ωράριο</b><span>Ενημερώνονται κάθε μέρα όταν τα αλλάζετε στο Google. Αν τα αλλάξετε εσείς στο TableReserve, κρατάμε τα δικά σας.</span></li>
+        <li><b>Λογότυπο και φωτογραφίες</b><span>Η σελίδα κρατήσεων έχει εικόνα από την πρώτη στιγμή.</span></li>
+        <li><b>Περιγραφή</b><span>Το κείμενο που έχετε για το μαγαζί στο Google.</span></li>
+        <li class="no"><b>Κριτικές, μηνύματα, στατιστικά</b><span>Δεν τα διαβάζουμε και δεν τα αποθηκεύουμε.</span></li>
+      </ul>
+    </div>
+    <figure class="reveal"><div class="gc-vis solo" role="img" aria-label="Παράδειγμα: τα στοιχεία που περνάνε από το Google στο TableReserve">
+   <div class="gc-adm">
+    <div class="gc-adm-h"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.5 24c0-1.59.28-3.14.76-4.59l-7.98-6.19A23.94 23.94 0 0 0 0 24c0 3.77.9 7.35 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.730-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Συμπλήρωση από το Google</span></div>
+    <div class="gc-adm-ok">Έτοιμο. Περάσαμε από το Google:</div>
+    <div class="gc-row"><i>✓</i><span>Διεύθυνση</span><b>Ακτή Θεμιστοκλέους 12, Πειραιάς</b></div>
+    <div class="gc-row"><i>✓</i><span>Τηλέφωνο</span><b>210 411 2233</b></div>
+    <div class="gc-row"><i>✓</i><span>Ωράριο</span><b>Καθημερινά 13:00–00:30</b></div>
+    <div class="gc-row"><i>✓</i><span>Φωτογραφίες</span><span class="gc-thumbs"><em style="background:#c9a27a"></em><em style="background:#7d8f69"></em><em style="background:#3f5b78"></em><em style="background:#d8c3a5"></em></span></div>
+   </div>
+  </div></figure>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="split rev">
+    <div class="copy reveal">
+      <div class="eyebrow">Google Maps</div>
+      <h2>Κουμπί «Κράτηση» <em>εκεί που σας ψάχνουν</em></h2>
+      <p>Πολλοί πελάτες βρίσκουν το μαγαζί στο Google Maps. Με ένα τικ κατά τη σύνδεση, το προφίλ σας αποκτά κουμπί «Κράτηση» που ανοίγει τη δική σας σελίδα κρατήσεων. Ο πελάτης κλείνει τραπέζι από τον χάρτη, χωρίς να ψάξει τηλέφωνο.</p>
+      <ul class="ticks">
+        <li><span><b>Χωρίς προμήθεια:</b> η κράτηση γίνεται στη δική σας σελίδα, όχι σε τρίτη πλατφόρμα.</span></li>
+        <li><span><b>Τίποτα άλλο δεν αλλάζει</b> στο προφίλ σας στο Google.</span></li>
+        <li><span><b>Αν η Google δεν το επιτρέψει</b> για το προφίλ σας, σας δείχνουμε πώς το βάζετε με το χέρι.</span></li>
+      </ul>
+    </div>
+    <figure class="reveal"><div class="gc-vis solo" role="img" aria-label="Παράδειγμα: κουμπί Κράτηση στο προφίλ ενός εστιατορίου στο Google Maps">
+   <div class="gc-map">
+    <div class="gc-map-top"><div class="gc-pin"></div></div>
+    <div class="gc-map-in">
+     <div class="gc-name">Ταβέρνα Το Λιμανάκι</div>
+     <div class="gc-sub">Ψαροταβέρνα · Πειραιάς</div>
+     <div class="gc-open">Ανοιχτό <span>· Κλείνει 00:30</span></div>
+     <div class="gc-acts"><span class="gc-act">Οδηγίες</span><span class="gc-act book">Κράτηση</span><span class="gc-act">Κλήση</span></div>
+    </div>
+   </div>
+   <p class="gc-cap">Το κουμπί ανοίγει τη σελίδα κρατήσεών σας</p>
+  </div></figure>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="eyebrow">Συχνές ερωτήσεις</div>
+    <h2>Για τη σύνδεση <em>με το Google</em></h2>
+  </div>
+  <div class="faq"><details><summary>Τι χρειάζομαι για να συνδεθώ;</summary><p>Ένα προφίλ του μαγαζιού στο Google (Google Business Profile) και τον λογαριασμό Google με τον οποίο το διαχειρίζεστε, ως ιδιοκτήτης ή διαχειριστής. Αν δεν έχετε προφίλ, συμπληρώνετε τα στοιχεία μόνοι σας στο admin.</p></details><details><summary>Τι ακριβώς περνάει από το Google;</summary><p>Διεύθυνση, τηλέφωνο, ωράριο, περιγραφή, λογότυπο και φωτογραφίες του μαγαζιού. Δεν διαβάζουμε κριτικές, μηνύματα ή στατιστικά του προφίλ σας.</p></details><details><summary>Θα σβηστούν όσα έχω ήδη γράψει;</summary><p>Όχι. Η σύνδεση συμπληρώνει ό,τι λείπει. Μετά ελέγχετε τα στοιχεία και αλλάζετε ό,τι θέλετε.</p></details><details><summary>Αν αλλάξω το ωράριο στο Google;</summary><p>Κάθε μέρα ελέγχουμε το ωράριο, το τηλέφωνο και τη διεύθυνση στο Google και τα ενημερώνουμε και στη σελίδα κρατήσεων. Ό,τι έχετε αλλάξει μόνοι σας στο TableReserve το κρατάμε όπως το αφήσατε.</p></details><details><summary>Τι αλλάζει στο προφίλ μου στο Google;</summary><p>Τίποτα, εκτός από το κουμπί «Κράτηση», και μόνο αν το τικάρετε. Δεν αλλάζουμε ωράριο, φωτογραφίες ή οτιδήποτε άλλο στο Google.</p></details><details><summary>Είναι το ίδιο με το Reserve with Google;</summary><p>Όχι. Το κουμπί «Κράτηση» στο Google Maps ανοίγει τη σελίδα κρατήσεών σας στο TableReserve και ο πελάτης κλείνει εκεί τραπέζι. Δεν πληρώνετε προμήθεια σε κανέναν.</p></details><details><summary>Έχω πολλά μαγαζιά στον ίδιο λογαριασμό Google.</summary><p>Μετά τη σύνδεση σας ρωτάμε ποιο είναι το μαγαζί και περνάμε μόνο τα δικά του στοιχεία.</p></details><details><summary>Μπορώ να αποσυνδεθώ;</summary><p>Ναι, όποτε θέλετε, από το admin ή από τις ρυθμίσεις του λογαριασμού σας στο Google. Η άδεια διαγράφεται αμέσως. Τα στοιχεία που περάσαμε μένουν και σταματάει μόνο η αυτόματη ενημέρωση.</p></details><details><summary>Κοστίζει επιπλέον;</summary><p>Όχι. Περιλαμβάνεται σε όλα τα πακέτα.</p></details></div>
+  <div class="note reveal"><b>Δείτε επίσης:</b> <a href="/leitourgies/online-kratiseis/">online κρατήσεις</a> · <a href="/leitourgies/kritikes-google/">κριτικές Google</a> · <a href="/privacy?lang=el#google-data-el">πώς χρησιμοποιούμε τα δεδομένα του Google</a></div>
+</section>
+
+<section class="cta-band">
+  <div class="reveal">
+    <h2>Στήστε το μαγαζί σας <em>με ένα κλικ</em></h2>
+    <p class="sub">14 ημέρες δωρεάν με όλες τις λειτουργίες, χωρίς κάρτα. Μετά από €99 τον χρόνο, χωρίς προμήθεια ανά κράτηση.</p>
+    <div class="ctas"><a class="btn-main" href="/#contact">Δημιουργία λογαριασμού →</a><a class="btn-outline" href="/test-restaurant?lang=el" target="_blank" rel="noopener">Δείτε live demo ↗</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="f-links"><a href="/">Αρχική</a><a href="/leitourgies/">Λειτουργίες</a><a href="/leitourgies/online-kratiseis/">Online κρατήσεις</a><a href="/leitourgies/tilefonikes-kratiseis/">Τηλεφωνικές και walk-in</a><a href="/leitourgies/katopsi-trapezion/">Κάτοψη τραπεζιών</a><a href="/leitourgies/ligoteres-akyroseis/">Λιγότερα no-show</a><a href="/leitourgies/pelates-statistika/">Πελάτες και στατιστικά</a><a href="/leitourgies/kritikes-google/">Κριτικές Google</a><a href="/leitourgies/syndesi-google/" aria-current="page">Σύνδεση με Google</a><a href="/leitourgies/glosses/">8 γλώσσες</a><a href="/odigoi/">Οδηγοί</a><a href="/times/">Τιμές</a><a href="/#faq">Συχνές ερωτήσεις</a><a href="/#contact">Εγγραφή</a><a href="/admin?lang=el">Σύνδεση</a></div>
+  <div class="f-bot">
+    <a class="logo" href="/">Table<em>Reserve</em></a>
+    <p>© 2026 TableReserve · <a href="https://www.arakronservices.gr" style="color:inherit">AR Akron Services</a> · Αρ. ΓΕΜΗ 161479309000 · <a href="mailto:info@tablereserve.gr">info@tablereserve.gr</a> · <a href="/privacy?lang=el">Απόρρητο</a> · <a href="/terms?lang=el">Όροι</a></p>
+  </div>
+</footer>
+<div class="sticky-bar"><p>14 ημέρες δωρεάν</p><a href="/#contact">Ξεκινήστε →</a></div>
+<script>
+(function(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});return;}
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});})();
+
+</script>
+<script type="module" src="/nav-auth.js"></script>
+</body>
+</html>
