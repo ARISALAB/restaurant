@@ -4,6 +4,7 @@
 //    κανένα από τα βήματα «Πώς θα έρθουν οι πρώτες κρατήσεις» (σημάδι launchNudgeSentAt).
 const { Resend } = require('resend');
 const { getDb } = require('./_shared/firebase');
+const { googleBox } = require('./_shared/google-box');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const REPLY_TO = process.env.SIGNUP_NOTIFY_EMAIL || 'info@tablereserve.gr';
@@ -52,7 +53,7 @@ const T = {
     btn: '5 dakikada tamamlayın', video: 'Nasıl yapıldığını izleyin (4 dakikalık video)', help: 'Anlaşılmayan bir şey olursa bu e-postayı yanıtlayın. Her yanıtı kendim okuyorum.', sign: 'Aris Alampourinos' },
 };
 
-function buildNudge({ shopName, lang, missing }) {
+function buildNudge({ shopName, lang, missing, google = true }) {
   const t = T[lang] || T.el;
   const items = missing.map(k => `<li style="margin:0 0 8px;">${esc(t[k])}</li>`).join('');
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -63,6 +64,7 @@ function buildNudge({ shopName, lang, missing }) {
       <p style="margin:0 0 6px;font-size:15px;color:#0f172a;">${esc(t.hi)}</p>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#334155;">${esc(t.intro(shopName))}</p>
       <ul style="margin:0 0 22px;padding-left:20px;font-size:15px;line-height:1.5;color:#0f172a;">${items}</ul>
+      ${google ? googleBox(T[lang] ? lang : 'el', 'nudge') : ''}
       <p style="margin:0 0 18px;"><a href="${SETUP_URL}" style="display:inline-block;background:#2563eb;color:#fff;padding:13px 26px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:700;">${esc(t.btn)} →</a></p>
       <p style="margin:0 0 22px;font-size:14px;"><a href="${VIDEO_URL}" style="color:#2563eb;font-weight:700;text-decoration:none;">${esc(t.video)} →</a></p>
       <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#334155;">${esc(t.help)}</p>
@@ -206,7 +208,9 @@ exports.handler = async () => {
     if (!claimed.committed) continue;
 
     try {
-      const m = buildNudge({ shopName: d.displayName || shop, lang: d.lang, missing });
+      // Αν έχει ήδη συνδεθεί με το Google, δεν του ξαναπροτείνουμε τη σύνδεση
+      const google = !(await db.ref(`gbp/${shop}/rt`).get()).val();
+      const m = buildNudge({ shopName: d.displayName || shop, lang: d.lang, missing, google });
       const { error } = await resend.emails.send({ ...m, to: d.email, reply_to: REPLY_TO });
       if (error) { await flag.remove(); console.error('nudge send failed', shop, error); continue; }
       sent++;

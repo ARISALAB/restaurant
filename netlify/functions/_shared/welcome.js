@@ -1,6 +1,7 @@
 // Email καλωσορίσματος μετά την ενεργοποίηση ενός νέου καταστήματος (εγγραφή με Google ή επιβεβαίωση email).
 // Γλώσσα: αυτή της σελίδας εγγραφής (shop_details/<id>/lang). Οι απαντήσεις πάνε στο info@tablereserve.gr.
 const { Resend } = require('resend');
+const { googleBox } = require('./google-box');
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const VIDEO_URL = 'https://youtu.be/meDa6bSU_U4';
@@ -166,6 +167,7 @@ function buildWelcome({ shopName, slug, lang }) {
       <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;">
         ${step(1, t.s1t, t.s1)}${step(2, t.s2t, t.s2)}${step(3, t.s3t, t.s3)}
       </table>
+      ${googleBox(lang, 'welcome')}
       <p style="margin:8px 0 22px;">
         <a href="${SETUP_URL}" class="btn" style="display:inline-block;background:#2563eb;color:#fff;padding:13px 26px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:700;">${esc(t.btn)} →</a>
       </p>
