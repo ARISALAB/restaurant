@@ -37,6 +37,17 @@ async function shopTz(db, shop) {
   return tzOr(v);
 }
 
+// Μαγαζιά στις ΗΠΑ: ώρα σε 12ωρο (7:30 PM). Όλα τα άλλα μένουν 24ωρο (19:30).
+const US_TZ = new Set(['America/New_York','America/Detroit','America/Kentucky/Louisville','America/Kentucky/Monticello','America/Louisville','America/Indiana/Indianapolis','America/Indianapolis','America/Fort_Wayne','America/Indiana/Vincennes','America/Indiana/Winamac','America/Indiana/Marengo','America/Indiana/Petersburg','America/Indiana/Vevay','America/Chicago','America/Indiana/Tell_City','America/Indiana/Knox','America/Knox_IN','America/Menominee','America/North_Dakota/Center','America/North_Dakota/New_Salem','America/North_Dakota/Beulah','America/Denver','America/Boise','America/Phoenix','America/Los_Angeles','America/Anchorage','America/Juneau','America/Sitka','America/Metlakatla','America/Yakutat','America/Nome','America/Adak','Pacific/Honolulu','America/Puerto_Rico','Pacific/Guam']);
+const is12h = tz => typeof tz === 'string' && (US_TZ.has(tz) || tz.startsWith('US/'));
+// "19:30" -> "7:30 PM" για μαγαζιά στις ΗΠΑ, αλλιώς όπως είναι. Ό,τι δεν είναι ώρα (π.χ. "any") μένει ίδιο.
+function fmtTime(t, tz) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(t == null ? '' : t));
+  if (!m || !is12h(tz)) return t == null ? '' : String(t);
+  const h = +m[1];
+  return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`;
+}
+
 // Παλιά ονόματα (ώρα Αθήνας)
 const athensToMs = (date, time) => localToMs(date, time, TZ);
 const athensDay = ms => localDay(ms, TZ);
@@ -46,4 +57,4 @@ function icsStamp(ms) {
   return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 }
 
-module.exports = { TZ, validTz, tzOr, localToMs, localDay, shopTz, athensToMs, athensDay, icsStamp };
+module.exports = { TZ, validTz, tzOr, localToMs, localDay, shopTz, athensToMs, athensDay, icsStamp, is12h, fmtTime };

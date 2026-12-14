@@ -1889,7 +1889,7 @@
         // Γλώσσες της σελίδας κράτησης (ο πελάτης βλέπει και τα email στη γλώσσα που διάλεξε)
         const TR_LANGS = ['el', 'en', 'de', 'fr', 'it', 'es', 'tr', 'pt'];
         const TR_LOCALE = { el: 'el-GR', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', tr: 'tr-TR', pt: 'pt-PT' };
-        const trLocale = () => TR_LOCALE[currentLang] || 'en-GB';
+        const trLocale = () => (currentLang === 'en' && trIs12h()) ? 'en-US' : (TR_LOCALE[currentLang] || 'en-GB');
         function t(key) { const d = translations[currentLang] || translations.en; return d[key] !== undefined ? d[key] : (currentLang === 'el' ? translations.el[key] : translations.en[key]) || translations.el[key] || key; }
 
         window.setLang = function(lang) {
@@ -2456,6 +2456,15 @@
         let shopHoursWeek = null, shopCapacity = null, fallbackOpen = 8, fallbackClose = 23, takenByTime = {};
         // Ζώνη ώρας του καταστήματος: «σήμερα» και οι ώρες που πέρασαν μετράνε με την ώρα του εστιατορίου, όχι του επισκέπτη
         let shopTz = 'Europe/Athens';
+        // Μαγαζιά στις ΗΠΑ: ώρα σε 12ωρο (7:30 PM)
+        const TR_US_TZ = /^(America\/(New_York|Detroit|Kentucky\/\w+|Louisville|Indiana\/\w+|Indianapolis|Fort_Wayne|Knox_IN|Chicago|Menominee|North_Dakota\/\w+|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Puerto_Rico)|Pacific\/(Honolulu|Guam)|US\/\w+)$/;
+        function trIs12h() { try { return TR_US_TZ.test(shopTz); } catch (e) { return false; } }
+        function trFmtT(tm) {
+            const m = /^(\d{1,2}):(\d{2})$/.exec(tm || '');
+            if (!m || !trIs12h()) return tm;
+            const h = +m[1];
+            return (h % 12 || 12) + ':' + m[2] + ' ' + (h < 12 ? 'AM' : 'PM');
+        }
         function whNormalize(w) {
             const out = {};
             WH_DAYS.forEach(d => {
@@ -2544,9 +2553,9 @@
                 const div = document.createElement('div');
                 div.className = 'time-slot' + (full || tooMany ? ' full' : '');
                 div.dataset.time = time;
-                div.innerHTML = full ? `${time}<small>${t('slot_full')}</small>` : time;
+                div.innerHTML = full ? `${trFmtT(time)}<small>${t('slot_full')}</small>` : trFmtT(time);
                 if (tooMany) div.title = t('slot_too_many');
-                const opt = document.createElement('option'); opt.value = time; opt.innerText = full ? `${time} (${t('slot_full')})` : time;
+                const opt = document.createElement('option'); opt.value = time; opt.innerText = full ? `${trFmtT(time)} (${t('slot_full')})` : trFmtT(time);
                 if (full || tooMany) { opt.disabled = true; trFullTimes.push(time); } else { div.onclick = () => updateSelection(time); available++; }
                 timeSelect.appendChild(opt);
                 timeContainer.appendChild(div);
@@ -2609,7 +2618,7 @@
             const sel = document.getElementById('wl-time');
             sel.innerHTML = '';
             if (trFullTimes.length > 1) { const o = document.createElement('option'); o.value = 'any'; o.innerText = t('wl_any'); sel.appendChild(o); }
-            trFullTimes.forEach(tm => { const o = document.createElement('option'); o.value = tm; o.innerText = tm; sel.appendChild(o); });
+            trFullTimes.forEach(tm => { const o = document.createElement('option'); o.value = tm; o.innerText = trFmtT(tm); sel.appendChild(o); });
             const when = new Intl.DateTimeFormat(trLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(date + 'T12:00:00Z'));
             document.getElementById('wl-sum').innerHTML = '';
             const b = document.createElement('b'); b.innerText = when;
@@ -2682,7 +2691,7 @@
             const start = trShopToMs(bk.date, bk.time);
             const shopName = document.getElementById('shop-display').innerText || shopID;
             const address = (document.querySelector('#client-address span') || {}).innerText || '';
-            document.getElementById('done-when').innerText = new Intl.DateTimeFormat(trLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(bk.date + 'T12:00:00Z')) + ' · ' + bk.time;
+            document.getElementById('done-when').innerText = new Intl.DateTimeFormat(trLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(bk.date + 'T12:00:00Z')) + ' · ' + trFmtT(bk.time);
             document.getElementById('done-what').innerText = bk.guests + ' ' + t('done_persons') + ' · ' + shopName;
 
             const title = t('cal_prefix') + shopName + ' (' + bk.guests + ' ' + t('done_persons') + ')';

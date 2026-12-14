@@ -3,7 +3,7 @@ const { getDb } = require('./_shared/firebase');
 const { json, preflightOk } = require('./_shared/respond');
 const { locationLabel } = require('./_shared/location');
 const { googleCalendarUrl, icsUrl } = require('./_shared/calendar');
-const { shopTz } = require('./_shared/time');
+const { shopTz, fmtTime } = require('./_shared/time');
 const { normLang, msg, fmtDate, occasionLabel } = require('./_shared/i18n');
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -117,7 +117,7 @@ exports.handler = async (event) => {
 
     const cancelUrl = `https://tablereserve.gr/cancel.html?token=${cancelToken}&shop=${shopId}&id=${bookingId}&lang=${normLang(lang)}`;
 
-    const mail = buildCustomerEmail({ booking, shopName, gcalUrl, appleUrl, walletUrl, cancelUrl, lang });
+    const mail = buildCustomerEmail({ booking: { ...booking, time: fmtTime(booking.time, tz) }, shopName, gcalUrl, appleUrl, walletUrl, cancelUrl, lang });
     await resend.emails.send({
       from: 'TableReserve <noreply@tablereserve.gr>',
       to: booking.email,

@@ -4864,7 +4864,7 @@
             box.innerHTML = `<h3>${svgI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 16)} ${t('wl_title')} <span class="n">${rows.length}</span></h3>
                 <p class="sub">${t('wl_sub')}</p>` + rows.map(r => `
                 <div class="wl-row">
-                    <div class="wl-when">${r.time === 'any' ? repEsc(t('wl_any')) : repEsc(r.time)}<small>${new Date(r.date + 'T12:00:00').toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'numeric' })}</small></div>
+                    <div class="wl-when">${r.time === 'any' ? repEsc(t('wl_any')) : repEsc(trTm(r.time))}<small>${new Date(r.date + 'T12:00:00').toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'numeric' })}</small></div>
                     <div class="wl-who"><strong>${repEsc(r.name)}</strong> · ${repEsc(r.guests)} ${t('wl_guests')}<br><a href="tel:${repEsc(r.phone)}">${repEsc(r.phone)}</a></div>
                     <span class="wl-st${r.status === 'notified' ? ' on' : ''}">${r.status === 'notified' ? t('wl_notified') + (r.notifiedAt ? ' ' + new Date(r.notifiedAt).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) : '') : t('wl_waiting')}</span>
                     <button class="icon-btn danger" title="${t('delete_text')}" aria-label="${t('delete_text')}" onclick="removeWaitlist('${shop}','${r.date}','${r.id}')">${svgI('<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>', 14)}</button>
@@ -4954,7 +4954,7 @@
                         </div>`;
                 div.innerHTML = `
                     <div class="card-header">
-                        <div class="time-badge">${repEsc(res.time)}</div>
+                        <div class="time-badge">${repEsc(trTm(res.time))}</div>
                         <div class="date-text">${repEsc(res.date)}${isNew ? ` <span class="new-badge">${t('bk_new')}</span>` : ''}${res.test ? ` <span class="tr-badge test">${trT('badge_test')}</span>` : res.sample ? ` <span class="tr-badge">${trT('badge_sample')}</span>` : ''}</div>
                         ${acts}
                     </div>
@@ -5056,7 +5056,7 @@
                 if (h !== '') hourMap[h] = (hourMap[h] || 0) + 1;
             });
             const sortedHours = Object.keys(hourMap).sort((a, b) => a - b);
-            drawChart('chart-hours', 'bar', sortedHours.map(h => h + ':00'), sortedHours.map(h => hourMap[h]), '#3b82f6');
+            drawChart('chart-hours', 'bar', sortedHours.map(trH), sortedHours.map(h => hourMap[h]), '#3b82f6');
 
             const dowLabels = currentLang === 'el' ? ['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'] : currentLang === 'en' ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : trWeekdays('short');
             const dowCounts = [0,0,0,0,0,0,0];
@@ -5420,7 +5420,7 @@
             const hk = Object.keys(hours).sort((a, b) => hours[b] - hours[a]);
             if (hk.length) {
                 const top = hk[0], top2 = hk.slice(0, 2).reduce((s, h) => s + hours[h], 0);
-                findings.push(X.peak(top + ':00', hours[top], hk.slice(0, 2).map(h => h + ':00').join(X.and), pct(top2, n)));
+                findings.push(X.peak(trH(top), hours[top], hk.slice(0, 2).map(trH).join(X.and), pct(top2, n)));
                 if (pct(top2, n) >= 50) tips.push(X.peak_tip);
             }
 
@@ -5749,7 +5749,7 @@
             const opts = [`<option value="">${t('nb_pick_time')}</option>`];
             if (slots === null) opts.push(`<option value="" disabled>${t('nb_closed')}</option>`);
             const list = (slots || []).slice();
-            if (selected && !list.includes(selected)) opts.push(`<option value="${selected}">${selected} · ${t('nb_out_hours')}</option>`);
+            if (selected && !list.includes(selected)) opts.push(`<option value="${selected}">${trTm(selected)} · ${t('nb_out_hours')}</option>`);
             list.forEach(s => {
                 const b = booked[s] || 0;
                 let info = b ? `${b} ${t('nb_booked')}` : '';
@@ -5758,7 +5758,7 @@
                     info = free <= 0 ? t('nb_full') : `${free} ${t('nb_free')}`;
                     if (free > 0 && party > free) info += ' ⚠';
                 }
-                opts.push(`<option value="${s}">${s}${info ? ' · ' + info : ''}</option>`);
+                opts.push(`<option value="${s}">${trTm(s)}${info ? ' · ' + info : ''}</option>`);
             });
             opts.push(`<option value="__other">${t('nb_other_time')}</option>`);
             sel.innerHTML = opts.join('');
@@ -5981,7 +5981,7 @@
                 const st = x.status === 'cancelled' ? `<em class="muted">${t('bk_cancelled')}</em>`
                     : x.attendance === 'noshow' ? `<em class="bad">${t('att_noshow')}</em>`
                     : x.attendance === 'arrived' ? `<em class="ok">${t('att_arrived')}</em>`
-                    : x.date >= today ? `<em class="muted">${repEsc(x.time || '')}</em>` : '';
+                    : x.date >= today ? `<em class="muted">${repEsc(trTm(x.time || ''))}</em>` : '';
                 return `<div><span>${repEsc(x.date)} · ${repEsc(x.guests)} ${t('guests_label')}</span>${st}</div>`;
             }).join('');
             gpModal.classList.add('open');
@@ -6670,7 +6670,7 @@
             flDayRes(flDate).forEach(r => { if (/^\d{2}:\d{2}$/.test(r.time || '')) set.add(r.time); });
             const opts = [...set].sort();
             sel.innerHTML = (slots === null ? `<option value="" disabled>${repEsc(flT('closed_day'))}</option>` : '')
-                + opts.map(s => `<option value="${s}">${s}</option>`).join('');
+                + opts.map(s => `<option value="${s}">${trTm(s)}</option>`).join('');
             if (flTime) sel.value = flTime;
         }
 
@@ -6708,7 +6708,7 @@
             const pr = flPickRes && allReservations.find(r => r.id === flPickRes);
             if (flPickRes && (!pr || edit)) flPickRes = null;
             flEl('fl-hint').classList.toggle('on', !!(flPickRes && !edit));
-            if (flPickRes && pr) flEl('fl-hint-t').textContent = flT('pick_hint', { name: pr.name || '', time: pr.time || '', g: pr.guests || '' });
+            if (flPickRes && pr) flEl('fl-hint-t').textContent = flT('pick_hint', { name: pr.name || '', time: trTm(pr.time || ''), g: pr.guests || '' });
             flRenderZones(zones, edit);
             flRenderCanvas(edit);
             flRenderSide(edit);
@@ -6744,8 +6744,8 @@
                     cls += ' ' + S.st;
                     if (S.r) {
                         const nm = String(S.r.name || '').split(' ')[0];
-                        sub = S.st === 'soon' ? `${S.r.time} · ${S.r.guests}` : `${S.r.time} · ${nm}`;
-                        aria += ', ' + flT('lg_' + S.st) + ' ' + S.r.time + ' ' + (S.r.name || '');
+                        sub = S.st === 'soon' ? `${trTm(S.r.time)} · ${S.r.guests}` : `${trTm(S.r.time)} · ${nm}`;
+                        aria += ', ' + flT('lg_' + S.st) + ' ' + trTm(S.r.time) + ' ' + (S.r.name || '');
                     } else aria += ', ' + flT('lg_free');
                     if (pr) cls += S.st === 'free' && !flClash(pr, [tb.id]) ? ' target' : ' dim';
                 } else if (tb.id === flSel) cls += ' sel';
@@ -6835,7 +6835,7 @@
                 <div class="fl-panel"><h4>${repEsc(flT('unassigned'))}${ua.length ? ` <small>${ua.length}</small>` : ''}</h4>
                     ${!day.length ? `<p class="fl-muted">${repEsc(flT('no_bookings_day'))}</p>`
                     : !ua.length ? `<p class="fl-muted">${repEsc(flT('unassigned_none'))}</p>`
-                    : `<div class="fl-ua">${ua.map(r => `<button type="button" data-pick="${repEsc(r.id)}" class="${r.id === flPickRes ? 'on' : ''}"><b>${repEsc(r.time)}</b><span>${repEsc(r.name)}</span><em>${repEsc(r.guests)} ${repEsc(t('guests_label'))}</em></button>`).join('')}</div>
+                    : `<div class="fl-ua">${ua.map(r => `<button type="button" data-pick="${repEsc(r.id)}" class="${r.id === flPickRes ? 'on' : ''}"><b>${repEsc(trTm(r.time))}</b><span>${repEsc(r.name)}</span><em>${repEsc(r.guests)} ${repEsc(t('guests_label'))}</em></button>`).join('')}</div>
                     <button type="button" class="rv-btn" id="fl-auto-all" style="width:100%;justify-content:center;margin-top:10px;">${svgI('<path d="m12 3 1.9 5.8L20 9l-4.9 3.6L16.9 19 12 15.4 7.1 19l1.8-6.4L4 9l6.1-.2z"/>', 15)}${repEsc(flT('auto_all'))}</button>
                     <p class="fl-muted" style="margin:8px 2px 0;font-size:.78rem;">${repEsc(flT('auto_help'))}</p>`}
                 </div>`;
@@ -6985,7 +6985,7 @@
             const ids = String(tid || '').split(',').filter(Boolean);
             if (ids.length) {
                 const c = flClash(r, ids);
-                if (c && !confirm(flT('busy_q', { n: flNames(ids.filter(id => flHasT(c, id))), time: c.time, name: c.name || '' }))) return false;
+                if (c && !confirm(flT('busy_q', { n: flNames(ids.filter(id => flHasT(c, id))), time: trTm(c.time), name: c.name || '' }))) return false;
             }
             try {
                 await update(ref(db, `reservations/${currentAdminShop}/${resId}`), { table: ids.length ? ids.join(',') : null });
@@ -7031,7 +7031,7 @@
                 const tbs = flTablesIn(z.id); if (!tbs.length) return '';
                 return (flZonesList().length > 1 ? `<div class="zn">${repEsc(z.n)}</div>` : '') + tbs.map(tb => {
                     const c = flClash(r, [tb.id]);
-                    const st = c ? `<span class="st busy">${repEsc(flT('st_busy', { time: c.time, name: String(c.name || '').split(' ')[0] }))}</span>`
+                    const st = c ? `<span class="st busy">${repEsc(flT('st_busy', { time: trTm(c.time), name: String(c.name || '').split(' ')[0] }))}</span>`
                         : tb.s < g ? `<span class="st small">${repEsc(flT('st_small', { s: tb.s }))}</span>`
                         : `<span class="st">${repEsc(flT('st_free'))}</span>`;
                     return `<button type="button" class="it${r.table === tb.id ? ' cur' : ''}" data-assign="${repEsc(tb.id)}"><b>${repEsc(tb.n)}</b><span>${repEsc(flT('seats_n', { n: tb.s }))}</span>${st}</button>`;
@@ -7042,13 +7042,13 @@
                 .sort((a, b) => flSeats(a) - flSeats(b) || a.length - b.length).slice(0, 12);
             const joins = grps.length ? `<div class="zn">${repEsc(flT('joins'))}</div>` + grps.map(x => {
                 const c = flClash(r, x), key = x.join(',');
-                const st = c ? `<span class="st busy">${repEsc(flT('st_busy', { time: c.time, name: String(c.name || '').split(' ')[0] }))}</span>` : `<span class="st">${repEsc(flT('st_free'))}</span>`;
+                const st = c ? `<span class="st busy">${repEsc(flT('st_busy', { time: trTm(c.time), name: String(c.name || '').split(' ')[0] }))}</span>` : `<span class="st">${repEsc(flT('st_free'))}</span>`;
                 return `<button type="button" class="it${r.table === key ? ' cur' : ''}" data-assign="${repEsc(key)}"><b>${repEsc(flNames(x))}</b><span>${repEsc(flT('seats_n', { n: flSeats(x) }))}</span>${st}</button>`;
             }).join('') : '';
             const none = r.table ? `<button type="button" class="it" data-assign=""><span>${repEsc(flT('no_table'))}</span></button>` : '';
             const sug = flAutoPick(r);
             const auto = sug && sug !== r.table ? `<button type="button" class="it fl-sug" data-assign="${repEsc(sug)}">${svgI('<path d="m12 3 1.9 5.8L20 9l-4.9 3.6L16.9 19 12 15.4 7.1 19l1.8-6.4L4 9l6.1-.2z"/>', 15)}<span>${repEsc(flT('auto_sug', { n: flNames(sug.split(',')) }))}</span></button>` : '';
-            flOpenModal(flT('assign_title', { name: r.name || '' }), flT('assign_sub', { date: nbFmtDate(r.date), time: r.time || '', g: r.guests || '' }),
+            flOpenModal(flT('assign_title', { name: r.name || '' }), flT('assign_sub', { date: nbFmtDate(r.date), time: trTm(r.time || ''), g: r.guests || '' }),
                 `<div class="fl-list" data-res="${repEsc(resId)}">${auto}${rows}${joins}${none}</div>`);
         };
 
@@ -7058,10 +7058,10 @@
             const day = flDayRes(flDate).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
             const on = day.filter(r => flHasT(r, tid));
             const ua = day.filter(r => !flValidT(r));
-            const onHtml = on.length ? on.map(r => `<div class="it${r.attendance === 'arrived' ? ' ok' : ''}"><b>${repEsc(r.time)}</b><span>${repEsc(r.name)} · ${repEsc(r.guests)} ${repEsc(t('guests_label'))}${flTids(r).length > 1 ? ' · ' + repEsc(flNames(flTids(r))) : ''}</span>${r.attendance === 'arrived' ? `<span class="st">${repEsc(flT('arrived'))}</span>` : ''}<button type="button" class="x" data-unassign="${repEsc(r.id)}">${repEsc(flT('remove'))}</button></div>`).join('')
+            const onHtml = on.length ? on.map(r => `<div class="it${r.attendance === 'arrived' ? ' ok' : ''}"><b>${repEsc(trTm(r.time))}</b><span>${repEsc(r.name)} · ${repEsc(r.guests)} ${repEsc(t('guests_label'))}${flTids(r).length > 1 ? ' · ' + repEsc(flNames(flTids(r))) : ''}</span>${r.attendance === 'arrived' ? `<span class="st">${repEsc(flT('arrived'))}</span>` : ''}<button type="button" class="x" data-unassign="${repEsc(r.id)}">${repEsc(flT('remove'))}</button></div>`).join('')
                 : `<p class="fl-muted">${repEsc(flT('tbl_none_day'))}</p>`;
             const uaHtml = ua.length ? `<label style="display:block;font-size:.78rem;font-weight:600;color:var(--text-muted);margin:16px 0 6px;">${repEsc(flT('place_here'))}</label>
-                <div class="fl-list">${ua.map(r => { const c = flClash(r, [tid]); return `<button type="button" class="it" data-place="${repEsc(r.id)}"><b>${repEsc(r.time)}</b><span>${repEsc(r.name)} · ${repEsc(r.guests)} ${repEsc(t('guests_label'))}</span>${c ? `<span class="st busy">${repEsc(flT('st_busy', { time: c.time, name: String(c.name || '').split(' ')[0] }))}</span>` : ''}</button>`; }).join('')}</div>` : '';
+                <div class="fl-list">${ua.map(r => { const c = flClash(r, [tid]); return `<button type="button" class="it" data-place="${repEsc(r.id)}"><b>${repEsc(trTm(r.time))}</b><span>${repEsc(r.name)} · ${repEsc(r.guests)} ${repEsc(t('guests_label'))}</span>${c ? `<span class="st busy">${repEsc(flT('st_busy', { time: trTm(c.time), name: String(c.name || '').split(' ')[0] }))}</span>` : ''}</button>`; }).join('')}</div>` : '';
             flOpenModal(flT('table_n', { n: tb.n }), flT('seats_n', { n: tb.s }) + ' · ' + nbFmtDate(flDate),
                 `<label style="display:block;font-size:.78rem;font-weight:600;color:var(--text-muted);margin:0 0 6px;">${repEsc(flT('day_list'))}</label><div class="fl-list" data-tid="${repEsc(tid)}">${onHtml}</div>${uaHtml}`);
             flModal.dataset.tid = tid;
@@ -7356,6 +7356,21 @@
 
         // ======= ΖΩΝΗ ΩΡΑΣ =======
         const TR_DEFAULT_TZ = 'Europe/Athens';
+        // Μαγαζιά στις ΗΠΑ: ώρα σε 12ωρο (7:30 PM). Η ζώνη ώρας του μαγαζιού μπαίνει στο window.__trTz όταν φορτώνει το προφίλ.
+        function trIs12h() { return /^(America\/(New_York|Detroit|Kentucky\/\w+|Louisville|Indiana\/\w+|Indianapolis|Fort_Wayne|Knox_IN|Chicago|Menominee|North_Dakota\/\w+|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Puerto_Rico)|Pacific\/(Honolulu|Guam)|US\/\w+)$/.test(window.__trTz || ''); }
+        function trTm(tm) {
+            const m = /^(\d{1,2}):(\d{2})$/.exec(tm == null ? '' : String(tm));
+            if (!m || !trIs12h()) return tm == null ? '' : String(tm);
+            const h = +m[1];
+            return (h % 12 || 12) + ':' + m[2] + ' ' + (h < 12 ? 'AM' : 'PM');
+        }
+        // Ώρα «19» των στατιστικών -> «7 PM» ή «19:00»
+        function trH(h) { return trIs12h() ? ((+h % 12 || 12) + ' ' + (+h < 12 ? 'AM' : 'PM')) : h + ':00'; }
+        function trSetTz(z) {
+            const was = trIs12h();
+            window.__trTz = z || '';
+            if (was !== trIs12h() && currentAdminShop) { try { renderDashboard(currentAdminShop); } catch (e) {} }
+        }
         const trValidTz = z => { if (typeof z !== 'string' || !z) return false; try { new Intl.DateTimeFormat('en-US', { timeZone: z }); return true; } catch (e) { return false; } };
         const trDeviceTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
         function trTzOffset(z) {
@@ -7401,6 +7416,7 @@
                 setVal('prof-capacity', p.capacity ? String(p.capacity) : '');
                 setVal('prof-maxparty', p.maxParty ? String(p.maxParty) : '');
                 fillTzSelect(p.tz);
+                trSetTz(p.tz);
                 if (full.logoPhoto) setChipLogo(full.logoPhoto);
                 ['prof-tagline','prof-description'].forEach(id => {
                     const el = document.getElementById(id);

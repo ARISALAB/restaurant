@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TableReserve: restaurant reservations with no per-cover fees | $99 a year</title>
+<meta name="description" content="Restaurant reservation system for US restaurants: 24/7 online bookings, reminders 2 hours before, waitlist, floor plan and a Book button on Google Maps. $99 a year, no per-cover fees. Free for 14 days.">
+<link rel="canonical" href="https://tablereserve.gr/us/">
+<link rel="alternate" hreflang="el" href="https://tablereserve.gr/">
+<link rel="alternate" hreflang="en" href="https://tablereserve.gr/en/">
+<link rel="alternate" hreflang="en-US" href="https://tablereserve.gr/us/">
+<link rel="alternate" hreflang="de" href="https://tablereserve.gr/de/">
+<link rel="alternate" hreflang="fr" href="https://tablereserve.gr/fr/">
+<link rel="alternate" hreflang="it" href="https://tablereserve.gr/it/">
+<link rel="alternate" hreflang="es" href="https://tablereserve.gr/es/">
+<link rel="alternate" hreflang="tr" href="https://tablereserve.gr/tr/">
+<link rel="alternate" hreflang="pt" href="https://tablereserve.gr/pt/">
+<link rel="alternate" hreflang="x-default" href="https://tablereserve.gr/en/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Syne:wght@400;500;600&family=Sora:wght@600;700;800&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#09090a">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#09090a;--bg2:#111113;--bg3:#161618;--card:#131315;--accent:#2563eb;--accent2:#1d4ed8;--accent-t:#6b9bff;--text:#ede8df;--muted:#c8c4bb;--dim:#8f8b83;--border:rgba(37,99,235,0.14);--border2:rgba(255,255,255,0.07);--ok:#4ade80}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;font-weight:300;line-height:1.65;overflow-x:clip}
+a{color:var(--accent-t)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-t);outline-offset:3px;border-radius:6px}
+img{max-width:100%;height:auto;display:block}
+b,strong{font-weight:500}
+p,li,h1,h2,h3,a,span{overflow-wrap:break-word}
+.wrap{padding:0 6%}
+
+/* NAV (ίδιο με τις άλλες σελίδες) */
+nav{position:sticky;top:0;z-index:200;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(9,9,10,0.86);border-bottom:0.5px solid var(--border2)}
+.nav-in{padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
+.logo{font-family:'Playfair Display',serif;font-size:21px;letter-spacing:-.3px;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0}
+.logo em{font-style:normal;color:var(--accent)}
+.nav-r{display:flex;align-items:center;min-width:0}
+.nav-cta{background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:10px 22px;border-radius:40px;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px)}
+#navLogin{white-space:nowrap}
+.lang{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c8c4bb' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;color:var(--muted);font:600 12px Syne,sans-serif;border:0.5px solid var(--border2);border-radius:20px;padding:5px 24px 5px 10px;margin-right:14px;cursor:pointer}
+.lang option{background:#161618;color:var(--text)}
+nav ul.tn{display:flex;gap:30px;list-style:none;align-items:center}
+nav ul.tn>li>a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .2s;padding:8px 0;display:inline-block}
+nav ul.tn>li>a:hover,nav ul.tn>li>a[aria-current="page"]{color:var(--text)}
+nav ul.tn>li>a span{font-size:10px;opacity:.7}
+.dd{position:relative}
+.dd-p{display:none;position:absolute;top:100%;left:-18px;min-width:290px;padding:8px;margin-top:6px;background:#131315;border:0.5px solid rgba(255,255,255,.1);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);flex-direction:column;z-index:300}
+.dd-p::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
+.dd:hover .dd-p,.dd:focus-within .dd-p{display:flex}
+.dd-p a{display:block;padding:11px 14px;border-radius:10px;text-decoration:none;color:var(--text)}
+.dd-p a:hover,.dd-p a[aria-current="page"]{background:rgba(37,99,235,.12)}
+.dd-p b{display:block;font-size:13.5px;font-weight:500}
+.dd-p small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.mnav{display:none;position:static;margin-left:10px;flex-shrink:0}
+.mnav summary{list-style:none;cursor:pointer;width:42px;height:42px;border-radius:12px;border:0.5px solid rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary span{width:18px;height:1.5px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+.mnav[open] summary span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.mnav[open] summary span:nth-child(2){opacity:0}
+.mnav[open] summary span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.mnav-p{position:absolute;left:0;right:0;top:100%;background:#0d0d0f;border-bottom:0.5px solid rgba(255,255,255,.1);padding:10px 5% 18px;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.6);max-height:calc(100vh - 70px);overflow:auto}
+.mnav-p a{padding:14px 4px;border-bottom:0.5px solid rgba(255,255,255,.06);color:var(--text);text-decoration:none;font-size:16px}
+.mnav-p a:last-child{border-bottom:none;color:var(--accent-t)}
+#navUser{min-width:0}
+#navUser>span:last-child{min-width:0}
+#navUser>span:last-child>span{white-space:nowrap}
+
+/* Τυπογραφία & κουμπιά (ίδια με τις άλλες σελίδες) */
+.kicker{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-t);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:20px;height:1px;background:var(--accent-t)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5.4vw,66px);line-height:1.06;letter-spacing:-1.5px;margin-bottom:26px;font-weight:500}
+h1 em,h2 em{font-style:italic;color:var(--accent-t)}
+h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4.2vw,50px);line-height:1.1;letter-spacing:-1.2px;margin-bottom:18px;max-width:760px;font-weight:500}
+h3{font-size:16px;font-weight:500;margin-bottom:8px;line-height:1.4}
+.lead{font-size:16px;color:var(--muted);max-width:620px;line-height:1.75}
+.hero .lead{font-size:18px;max-width:640px;margin-bottom:36px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Syne',sans-serif;font-size:15px;padding:16px 32px;border-radius:40px;text-decoration:none;transition:background .2s,transform .15s,border-color .2s,color .2s}
+.btn-main{background:var(--accent);color:#fff;font-weight:500}
+.btn-main:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-line{border:0.5px solid rgba(237,232,223,.2);color:var(--text)}
+.btn-line:hover{border-color:var(--accent-t);color:var(--accent-t)}
+.tlink{color:var(--accent-t);font-weight:500;text-decoration:none}
+.tlink:hover{text-decoration:underline}
+
+/* HERO */
+.hero{padding:64px 0 88px;position:relative;overflow:hidden;isolation:isolate}
+.hero::after{content:'';position:absolute;right:-10%;top:-40px;width:620px;height:620px;background:radial-gradient(closest-side,rgba(37,99,235,.16),transparent);pointer-events:none;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:56px;align-items:center}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-terms{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;margin-top:30px;font-size:14px;color:var(--muted)}
+.hero-terms li{display:flex;align-items:center;gap:8px}
+.hero-terms li::before{content:'✓';color:var(--accent-t);font-weight:600}
+
+/* ===== Admin mock: ίδιο στυλ με τον πίνακα διαχείρισης ===== */
+.hero-vid{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:720/870;max-height:640px;margin-left:auto;background:#09090a}.hero-vid video,.hero-vid img{display:block;width:100%;height:100%;object-fit:cover}.adm{border-radius:16px;overflow:hidden;border:0.5px solid var(--border2);box-shadow:0 30px 80px rgba(0,0,0,.45);background:#f0f2f7;font-family:'DM Sans',system-ui,sans-serif;color:#0f172a;font-size:14px;line-height:1.45;font-weight:400;max-height:620px;position:relative;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.adm-bar{background:#e4e7ee;border-bottom:1px solid #d9dde6;padding:9px 12px;display:flex;align-items:center}
+.adm-bar span{font-size:12px;color:#64748b;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:3px 10px}
+.adm-in{padding:14px}
+.adm svg{display:inline-block}
+.adm strong{font-weight:700}
+.adm .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.adm .stat-card{border-radius:14px;padding:14px;text-align:center}
+.adm .stat-card.blue{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff}
+.adm .stat-card.dark{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff}
+.adm .stat-label{font-size:.75em;font-weight:600;opacity:.8;text-transform:uppercase;letter-spacing:.05em}
+.adm .stat-value{font-size:1.8em;font-weight:800;font-family:'Sora',sans-serif;margin-top:2px;line-height:1.2}
+.adm .booking-card{background:#fff;border-radius:14px;border:1px solid #e2e8f0;margin-bottom:10px;overflow:hidden}
+.adm .card-header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+.adm .time-badge{background:#2563eb;color:#fff;font-size:.85em;font-weight:800;padding:3px 11px;border-radius:20px;font-family:'Sora',sans-serif}
+.adm .date-text{color:#64748b;font-size:.85em;font-weight:600;flex:1}
+.adm .new-badge{font-size:.68em;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+.adm .att{display:inline-flex;gap:5px}
+.adm .att-btn{display:inline-flex;align-items:center;gap:4px;font-size:.76em;font-weight:600;padding:4px 9px;border-radius:6px;border:1px solid #e2e8f0;background:#fff;color:#64748b}
+.adm .att-btn.on.ok{background:#dcfce7;border-color:#86efac;color:#166534}
+.adm .card-acts{display:inline-flex;gap:5px}
+.adm .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:26px;border-radius:6px;border:1px solid #e2e8f0;background:#fff;color:#64748b}
+.adm .card-body{padding:12px 14px}
+.adm .customer-name{font-size:1.05em;font-weight:700;font-family:'Sora',sans-serif;margin-bottom:7px;display:inline-flex;align-items:center;gap:6px}
+.adm .customer-name svg{color:#94a3b8}
+.adm .g-chips{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 8px}
+.adm .g-chip{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+.adm .g-chip.vip{background:#fef9c3;color:#854d0e;border-color:#fde68a}
+.adm .g-chip.allergy{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.adm .g-chip.visits{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe}
+.adm .g-note{font-size:.84em;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:5px 9px;margin:0 0 9px}
+.adm .info-row{display:flex;gap:7px 14px;color:#64748b;font-size:.86em;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+.adm .ir{display:inline-flex;align-items:center;gap:5px}
+.adm .ir svg{color:#94a3b8;flex-shrink:0}
+.adm .src-tag{display:inline-flex;align-items:center;gap:5px;padding:1px 9px 1px 7px;border-radius:999px;font-size:.86em;font-weight:600;border:1px solid transparent;line-height:1.6}
+.adm .src-google{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe}
+.adm .src-social{background:#faf5ff;color:#7e22ce;border-color:#f3e8ff}
+.adm .src-phone{background:#fff7ed;color:#c2410c;border-color:#ffedd5}
+.adm .booked-at{display:inline-flex;align-items:center;gap:5px;font-size:.86em;color:#64748b}
+.adm .fl-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #0f766e;color:#0f766e;background:#f0fdfa;font-size:.88em;font-weight:700;padding:2px 9px;border-radius:999px}
+.adm .occasion-tag{display:inline-block;background:#fef3c7;color:#92400e;font-size:.8em;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.adm .comments-box{background:#f8fafc;border-left:3px solid #2563eb;padding:7px 11px;border-radius:0 8px 8px 0;font-size:.85em;color:#64748b;margin-bottom:9px}
+.adm .call-button{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-radius:8px;font-size:.85em;font-weight:700}
+
+/* Λωρίδα */
+.strip{background:var(--bg2);border-top:0.5px solid var(--border2);border-bottom:0.5px solid var(--border2);padding:0}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip p{padding:30px 28px 30px 0;font-size:14px;color:var(--muted);line-height:1.7}
+.strip p+p{padding-left:28px;border-left:0.5px solid var(--border2)}
+.strip b{display:block;font-family:'Playfair Display',serif;font-size:20px;font-weight:500;color:var(--text);margin-bottom:4px}
+
+/* Μια Παρασκευή */
+.day{margin-top:56px;border:0.5px solid var(--border2);border-radius:18px;overflow:hidden;background:var(--card)}
+.ev{display:grid;grid-template-columns:140px minmax(0,1fr) 200px;gap:28px;padding:28px 30px;border-top:0.5px solid var(--border2)}
+.ev:first-child{border-top:none}
+.ev-time{font-family:'Playfair Display',serif;font-size:30px;line-height:1.1;color:var(--accent-t)}
+.ev-time small{display:block;font-family:'Syne',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--dim);margin-top:4px}
+.ev h3{font-size:16px}
+.ev p{font-size:14px;color:var(--muted);line-height:1.7;max-width:62ch}
+.ev-link{font-size:13px;text-align:right;padding-top:4px}
+
+/* Στη συνδρομή */
+#benefits{background:var(--bg2);border-top:0.5px solid var(--border2);border-bottom:0.5px solid var(--border2)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;margin-top:48px}
+.mi{display:flex;gap:12px;padding:6px 0}
+.mi>div{min-width:0}
+.mi b{display:block;color:var(--text);font-weight:500;font-size:15px}
+.mi small{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
+.mi .dots{display:none}
+.mi .inc{order:-1;font-size:0;flex-shrink:0;width:22px;height:22px;border-radius:50%;background:rgba(37,99,235,.14);margin-top:1px;display:flex;align-items:center;justify-content:center}
+.mi .inc::after{content:'✓';font-size:12px;font-weight:600;color:var(--accent-t)}
+
+/* Κόστος */
+.cost-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 56px;align-items:start}
+.cost-copy ul{list-style:none;margin-top:30px}
+.cost-copy li{display:block;padding:14px 0;border-bottom:0.5px solid rgba(255,255,255,.05);font-size:13.5px;color:var(--muted);line-height:1.65}
+.cost-copy li:last-child{border-bottom:none}
+.cost-copy li b{display:block;color:var(--text);font-weight:500;margin-bottom:2px;font-size:14.5px}
+.receipt{background:var(--card);border:0.5px solid var(--border2);border-radius:18px;padding:34px 30px}
+.rc-h{font-size:15px;font-weight:500;margin-bottom:22px}
+.rc-row{margin-bottom:22px}
+.rc-row label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.rc-row label b{color:var(--text);font-weight:500;white-space:nowrap}
+.rc-row input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.rc-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-size:13.5px;color:var(--muted)}
+.rc-line strong{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:var(--text);line-height:1}
+.rc-line.strike strong{text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.rc-line:not(.strike) strong{color:var(--accent-t)}
+.rc-sep{border-top:0.5px solid var(--border2);margin:6px 0}
+.rc-total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:18px 16px;border-radius:14px;border:0.5px solid var(--accent);background:linear-gradient(160deg,#0c1428 0%,#111113 100%);font-size:14px;color:var(--text)}
+.rc-total b{font-family:'Playfair Display',serif;font-size:32px;font-weight:400;color:var(--accent-t);line-height:1}
+.rc-note{margin-top:14px;font-size:11.5px;color:var(--muted);opacity:.75;line-height:1.6}
+
+/* Ιδρυτής */
+.founder{background:var(--bg2);border-top:0.5px solid var(--border2);border-bottom:0.5px solid var(--border2)}
+.founder-grid{display:grid;grid-template-columns:220px minmax(0,680px);gap:48px;align-items:center}
+.founder-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:0.5px solid var(--border2)}
+.founder blockquote{font-size:15.5px;line-height:1.8;color:var(--muted)}
+.founder blockquote p+p{margin-top:14px}
+.sig{margin-top:22px;font-size:13px;color:var(--dim)}
+.sig b{display:block;font-family:'Playfair Display',serif;font-size:19px;font-weight:500;color:var(--text);margin-bottom:2px}
+
+/* Βήματα */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border:0.5px solid var(--border2);border-radius:18px;overflow:hidden}
+.step{background:var(--card);padding:34px 30px;border-right:0.5px solid var(--border2)}
+.step:last-child{border-right:none}
+.step .n{width:32px;height:32px;border-radius:50%;background:rgba(37,99,235,.14);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--accent-t);margin-bottom:16px}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.gdata{margin-top:28px;padding:26px 30px;border:0.5px solid var(--border2);border-radius:18px;background:var(--card)}
+.gdata h3{margin:0 0 10px}
+.gdata p,.gdata li{font-size:13.5px;color:var(--muted);line-height:1.7}
+.gdata ul{margin:8px 0 0 18px}
+.gdata a{color:var(--accent-t)}
+
+/* Τιμές */
+#pricing{background:var(--bg2);border-top:0.5px solid var(--border2);border-bottom:0.5px solid var(--border2)}
+.founding{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:26px;padding:10px 18px;border-radius:40px;background:rgba(37,99,235,.10);border:0.5px solid rgba(37,99,235,.35);color:var(--muted);font-size:13px;line-height:1.4}
+.founding b{color:var(--text);font-weight:600}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px;max-width:1000px}
+.price-card{background:var(--card);border:0.5px solid var(--border2);border-radius:18px;padding:36px 30px;position:relative;display:flex;flex-direction:column}
+.price-card.hot{border-color:var(--accent);background:linear-gradient(160deg,#0c1428 0%,#111113 100%)}
+.plan-name{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.hot-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:4px 16px;border-radius:40px;white-space:nowrap}
+.plan-price{font-family:'Playfair Display',serif;font-size:54px;line-height:1;margin-bottom:4px}
+.plan-price small{font-family:'Syne',sans-serif;font-size:16px;font-weight:300;color:var(--muted);margin-left:4px}
+.plan-desc{font-size:13px;color:var(--muted);margin:14px 0 28px;line-height:1.6;flex:1}
+.btn-plan{display:block;text-align:center;padding:14px;border-radius:40px;font-size:14px;font-weight:500;font-family:'Syne',sans-serif;text-decoration:none;transition:all .2s;border:0.5px solid rgba(37,99,235,.3);color:var(--accent-t)}
+.btn-plan:hover{background:rgba(37,99,235,.08)}
+.hot .btn-plan{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hot .btn-plan:hover{background:var(--accent2)}
+.included{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13.5px;color:var(--muted);list-style:none}
+.included li{display:flex;align-items:center;gap:8px}
+.included li::before{content:'✓';color:var(--accent-t);font-weight:600}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+.faq{max-width:780px}
+.faq-item{border-bottom:0.5px solid var(--border2)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;color:var(--text);font-family:'Syne',sans-serif;font-size:16px;font-weight:500}
+.faq-q:hover{color:var(--accent-t)}
+.faq-icon{flex-shrink:0;width:22px;height:22px;position:relative}
+.faq-icon::before,.faq-icon::after{content:'';position:absolute;background:var(--accent-t);top:50%;left:50%;transform:translate(-50%,-50%)}
+.faq-icon::before{width:14px;height:1.5px}
+.faq-icon::after{width:1.5px;height:14px;transition:transform .25s ease}
+.faq-item.open .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg) scale(0)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.open .faq-a{max-height:520px}
+.faq-a p{color:var(--muted);font-size:14.5px;line-height:1.75;padding:0 0 22px}
+.faq-a a{color:var(--accent-t)}
+
+/* Εγγραφή */
+.signup-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.signup-points{list-style:none;margin-top:28px}
+.signup-points li{padding:12px 0;border-bottom:0.5px solid rgba(255,255,255,.05);color:var(--muted);font-size:14.5px}
+.signup-points li b{color:var(--text)}
+.form-wrap{background:var(--card);border:0.5px solid var(--border2);border-radius:22px;padding:44px 40px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-row>*{min-width:0}
+.fg{margin-bottom:20px}
+.form-wrap label{display:block;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.form-wrap input,.form-wrap select{width:100%;background:rgba(255,255,255,.035);border:0.5px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;font-size:14px;font-family:'Syne',sans-serif;font-weight:300;color:var(--text);outline:none;transition:border-color .2s,background .2s}
+.form-wrap input:focus,.form-wrap select:focus{border-color:var(--accent);background:rgba(37,99,235,.04)}
+.form-wrap select option{background:#161618}
+.btn-submit{width:100%;background:var(--accent);color:#fff;border:none;padding:18px;border-radius:40px;font-size:15px;font-weight:500;font-family:'Syne',sans-serif;cursor:pointer;transition:background .2s,transform .15s;margin-top:6px}
+.btn-submit:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-submit:disabled{opacity:.6;cursor:default;transform:none}
+.form-note{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
+.form-note a{color:var(--accent-t)}
+#googleBtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:none;padding:15px;border-radius:40px;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;margin:0 0 6px}
+
+/* Footer */
+footer{border-top:0.5px solid var(--border2);padding:44px 0 36px;font-size:13.5px;color:var(--dim)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;gap:36px;align-items:start}
+footer .logo{display:inline-block;margin-bottom:12px}
+footer p{color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent-t)}
+footer h4{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-t);margin-bottom:12px}
+footer ul{list-style:none}
+footer li{padding:3px 0}
+.legal{margin-top:32px;padding-top:20px;border-top:0.5px solid var(--border2);font-size:12.5px;color:var(--dim)}
+
+.sticky-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;background:rgba(9,9,10,0.95);backdrop-filter:blur(12px);border-top:0.5px solid var(--border2);padding:12px 18px;align-items:center;justify-content:space-between;gap:12px}
+.sticky-bar p{font-size:13px;color:var(--muted);min-width:0}
+.sticky-bar p b{color:var(--text)}
+.sticky-bar a{background:var(--accent);color:#fff;font-size:14px;font-weight:500;padding:11px 22px;border-radius:40px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+
+/* Responsive */
+/* ===== Σύνδεση με Google ===== */
+.gconn{border-top:0.5px solid var(--border2)}
+.gc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center}
+.gc-copy ul{list-style:none;margin:30px 0 34px}
+.gc-copy li{padding:14px 0;border-bottom:0.5px solid rgba(255,255,255,.05);font-size:13.5px;color:var(--muted);line-height:1.65}
+.gc-copy li:last-child{border-bottom:none}
+.gc-copy li b{display:block;color:var(--text);font-weight:500;margin-bottom:2px;font-size:14.5px}
+.gc-note{font-size:12.5px;color:var(--dim);margin-top:16px}
+.gc-vis{position:relative;font-family:'DM Sans',sans-serif}
+.gc-adm{background:#fff;color:#0f172a;border-radius:14px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.gc-adm-h{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;margin-bottom:12px}
+.gc-adm-ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:8px;padding:8px 11px;font-size:12.5px;font-weight:600;margin-bottom:8px}
+.gc-row{display:grid;grid-template-columns:18px 92px minmax(0,1fr);align-items:baseline;gap:8px;padding:7px 2px;border-bottom:1px solid #f1f5f9;font-size:13px}
+.gc-row:last-child{border-bottom:none}
+.gc-row i{font-style:normal;color:#16a34a;font-weight:700}
+.gc-row span{color:#64748b}
+.gc-row b{font-weight:600;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-thumbs{display:flex;gap:4px}
+.gc-thumbs em{width:26px;height:20px;border-radius:4px;display:block}
+.gc-join{height:34px;margin-left:44px;border-left:1px dashed rgba(107,155,255,.55)}
+.gc-map{background:#fff;color:#202124;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);margin-left:28px}
+.gc-map-top{height:74px;background:#e8eaed;position:relative;overflow:hidden}
+.gc-map-top::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,#fff 46%,#fff 49%,transparent 49%),linear-gradient(0deg,transparent 40%,#fdfdfd 40%,#fdfdfd 46%,transparent 46%);opacity:.9}
+.gc-pin{position:absolute;left:50%;top:16px;width:22px;height:22px;margin-left:-11px;background:#ea4335;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.gc-pin::after{content:'';position:absolute;width:8px;height:8px;background:#a50e0e;border-radius:50%;left:7px;top:7px}
+.gc-map-in{padding:14px 16px 16px}
+.gc-name{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.gc-sub{font-size:12.5px;color:#5f6368;margin:2px 0 1px}
+.gc-open{font-size:12.5px;color:#188038;font-weight:600}
+.gc-open span{color:#5f6368;font-weight:400}
+.gc-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.gc-act{font-size:12.5px;font-weight:600;color:#0b57d0;border:1px solid #c4c7c5;border-radius:18px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
+.gc-act.book{background:#0b57d0;border-color:#0b57d0;color:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.22)}
+.gc-cap{font-size:12px;color:var(--accent-t);margin:12px 0 0 28px;display:flex;align-items:center;gap:8px}
+.gc-cap::before{content:'';width:18px;height:1px;background:var(--accent-t)}
+@media(max-width:900px){
+  .gc-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .gc-vis{max-width:460px}
+}
+@media(max-width:480px){
+  .gc-map{margin-left:0}.gc-cap{margin-left:0}.gc-join{margin-left:28px}
+  .gc-row{grid-template-columns:18px 80px minmax(0,1fr)}
+}
+
+@media(max-width:1000px){
+  .hero-grid,.cost-grid,.faq-grid,.signup-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .hero-grid .adm,.hero-grid .hero-vid{max-width:560px}
+  .ev{grid-template-columns:110px minmax(0,1fr);gap:20px}
+  .ev-link{grid-column:2;text-align:left;padding-top:0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){nav ul.tn{display:none}.mnav{display:block}}
+@media(max-width:768px){
+  section{padding:72px 0}
+  .hero{padding:40px 0 64px}
+  .hero .lead{font-size:16.5px}
+  .strip .wrap{grid-template-columns:1fr}
+  .strip p,.strip p+p{padding:16px 0;border-left:none}
+  .strip p+p{border-top:0.5px solid var(--border2)}
+  .ev{grid-template-columns:minmax(0,1fr);gap:6px;padding:24px 22px}
+  .ev-link{grid-column:1}
+  .menu-grid{grid-template-columns:minmax(0,1fr)}
+  .founder-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .founder-photo{max-width:180px}
+  .steps,.pricing-grid{grid-template-columns:minmax(0,1fr)}
+  .step{border-right:none;border-bottom:0.5px solid var(--border2)}
+  .step:last-child{border-bottom:none}
+  .pricing-grid{gap:26px}
+  .form-row{grid-template-columns:1fr}
+  .form-wrap{padding:32px 22px}
+  .sticky-bar{display:flex}
+  footer{padding-bottom:110px}
+  .adm{max-height:540px}
+  .adm-in{padding:10px}
+}
+@media(max-width:600px){
+  .nav-in{padding:14px 5%}
+  #navCta,#navLogin{display:none}
+  .lang{margin-right:8px}
+  #navUser{padding:3px!important;gap:0!important}
+  #navUser>span:last-child{display:none!important}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-ctas .btn{width:100%}
+  .adm{font-size:13px}
+  .adm .card-header{padding:9px 10px}
+  .adm .card-body{padding:10px}
+}
+.award{position:relative;overflow:hidden;background:var(--bg2);border-top:0.5px solid var(--border2);border-bottom:0.5px solid var(--border2)}.aw-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}.award h2 em{color:var(--accent-t)}.aw-board{border-top:1px solid var(--text);padding-top:28px}.aw-top{display:flex;align-items:flex-end;gap:22px;padding-bottom:26px;border-bottom:0.5px solid var(--border2)}.aw-big{font-family:'Playfair Display',serif;font-size:clamp(110px,12vw,170px);line-height:.8;font-weight:500;letter-spacing:-5px;color:var(--accent-t)}.aw-big sup{font-size:.28em;letter-spacing:0;font-style:italic;vertical-align:top;position:relative;top:.2em;margin-left:4px}.aw-who{padding-bottom:6px}.aw-who small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}.aw-who strong{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;color:var(--text)}.aw-who span{display:block;font-size:14px;color:var(--muted);margin-top:6px}.aw-flag{width:30px;height:20px;flex:none;border-radius:2px}.aw-sc{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:16px 0;border-bottom:0.5px solid var(--border2);font-size:15px;color:var(--muted)}.aw-sc b{font-family:'Playfair Display',serif;font-size:30px;font-weight:500;color:var(--text)}.aw-sc b i{font-style:normal;font-size:15px;color:var(--dim);margin-left:2px}.aw-note{font-size:14px;color:var(--dim);margin:18px 0 26px}.aw-cta{display:inline-flex;align-items:center;gap:16px;color:var(--accent-t);font-size:14px;text-decoration:none}.aw-cta img{width:210px;height:auto;display:block}.aw-cta:hover span{text-decoration:underline}@media(max-width:900px){.aw-grid{grid-template-columns:minmax(0,1fr);gap:44px}.award::after{font-size:90vw;right:-10%}}@media(max-width:560px){.aw-cta{flex-direction:column;align-items:flex-start;gap:10px}}
+</style>
+<script>try{localStorage.setItem('tr_lang','en')}catch(e){}</script>
+<meta property="og:title" content="TableReserve: online reservations for restaurants">
+<meta property="og:description" content="Online reservations for restaurants: 24/7 bookings, confirmation and reminder emails, waitlist and guest profiles. No commission per guest. Free for 14 days.">
+<meta property="og:url" content="https://tablereserve.gr/us/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tablereserve.gr/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="TableReserve">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tablereserve.gr/#site", "name": "TableReserve", "url": "https://tablereserve.gr/", "inLanguage": "en", "publisher": {"@id": "https://tablereserve.gr/#org"}}, {"@type": "Organization", "@id": "https://tablereserve.gr/#org", "name": "AR Akron Services", "url": "https://www.arakronservices.gr/", "founder": {"@type": "Person", "name": "Aris Alampourinos"}, "email": "info@tablereserve.gr", "address": {"@type": "PostalAddress", "addressLocality": "Athens", "addressCountry": "GR"}}, {"@type": "SoftwareApplication", "@id": "https://tablereserve.gr/#app", "name": "TableReserve", "url": "https://tablereserve.gr/us/", "inLanguage": "en", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Restaurant reservation system", "operatingSystem": "Web", "description": "Online reservations for restaurants: 24/7 bookings, confirmation and reminder emails, waitlist and guest profiles. No commission per guest. Free for 14 days.", "image": "https://tablereserve.gr/og-en.jpg", "featureList": ["24/7 online bookings from phone and computer", "Phone bookings in the same book", "Confirmation email with calendar and Google Wallet pass", "Guest reminder 2 hours before", "Waitlist", "Floor plan with automatic table assignment", "Automatic Google review request", "Guest profiles with history, allergies and VIP tags", "Reservation analytics", "Booking page in 8 languages", "WordPress plugin and Wix App Market app"], "availableLanguage": ["Greek", "English", "German", "French", "Italian", "Spanish", "Turkish", "Portuguese"], "offers": [{"@type": "Offer", "name": "3 months", "price": "39", "priceCurrency": "USD", "url": "https://tablereserve.gr/us/#pricing", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "39", "priceCurrency": "USD", "billingDuration": "P3M"}}, {"@type": "Offer", "name": "6 months", "price": "69", "priceCurrency": "USD", "url": "https://tablereserve.gr/us/#pricing", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "69", "priceCurrency": "USD", "billingDuration": "P6M"}}, {"@type": "Offer", "name": "Yearly", "price": "99", "priceCurrency": "USD", "url": "https://tablereserve.gr/us/#pricing", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "99", "priceCurrency": "USD", "billingDuration": "P1Y"}}], "provider": {"@id": "https://tablereserve.gr/#org"}, "sameAs": ["https://wordpress.org/plugins/tablereserve/"]}]}</script>
+</head>
+<body>
+
+<nav>
+ <div class="nav-in">
+  <a href="/us/" class="logo" aria-label="TableReserve">Table<em>Reserve</em></a>
+  <ul class="tn"><li><a href="#how">How it works</a></li><li class="dd"><a href="/en/features/" aria-haspopup="true">Features <span aria-hidden="true">▾</span></a><div class="dd-p"><a href="/en/features/online-bookings/"><b>Online bookings</b><small>Link, website button, Google Maps</small></a><a href="/en/features/phone-bookings/"><b>Phone bookings and walk-ins</b><small>A new booking in seconds</small></a><a href="/en/features/floor-plan/"><b>Table floor plan</b><small>Live dining room and auto-assignment</small></a><a href="/en/features/fewer-no-shows/"><b>Fewer no-shows</b><small>Reminders, Wallet, waitlist</small></a><a href="/en/features/guests-and-analytics/"><b>Guests and analytics</b><small>Guest profiles, charts, PDF report</small></a><a href="/en/features/google-reviews/"><b>Google reviews</b><small>Automatic review request every morning</small></a><a href="/en/features/languages/"><b>8 languages</b><small>For tourists and restaurants abroad</small></a><a href="/en/features/"><b>All features</b><small>Everything the subscription includes</small></a></div></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="nav-r">
+   <select class="lang" aria-label="Language" onchange="location.href=this.value"><option value="/?lang=el">ΕΛ</option><option value="/en/?lang=en" selected>EN</option><option value="/de/?lang=de">DE</option><option value="/fr/?lang=fr">FR</option><option value="/it/?lang=it">IT</option><option value="/es/?lang=es">ES</option><option value="/tr/?lang=tr">TR</option><option value="/pt/?lang=pt">PT</option></select>
+   <span id="navGuest" style="display:flex;align-items:center;gap:18px;"><a href="/admin?lang=en" id="navLogin" style="color:var(--text);font-size:13px;font-weight:500;text-decoration:none;">Log in</a><a href="#contact" class="nav-cta" id="navCta">Start free →</a></span>
+   <a href="/admin?lang=en" id="navUser" style="display:none;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-size:13px;font-weight:500;padding:5px 16px 5px 5px;border:0.5px solid var(--border2);border-radius:40px;">
+     <img id="navUserPhoto" src="" alt="" referrerpolicy="no-referrer" style="width:30px;height:30px;border-radius:50%;object-fit:cover;display:none;">
+     <span id="navUserInitial" style="width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:none;align-items:center;justify-content:center;font-weight:600;"></span>
+     <span><span id="navUserName" style="display:block;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span><span style="display:block;font-size:11px;color:var(--muted);font-weight:400;">Dashboard →</span></span>
+   </a>
+   <details class="mnav"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="mnav-p"><a href="#how">How it works</a><a href="/en/features/online-bookings/">Online bookings</a><a href="/en/features/phone-bookings/">Phone bookings and walk-ins</a><a href="/en/features/floor-plan/">Table floor plan</a><a href="/en/features/fewer-no-shows/">Fewer no-shows</a><a href="/en/features/guests-and-analytics/">Guests and analytics</a><a href="/en/features/google-reviews/">Google reviews</a><a href="/en/features/languages/">8 languages</a><a href="/en/features/">All features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="/admin?lang=en">Log in</a></div></details>
+  </div>
+ </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="kicker">For restaurants in the US</p>
+   <h1>Restaurant reservations, <em>no per-cover fees</em></h1>
+   <p class="lead">Online, phone and walk-in bookings in one list. Every guest gets a reminder 2 hours before, so fewer tables sit empty, and you see who is coming and where they will sit. One flat price: $99 a year, whether you seat 10 covers or 10,000.</p>
+   <div class="hero-ctas">
+    <a href="#contact" class="btn btn-main">Start free →</a>
+    <a href="/test-restaurant?lang=en" target="_blank" rel="noopener" class="btn btn-line">See the live demo ↗</a>
+   </div>
+   <ul class="hero-terms"><li>14 days free</li><li>No card required</li><li>Then $99 a year</li></ul>
+   
+  </div>
+<div class="hero-vid"><video autoplay muted loop playsinline preload="auto" poster="/media/hero/hero-en.jpg" aria-label="A booking made on a phone appears instantly in the TableReserve dashboard" width="720" height="870"><source src="/media/hero/hero-en.webm" type="video/webm"><source src="/media/hero/hero-en.mp4" type="video/mp4"></video></div><script>(function(){var v=document.currentScript.previousElementSibling.querySelector("video");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}})();</script>
+ </div>
+</section>
+
+<div class="strip">
+ <div class="wrap">
+  <p><b>No commission</b> Same price for 10 or 10,000 bookings.</p>
+  <p><b>Your guests stay yours</b> Your booking page shows only your restaurant.</p>
+  <p><b>English, Spanish and 6 more</b> Every guest books in their own language.</p>
+ </div>
+</div>
+
+<!-- ΔΙΑΚΡΙΣΗ -->
+<section class="award" id="award">
+ <div class="wrap aw-grid">
+  <div>
+   <p class="kicker">European recognition · December 2026</p>
+   <h2>The only Greek app among the <em>top</em> booking apps in Europe</h2>
+   <p class="lead" style="margin-top:16px">The European TechForMerchant comparison rated 15 booking systems from 8 countries. TableReserve made it to the top, with top marks for price and setup.</p>
+   <p class="aw-note">There are no paid placements. The ranking can’t be bought.</p>
+   <a class="aw-cta" href="https://techformerchant.eu/s/tablereserve/" target="_blank" rel="noopener"><img src="https://techformerchant.eu/badge/tablereserve.svg" alt="Ranked on TechForMerchant: TableReserve" width="320" height="64" loading="lazy"><span>See the full ranking ↗</span></a>
+  </div>
+  <div class="aw-board"><div class="aw-top"><div class="aw-who"><small>TechForMerchant</small><strong><svg class="aw-flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><g fill="#fff"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#0D5EAF"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg>TableReserve</strong><span>The only Greek app, among systems from 8 countries</span></div></div><div class="aw-sc"><span>Price & terms</span><b>10<i>/10</i></b></div><div class="aw-sc"><span>Setup</span><b>10<i>/10</i></b></div><div class="aw-sc"><span>Ease of use</span><b>9<i>/10</i></b></div></div>
+ </div>
+</section>
+
+<!-- ΣΥΝΔΕΣΗ ΜΕ GOOGLE -->
+<section class="gconn" id="google">
+ <div class="wrap gc-grid">
+  <div class="gc-copy">
+   <p class="kicker">Connect with Google</p>
+   <h2>From Google to TableReserve in one click</h2>
+   <p class="lead" style="margin-top:16px">If your restaurant is on Google Maps, you don't type anything. Press “Connect with Google”, give permission and your details come over by themselves.</p>
+   <ul><li><b>Address, phone, opening hours</b>Brought over automatically and updated every day when you change them on Google.</li><li><b>Logo and photos</b>Your booking page has pictures from the very first minute.</li><li><b>A “Book” button on Google Maps</b>One tick, and anyone who finds you on the map books a table straight on your page.</li></ul>
+   <a class="btn btn-main" href="#contact">Create your account →</a>
+   <p class="gc-note">You need to be an owner or manager of the Google profile. We don't change anything else on it.</p>
+  </div>
+  <div class="gc-vis" role="img" aria-label="Example: details brought over from Google and a Book button on Google Maps">
+   <div class="gc-adm">
+    <div class="gc-adm-h"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.480-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.5 24c0-1.59.28-3.14.76-4.59l-7.98-6.19A23.94 23.94 0 0 0 0 24c0 3.77.9 7.35 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Fill in from Google</span></div>
+    <div class="gc-adm-ok">Done. We brought over from Google:</div>
+    <div class="gc-row"><i>✓</i><span>Address</span><b>214 Mulberry St, New York, NY</b></div><div class="gc-row"><i>✓</i><span>Phone</span><b>(212) 555-0142</b></div><div class="gc-row"><i>✓</i><span>Hours</span><b>Daily 11:30 AM–10:00 PM</b></div><div class="gc-row"><i>✓</i><span>Photos</span><span class="gc-thumbs"><em style="background:#c9a27a"></em><em style="background:#7d8f69"></em><em style="background:#3f5b78"></em><em style="background:#d8c3a5"></em></span></div>
+   </div>
+   <div class="gc-join"></div>
+   <div class="gc-map">
+    <div class="gc-map-top"><div class="gc-pin"></div></div>
+    <div class="gc-map-in">
+     <div class="gc-name">The Mulberry Kitchen</div>
+     <div class="gc-sub">Italian restaurant · New York</div>
+     <div class="gc-open">Open <span>· Closes 10 PM</span></div>
+     <div class="gc-acts"><span class="gc-act">Directions</span><span class="gc-act book">Book</span><span class="gc-act">Call</span></div>
+    </div>
+   </div>
+   <p class="gc-cap">The button opens your booking page</p>
+  </div>
+ </div>
+</section>
+
+
+<!-- INCLUDED -->
+<section id="benefits">
+ <div class="wrap">
+  <p class="kicker">In the subscription</p>
+  <h2>Everything a dining room needs<br>All included in the price</h2>
+  <div class="menu-grid">
+   <div>
+    <div class="mi"><div><b>Unlimited bookings</b><small>Online, phone and walk-in</small></div><span class="dots"></span><span class="inc">included</span></div>
+    <div class="mi"><div><b>Table floor plan</b><small>Auto-assignment, joined tables for large parties</small></div><span class="dots"></span><span class="inc">included</span></div>
+    <div class="mi"><div><b>Guest profiles</b><small>Visits, VIP, allergies, notes</small></div><span class="dots"></span><span class="inc">included</span></div>
+    <div class="mi"><div><b>Reminder 2 hours before</b><small>Email and phone notification</small></div><span class="dots"></span><span class="inc">included</span></div>
+    <div class="mi"><div><b>Waitlist</b><small>Automatic email when a table frees up</small></div><span class="dots"></span><span class="inc">included</span></div>
+   </div>
+   <div>
+    <div class="mi"><div><b>Google Wallet and calendar</b><small>The booking on the guest's phone</small></div><span class="dots"></span><span class="inc">included</span></div>
+    <div class="mi"><div><b>Booking page in 8 languages</b><small>Opens in the language of the guest's phone</small></div><span class="dots"></span><span class="inc">included</span></div>
+    <div class="mi"><div><b>Your own link and button</b><small>For Instagram, your website and Google Maps</small></div><span class="dots"></span><span class="inc">included</span></div>
+    <div class="mi"><div><b>Analytics and PDF report</b><small>Peak hours, no-shows, sources, regulars</small></div><span class="dots"></span><span class="inc">included</span></div>
+    <div class="mi"><div><b>Google review requests</b><small>Every morning, to last night's guests</small></div><span class="dots"></span><span class="inc">included</span></div>
+   </div>
+  </div>
+  <p style="margin-top:32px"><a href="/en/features/" class="tlink">All features in detail</a></p>
+ </div>
+</section>
+
+<!-- COST -->
+<section class="cost" id="cost">
+ <div class="wrap cost-grid">
+  <div class="cost-copy">
+   <p class="kicker">Cost</p>
+   <h2>A flat price, not a fee for every guest</h2>
+   <p class="lead" style="margin-top:16px">Many booking platforms charge for every guest who comes through them. The better your restaurant does, the more you pay. Here there is one price.</p>
+   <ul>
+    <li><b>No lock-in</b><span>14 days free, then pick a period and cancel whenever you like.</span></li>
+    <li><b>No charge per reminder</b><span>Email, phone notifications and calendar are part of the subscription.</span></li>
+    <li><b>No setup fee</b><span>Set your hours and tables yourself, from your phone.</span></li>
+   </ul>
+  </div>
+  <div class="receipt" aria-label="Cost calculator">
+   <div class="rc-h">The bill · yearly cost</div>
+   <div class="rc-row"><label for="ccGuests">Guests from online bookings per month <b id="ccGuestsV">300</b></label><input type="range" id="ccGuests" min="50" max="2000" step="50" value="300"></div>
+   <div class="rc-row"><label for="ccFee">Per-cover fee on a commission platform <b id="ccFeeV">$2.00</b></label><input type="range" id="ccFee" min="0.5" max="4" step="0.25" value="2"></div>
+   <div class="rc-sep"></div>
+   <div class="rc-line strike"><span>With a per-guest fee</span><strong id="ccThem">—</strong></div>
+   <div class="rc-line"><span>TableReserve, annual</span><strong>$99</strong></div>
+   <div class="rc-sep"></div>
+   <div class="rc-total"><span>Stays with your restaurant</span><b id="ccDiff">—</b></div>
+   <p class="rc-note">Figures are illustrative, for comparison. Check the price list of the platform you use.</p>
+  </div>
+ </div>
+</section>
+
+<script>
+(function(){
+  var g=document.getElementById('ccGuests'),f=document.getElementById('ccFee');
+  if(!g||!f)return;
+  var eur=function(n,d){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+  function upd(){
+    var gv=+g.value,fv=+f.value,y=Math.round(gv*fv*12);
+    document.getElementById('ccGuestsV').textContent=gv.toLocaleString('en-IE');
+    document.getElementById('ccFeeV').textContent=eur(fv,2);
+    document.getElementById('ccThem').textContent=eur(y,0);
+    document.getElementById('ccDiff').textContent=eur(Math.max(0,y-99),0);
+  }
+  g.addEventListener('input',upd);f.addEventListener('input',upd);upd();
+})();
+</script>
+
+<!-- FOUNDER -->
+<section class="founder" id="about">
+ <div class="wrap founder-grid">
+  <div class="founder-photo"><img src="/partners/assets/aris.jpg" width="800" height="1000" alt="Aristeidis Alampourinos, founder of TableReserve" loading="lazy"></div>
+  <div>
+   <p class="kicker">Who builds it</p>
+   <h2>Built by a hospitality professional, for hospitality</h2>
+   <blockquote>
+    <p>25 years in hospitality, in management, executive and ownership roles, from Athens to Alexandroupoli. I know what a reservation notebook by the phone means, a party that never showed up, and an empty table on a Saturday night.</p>
+    <p>I built TableReserve to do that job well, with as few buttons as possible and one flat price. If you have a question, write to me and I'll answer myself.</p>
+   </blockquote>
+   <div class="sig"><b>Aristeidis Alampourinos</b>Founder · AR Akron Services · <a href="mailto:info@tablereserve.gr" class="tlink">info@tablereserve.gr</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- STEPS -->
+<section id="how" class="how">
+ <div class="wrap">
+  <p class="kicker">Getting started</p>
+  <h2>From sign-up to your first booking</h2>
+  <div class="steps">
+   <div class="step"><div class="n">01</div><h3>Sign up</h3><p>Restaurant name, email and password, or your Google account. No card required.</p></div>
+   <div class="step"><div class="n">02</div><h3>Connect your Google Business Profile</h3><p>One click brings over your address, phone, opening hours and photos from Google. You only add your tables and, if you like, your floor plan.</p></div>
+   <div class="step"><div class="n">03</div><h3>Share your link</h3><p>If you want, the “Book” button is added to your Google Maps profile automatically. Put tablereserve.gr/your-restaurant on Instagram and your website too.</p></div>
+  </div>
+  <div class="gdata" id="google-data">
+   <h3>How TableReserve uses your Google data</h3>
+   <p>TableReserve is a table reservation system for restaurants, operated by AR Akron Services (Athens, Greece). Connecting a Google Business Profile is optional. When a restaurant owner clicks “Connect with Google” in the TableReserve admin and gives permission, we use the Google Business Profile APIs only to:</p>
+   <ul>
+    <li>read the business details of the location the owner chooses (name, address, phone, website, opening hours, description, photos the owner uploaded, Place ID) and copy them into that restaurant's own booking page;</li>
+    <li>only if the owner ticks the option, add a “Book” link to that location on Google Maps, pointing to its TableReserve booking page;</li>
+    <li>once a day, re-read opening hours, phone and address, so changes made on Google also appear on the booking page.</li>
+   </ul>
+   <p>We do not read reviews or insights, we never sell or share Google user data, we do not use it for advertising, and we do not use it to develop, improve or train AI or machine-learning models. The owner can disconnect at any time from the admin, which revokes access immediately. Details: <a href="/privacy?lang=en#google-data">Privacy Policy, “Connecting a Google Business Profile”</a>.</p>
+  </div>
+ </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+ <div class="wrap">
+  <p class="kicker">Pricing</p>
+  <h2>Same features in every plan<br>Only the length changes</h2>
+  <div class="founding"><b>Founding partner pricing</b> · locked in for as long as your subscription stays active</div>
+  <div class="pricing-grid">
+   <div class="price-card">
+    <div class="plan-name"><span>Quarterly</span></div>
+    <div class="plan-price">$39<small>/ 3 months</small></div>
+    <p class="plan-desc">To try it for a season without a big commitment.</p>
+    <a href="#contact" class="btn-plan" data-plan="quarter" onclick="setPlan('Quarterly — $39','quarter')">Choose quarterly</a>
+   </div>
+   <div class="price-card">
+    <div class="plan-name"><span>Semi-annual</span></div>
+    <div class="plan-price">$69<small>/ 6 months</small></div>
+    <p class="plan-desc">$9 less than two quarters.</p>
+    <a href="#contact" class="btn-plan" data-plan="half" onclick="setPlan('Semi-annual — $69','half')">Choose semi-annual</a>
+   </div>
+   <div class="price-card hot">
+    <div class="plan-name"><span>Annual</span><span class="hot-badge">Best value</span></div>
+    <div class="plan-price">$99<small>/ year</small></div>
+    <p class="plan-desc">About $8.25 a month. $57 less than four quarters.</p>
+    <a href="#contact" class="btn-plan" data-plan="year" onclick="setPlan('Annual — $99','year')">Choose annual</a>
+   </div>
+  </div>
+  <ul class="included">
+   <li>Unlimited bookings</li><li>Reminders and waitlist</li><li>Table floor plan</li><li>Guest profiles</li><li>Wallet, push, calendar</li><li>Analytics and PDF</li><li>8 languages</li><li>Email support</li>
+  </ul>
+  <p style="margin-top:22px;font-size:15px;color:var(--muted)">Every plan starts with 14 days free.</p>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+ <div class="wrap faq-grid">
+  <div>
+   <p class="kicker">FAQ</p>
+   <h2>What restaurant owners usually ask</h2>
+   <p class="lead" style="margin-top:16px">Something else? Write to <a class="tlink" href="mailto:info@tablereserve.gr">info@tablereserve.gr</a></p>
+  </div>
+  <div class="faq">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How quickly can I start?<span class="faq-icon"></span></button><div class="faq-a"><p>As soon as you add your opening hours and tables, your booking link is ready. It usually takes a few minutes.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is there a setup fee?<span class="faq-icon"></span></button><div class="faq-a"><p>No. Setup is free, and you get 14 days to try every feature before choosing a plan.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I make changes myself?<span class="faq-icon"></span></button><div class="faq-a"><p>Yes. You change hours, tables and restaurant details from your dashboard, without having to contact us.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I add phone bookings too?<span class="faq-icon"></span></button><div class="faq-a"><p>Yes. With “New booking” you add phone and walk-in bookings in seconds. If the guest has been before, the system finds them by phone or name and fills in their details.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do the reminders work?<span class="faq-icon"></span></button><div class="faq-a"><p>Every guest with an email automatically gets a reminder 2 hours before, with the address, directions and your phone number. Guests who allow it also get a phone notification, and can add the booking to their calendar or Google Wallet.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens when a time slot is full?<span class="faq-icon"></span></button><div class="faq-a"><p>The guest joins the waitlist for the time they want and you get an email. If a booking is cancelled, they automatically get an email that a table is free.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Where else can I put the booking button?<span class="faq-icon"></span></button><div class="faq-a"><p>Instagram, Google Maps, Facebook and your website. You can also list your restaurant for free on <a href="https://partners.tourist.com/how-to-get-direct-bookings" target="_blank" rel="noopener">Tourist.com</a>, the travel guide, with no commission: in the “Direct booking” tab you paste your link and a “Book online” button sends travellers straight to you.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Does it show times in AM/PM?<span class="faq-icon"></span></button><div class="faq-a"><p>Yes. For restaurants in the US, times show as 7:30 PM everywhere: on your booking page, in guest emails and reminders, and in your dashboard. Your time zone is picked up automatically when you sign up.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do I need technical skills?<span class="faq-icon"></span></button><div class="faq-a"><p>No. The dashboard is made to be used from your phone, during service.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I change my plan later?<span class="faq-icon"></span></button><div class="faq-a"><p>Yes. You can change or cancel your subscription anytime from your dashboard.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens when my subscription ends?<span class="faq-icon"></span></button><div class="faq-a"><p>Your subscription renews automatically. If you cancel, it stays active until the end of the period you paid for, and then online bookings are paused.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Does it work on phones, tablets and computers?<span class="faq-icon"></span></button><div class="faq-a"><p>Yes, both the booking page and the dashboard. Changes show up instantly on every device.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- SIGN UP -->
+<section id="contact" class="signup">
+ <div class="wrap signup-grid">
+  <div>
+   <p class="kicker">Sign up</p>
+   <h2>Start today<br>Create your account</h2>
+   <p class="lead" style="margin-top:16px">Your restaurant account takes two minutes and your booking link is ready right away.</p>
+   <ul class="signup-points">
+    <li><b>14 days free</b> with every feature</li>
+    <li><b>No card</b> needed for the trial</li>
+    <li><b>From $39</b> after that, or $99 a year</li>
+   </ul>
+  </div>
+  <div class="form-wrap" id="signupWrap">
+    <form id="partnerForm" novalidate>
+      <input type="hidden" name="plan" id="selectedPlan" value="">
+      <div style="position:absolute;left:-9999px;" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <div id="tsBox"></div>
+      <div class="plan-chip" id="planChip" style="display:none;margin-bottom:20px;padding:10px 16px;border-radius:10px;background:rgba(37,99,235,.1);border:0.5px solid rgba(37,99,235,.3);color:var(--accent-t);font-size:13px;font-weight:500;">
+        ✓ Selected plan: <span id="planChipText"></span>
+        <a href="#pricing" style="color:var(--muted);text-decoration:underline;margin-left:8px;font-weight:400;">change</a>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label for="f-shop">Restaurant name</label><input id="f-shop" type="text" name="shopName" placeholder="e.g. The Corner Bistro" maxlength="80" required></div>
+        <div class="fg"><label for="f-type">Business type</label>
+          <select id="f-type" name="type"><option value="">Select...</option><option>Restaurant</option><option>Taverna</option><option>Café / Bistro</option><option>Bar</option><option>Other</option></select>
+        </div>
+      </div>
+      <p style="font-size:13px;line-height:1.5;margin:2px 0 18px;color:var(--muted);">Next, you'll be asked to accept the <a href="/terms?lang=en" target="_blank" rel="noopener" style="color:var(--accent);">Terms of Service</a>. How we handle your data: <a href="/privacy?lang=en" target="_blank" rel="noopener" style="color:var(--accent);">Privacy Policy</a>.</p>
+      <button type="button" id="googleBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign up with Google</span></button>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin:0 0 18px;">No password, no confirmation email.</p>
+      <div style="display:flex;align-items:center;gap:12px;margin:0 0 22px;color:var(--muted);font-size:12px;"><span style="flex:1;height:0.5px;background:var(--border2);"></span>or with email<span style="flex:1;height:0.5px;background:var(--border2);"></span></div>
+      <div class="form-row">
+        <div class="fg"><label for="f-email">Email</label><input id="f-email" type="email" name="email" placeholder="hello@yourrestaurant.com" autocomplete="email" required></div>
+        <div class="fg"><label for="f-phone">Phone</label><input id="f-phone" type="tel" name="phone" placeholder="(212) 555-0123" autocomplete="tel"></div>
+      </div>
+      <div class="fg"><label for="f-pass">Password</label><input id="f-pass" type="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required></div>
+      <p id="formError" role="alert" style="display:none;color:#f87171;font-size:13px;margin:0 0 12px;"></p>
+      <button type="submit" class="btn-submit" id="submitBtn">Create account →</button>
+      <p class="form-note">Already have an account? <a href="/admin?lang=en">Log in</a></p>
+    </form>
+    <div id="signedInBox" style="display:none;text-align:center;">
+      <div style="font-size:15px;color:var(--muted);margin:0 0 8px;">Signed in as</div>
+      <div id="signedInName" style="font-size:20px;font-weight:600;margin:0 0 22px;"></div>
+      <a href="/admin?lang=en" class="btn btn-main">Dashboard →</a>
+    </div>
+    <div id="signupDone" style="display:none;text-align:center;">
+      <h3 style="font-size:22px;margin:0 0 12px;">Check your email</h3>
+      <p style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 22px;">We sent a confirmation link to <strong id="doneEmail" style="color:var(--text);"></strong>. Click it to activate your restaurant. If you can't find it, check your spam folder.</p>
+      <a href="/admin?lang=en" class="btn btn-main">Go to log in →</a>
+    </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="foot-grid">
+   <div>
+    <a href="/us/" class="logo">Table<em>Reserve</em></a>
+    <p>Online reservations for restaurants, tavernas and cafés.<br><a href="mailto:info@tablereserve.gr">info@tablereserve.gr</a></p>
+   </div>
+   <div><h4>Product</h4><ul><li><a href="/en/features/">Features</a></li><li><a href="/en/features/floor-plan/">Table floor plan</a></li><li><a href="/en/features/fewer-no-shows/">Fewer no-shows</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="/privacy?lang=en">Privacy Policy</a></li><li><a href="/terms?lang=en">Terms of Service</a></li><li><a href="https://www.facebook.com/tablereserve" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+   <div><a href="https://partners.tourist.com/booking-software" target="_blank" rel="noopener"><img src="https://partners.tourist.com/img/badges/listed-on-tourist.svg" width="160" height="35" alt="Listed on Tourist.com" loading="lazy"></a></div>
+  </div>
+  <p class="legal">© 2026 TableReserve · AR Akron Services · G.E.MI. 161479309000</p>
+ </div>
+</footer>
+
+<div class="sticky-bar">
+  <p><b>14 days free</b> · then $99/year</p>
+  <a href="#contact">Start now →</a>
+</div>
+
+<script>
+function trBrowserTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
+
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+function setPlan(plan, key) {
+  document.getElementById('selectedPlan').value = plan;
+  const chip = document.getElementById('planChip');
+  const chipText = document.getElementById('planChipText');
+  chip.style.display = 'block';
+  chipText.textContent = plan;
+  // Update form title to reflect chosen plan
+  const h2 = document.querySelector('#contact h2');
+  if (key === 'year') {
+    h2.innerHTML = 'You chose Annual<br>Let\'s get started';
+  } else if (key === 'half') {
+    h2.innerHTML = 'You chose Semi-annual<br>Let\'s get started';
+  } else if (key === 'quarter') {
+    h2.innerHTML = 'You chose Quarterly<br>Let\'s get started';
+  } else {
+    h2.innerHTML = 'Start today<br>Create your account';
+  }
+}
+
+document.getElementById('partnerForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const err = document.getElementById('formError');
+  const f = this;
+  const showErr = msg => { err.textContent = msg; err.style.display = 'block'; };
+  err.style.display = 'none';
+
+  const data = {
+    shopName: f.shopName.value.trim(),
+    type: f.type.value,
+    email: f.email.value.trim(),
+    phone: f.phone.value.trim(),
+    password: f.password.value,
+    plan: f.plan.value,
+    website: f.website.value,
+    cfToken: (window.trTurnstileToken ? window.trTurnstileToken() : ''),
+    lang: 'en'
+  };
+  if (!data.shopName || !data.email || !data.password) return showErr('Please enter your restaurant name, email and password.');
+  if (data.password.length < 8) return showErr('Your password needs at least 8 characters.');
+
+  btn.textContent = 'Creating...';
+  btn.disabled = true;
+  const messages = {
+    disposable_email: "This looks like a temporary email. Please use your restaurant's regular email.",
+    captcha_failed: "The security check didn't complete. Wait a few seconds and try again.",
+    email_in_use: 'An account with this email already exists. Please log in instead.',
+    rate_limited: 'Too many sign-ups from this connection. Please try again in an hour or email info@tablereserve.gr.',
+    invalid_email: 'That email address is not valid.',
+    weak_password: 'Your password needs at least 8 characters.',
+    terms_required: 'Please accept the Terms of Service and the Privacy Policy.',
+    name_too_long: 'The restaurant name is too long.'
+  };
+  try {
+    const res = await fetch('/.netlify/functions/signup', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, tz: trBrowserTz() })
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok) {
+      try {
+        if (out.loginToken) await window.trSignInToken(out.loginToken);
+        else await window.trSignIn(data.email, data.password);
+        window.location.href = '/admin?lang=en';
+      } catch (e) {
+        console.error('auto sign-in failed', e);
+        showErr("Your account was created, but the automatic sign-in didn't complete. Please use \"Log in\" below." + ' (' + (e && (e.code || e.message)) + ')');
+      }
+      return;
+    }
+    showErr(messages[out.error] || 'Something went wrong. Please try again shortly.');
+  } catch (x) {
+    showErr('Could not connect. Please check your internet connection and try again.');
+  }
+  btn.textContent = 'Create account →';
+  btn.disabled = false;
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, signInWithEmailAndPassword, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const app = initializeApp({
+  apiKey: "AIzaSyCEkDMQ2Q3N886s8SyG03p6ZgzwO3N4pX4",
+  authDomain: "tablereserve.gr",
+  databaseURL: "https://reser-dfb9a-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "reser-dfb9a"
+});
+const auth = getAuth(app);
+window.trSignIn = (e, p) => signInWithEmailAndPassword(auth, e, p);
+window.trSignInToken = (t) => signInWithCustomToken(auth, t);
+const db = getDatabase(app);
+
+// Κουμπιά πακέτων: αν ο χρήστης έχει κατάστημα, πηγαίνει κατευθείαν στην πληρωμή.
+// Αλλιώς κρατάμε το πακέτο και τον στέλνουμε στην εγγραφή (δοκιμή 14 ημερών).
+document.querySelectorAll('a[data-plan]').forEach(a => a.addEventListener('click', async (e) => {
+  const user = auth.currentUser;
+  if (!user) return;
+  e.preventDefault();
+  try {
+    const shopId = (await get(ref(db, 'users_to_shops/' + user.uid))).val();
+    const links = await (await fetch('/billing.json', { cache: 'no-store' })).json();
+    const base = links[a.dataset.plan];
+    if (!shopId || !base) { window.location.href = '/admin?lang=en'; return; }
+    const u = new URL(base);
+    u.searchParams.set('checkout[custom][shop_id]', shopId);
+    if (user.email) u.searchParams.set('checkout[email]', user.email);
+    window.location.href = u.toString();
+  } catch (err) { window.location.href = '/admin?lang=en'; }
+}));
+
+onAuthStateChanged(auth, user => {
+  const cta = document.getElementById('navGuest'), box = document.getElementById('navUser');
+  const form = document.getElementById('partnerForm'), signedIn = document.getElementById('signedInBox');
+  if (!user) { box.style.display = 'none'; cta.style.display = 'flex'; signedIn.style.display = 'none'; if (document.getElementById('signupDone').style.display !== 'block') form.style.display = ''; return; }
+  form.style.display = 'none';
+  document.getElementById('signupDone').style.display = 'none';
+  signedIn.style.display = 'block';
+  document.getElementById('signedInName').textContent = user.displayName || user.email || '';
+  document.querySelectorAll('a[href="#contact"]').forEach(a => { if (!a.closest('nav ul') && !a.dataset.plan) { a.href = '/admin?lang=en'; a.removeAttribute('onclick'); } });
+  document.querySelectorAll('a[data-plan]').forEach(a => a.removeAttribute('onclick'));
+  const name = user.displayName || user.email || '';
+  document.getElementById('navUserName').textContent = name;
+  const img = document.getElementById('navUserPhoto'), ini = document.getElementById('navUserInitial');
+  if (user.photoURL) { img.src = user.photoURL; img.style.display = 'block'; }
+  else { ini.textContent = name.charAt(0).toUpperCase(); ini.style.display = 'flex'; }
+  cta.style.display = 'none'; box.style.display = 'flex';
+});
+const btn = document.getElementById('googleBtn');
+const err = document.getElementById('formError');
+const showErr = m => { err.textContent = m; err.style.display = 'block'; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+
+btn.addEventListener('click', async () => {
+  const f = document.getElementById('partnerForm');
+  err.style.display = 'none';
+  const shopName = f.shopName.value.trim();
+  if (!shopName) { f.shopName.focus(); return showErr('Please enter your restaurant name first.'); }
+
+  const label = btn.querySelector('span'); const orig = label.textContent;
+  btn.disabled = true; label.textContent = 'Signing in with Google...';
+  try {
+    const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+    const token = await cred.user.getIdToken();
+    const res = await fetch('/.netlify/functions/signup-google', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ shopName, type: f.type.value, phone: f.phone.value.trim(), plan: f.plan.value, lang: 'en', tz: trBrowserTz() })
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok || out.error === 'already_has_shop') { window.location.href = '/admin?lang=en'; return; }
+    await signOut(auth);
+    showErr(out.error === 'name_too_long' ? 'The restaurant name is too long.' : 'Something went wrong. Please try again shortly.');
+  } catch (e) {
+    if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request')
+      showErr(e.code === 'auth/popup-blocked' ? 'Your browser blocked the Google window. Please allow pop-ups and try again.' : 'Google sign-in did not complete. Please try again.');
+  }
+  btn.disabled = false; label.textContent = orig;
+});
+</script>
+
+<script src="/turnstile.js" defer></script>
+</body>
+</html>

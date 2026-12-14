@@ -5,7 +5,7 @@
 // που πρέπει να έχει προστεθεί ως Developer στο Google Pay & Wallet Console.
 const crypto = require('crypto');
 const { getDb } = require('./_shared/firebase');
-const { localToMs } = require('./_shared/time');
+const { localToMs, fmtTime } = require('./_shared/time');
 const { normLang, msg, fmtDate } = require('./_shared/i18n');
 
 const ISSUER = process.env.GOOGLE_WALLET_ISSUER_ID || '';
@@ -110,7 +110,7 @@ exports.handler = async (event) => {
       state: 'ACTIVE',
       cardTitle: L(shopName, lang),
       subheader: L(`${m.g_table_for(b.guests)} · ${fmtDate(b.date, lang)}`, lang),
-      header: L(b.time, lang),
+      header: L(fmtTime(b.time, info.tz), lang),
       hexBackgroundColor: '#1e3a8a',
       logo: { sourceUri: { uri: logoUrl(logo) || 'https://tablereserve.gr/wallet-logo.png' }, contentDescription: L(shopName, lang) },
       textModulesData: modules,

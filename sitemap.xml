@@ -116,6 +116,11 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://tablereserve.gr/us/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://tablereserve.gr/en/features/</loc>
     <lastmod>2026-11-01</lastmod>
     <priority>0.8</priority>

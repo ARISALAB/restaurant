@@ -2,7 +2,7 @@ const { Resend } = require('resend');
 const { getDb } = require('./_shared/firebase');
 const { json, preflightOk } = require('./_shared/respond');
 const { notifyWaitlist } = require('./_shared/waitlist');
-const { localToMs, shopTz } = require('./_shared/time');
+const { localToMs, shopTz, fmtTime } = require('./_shared/time');
 const { msg, shopLang } = require('./_shared/i18n');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -32,7 +32,8 @@ exports.handler = async (event) => {
       return json(200, { alreadyCancelled: true, message: 'Η κράτηση είναι ήδη ακυρωμένη' });
 
     // Η ώρα της κράτησης είναι ώρα καταστήματος (ο server τρέχει σε UTC)
-    const bookingMs = localToMs(booking.date, booking.time, await shopTz(db, shopId));
+    const tz = await shopTz(db, shopId);
+    const bookingMs = localToMs(booking.date, booking.time, tz);
     const diffHours = (bookingMs - Date.now()) / (1000 * 60 * 60);
     if (diffHours < 2)
       return json(400, {
@@ -64,7 +65,7 @@ exports.handler = async (event) => {
         await resend.emails.send({
           from: 'TableReserve <noreply@tablereserve.gr>',
           to: emailSnap.val(),
-          subject: `${tx.subject} - ${shopName} | ${booking.date} ${booking.time} | ${booking.name}`,
+          subject: `${tx.subject} - ${shopName} | ${booking.date} ${fmtTime(booking.time, tz)} | ${booking.name}`,
           html: `
 <!DOCTYPE html>
 <html>
@@ -78,7 +79,7 @@ exports.handler = async (event) => {
     </div>
     <div style="background:#fff;padding:28px 32px;">
       <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:16px;margin-bottom:20px;text-align:center;">
-        <p style="margin:0;color:#991b1b;font-size:22px;font-weight:700;">${esc(booking.date)} &bull; ${esc(booking.time)}</p>
+        <p style="margin:0;color:#991b1b;font-size:22px;font-weight:700;">${esc(booking.date)} &bull; ${esc(fmtTime(booking.time, tz))}</p>
         <p style="margin:4px 0 0;color:#ef4444;font-size:14px;">${esc(booking.guests)} ${tx.persons}</p>
       </div>
       <table style="width:100%;border-collapse:collapse;">

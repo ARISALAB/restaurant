@@ -9,7 +9,7 @@
 // Εξαιρούνται μόνο όσοι δεν ήρθαν (ακύρωση / «Δεν ήρθε») και οι δοκιμαστικές κρατήσεις.
 
 const crypto = require('crypto');
-const { localToMs, localDay, tzOr } = require('./time');
+const { localToMs, localDay, tzOr, fmtTime } = require('./time');
 const { normLang, fmtDate } = require('./i18n');
 
 const LAUNCH_AT = Date.UTC(2026, 9, 27);     // 27/10/2026: μαγαζιά από εδώ και πέρα ξεκινούν με ανοιχτό
@@ -218,7 +218,7 @@ async function scanReviews(db, resend, details, now = Date.now(), deadline = now
       if (!claim.committed) continue;
       try {
         await sendReviewEmail(resend, {
-          to: b.email, name: b.name, date: b.date, time: b.time, shopName,
+          to: b.email, name: b.name, date: b.date, time: fmtTime(b.time, tz), shopName,
           link: clickUrl(shop, id, b), lang: b.lang, replyTo,
         });
         sent++;

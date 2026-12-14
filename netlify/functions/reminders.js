@@ -3,7 +3,7 @@
 const { Resend } = require('resend');
 const webpush = require('web-push');
 const { getDb } = require('./_shared/firebase');
-const { localToMs, localDay, tzOr } = require('./_shared/time');
+const { localToMs, localDay, tzOr, fmtTime } = require('./_shared/time');
 const { scanWaitlists } = require('./_shared/waitlist');
 const { normLang, msg, fmtDate } = require('./_shared/i18n');
 const { scanReviews } = require('./_shared/reviews');
@@ -113,14 +113,15 @@ exports.handler = async () => {
         if (!claim.committed) continue;
         const lang = normLang(b.lang);
         const shopName = d.displayName || shop;
+        const bv = { ...b, time: fmtTime(b.time, tz) };   // ώρα όπως τη διαβάζουν στη χώρα του μαγαζιού
         let ok = false;
         if (b.email) {
           try {
             await resend.emails.send({
               from: 'TableReserve <noreply@tablereserve.gr>',
               to: b.email,
-              subject: msg(lang).r_subject(shopName, b.time),
-              html: emailHtml({ b, shopName, info, lang })
+              subject: msg(lang).r_subject(shopName, bv.time),
+              html: emailHtml({ b: bv, shopName, info, lang })
             });
             sent++; ok = true;
           } catch (e) {
@@ -129,7 +130,7 @@ exports.handler = async () => {
         }
         if (PUSH_ON && b.push && b.push.endpoint) {
           if (logo === undefined) logo = (await db.ref(`shop_profile/${shop}/logoPhoto`).get()).val() || null;
-          if (await sendPush({ db, shop, id, b, shopName, info, logo, lang })) { pushed++; ok = true; }
+          if (await sendPush({ db, shop, id, b: bv, shopName, info, logo, lang })) { pushed++; ok = true; }
         }
         if (!ok) { failed++; await flag.remove().catch(() => {}); }
       }

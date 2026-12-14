@@ -39,7 +39,7 @@ exports.handler = async (event) => {
       shopTz(db, shop),
     ]);
     const start = localToMs(b.date, b.time, tz);
-    const { title, details } = calendarText(b, shopName, lang);
+    const { title, details } = calendarText(b, shopName, lang, tz);
     const cancelUrl = `https://tablereserve.gr/cancel.html?token=${token}&shop=${shop}&id=${id}&lang=${lang}`;
     const desc = details + '\n\n' + m.k_cancel + cancelUrl;
 

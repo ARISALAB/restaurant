@@ -1,7 +1,7 @@
 // Λίστα αναμονής: όταν ελευθερώνονται θέσεις σε μια ώρα, ειδοποιούμε με email όσους περιμένουν.
 // Δομή: waitlist/{shop}/{date}/{id} = { name, phone, email, time ("20:30" ή "any"), guests, lang, createdAt, status, notifiedAt }
 const { Resend } = require('resend');
-const { localToMs, localDay, shopTz } = require('./time');
+const { localToMs, localDay, shopTz, fmtTime } = require('./time');
 const { normLang, msg, fmtDate, shopLang } = require('./i18n');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -102,8 +102,8 @@ async function notifyWaitlist(db, shop, date, time) {
       await resend.emails.send({
         from: 'TableReserve <noreply@tablereserve.gr>',
         to: e.email,
-        subject: msg(lang).w_subject(shopName, time),
-        html: emailHtml({ e, shopName, date, time, url, lang }),
+        subject: msg(lang).w_subject(shopName, fmtTime(time, tz)),
+        html: emailHtml({ e, shopName, date, time: fmtTime(time, tz), url, lang }),
       });
       await ref.update({ notifiedAt: Date.now(), notifiedTime: time });
       sent++;
@@ -153,12 +153,13 @@ async function notifyShopJoin(db, shop, e, date, updated) {
   const details = (await db.ref(`shop_details/${shop}`).get()).val() || {};
   const shopName = details.displayName || shop;
   const lang = await shopLang(db, shop, details);
+  const tz = await shopTz(db, shop);
   const sm = msg(lang);
   const L = {
     any: sm.s_wl_any, subject: '⏳ ' + sm.s_wl_subject, headNew: sm.s_wl_new, headUpd: sm.s_wl_upd,
     date: sm.s_date, time: sm.s_time, guests: sm.s_guests, name: sm.s_name, phone: sm.s_phone, note: sm.s_wl_note
   };
-  const when = e.time === 'any' ? (Array.isArray(e.times) && e.times.length ? e.times.join(', ') : L.any) : e.time;
+  const when = e.time === 'any' ? (Array.isArray(e.times) && e.times.length ? e.times.map(x => fmtTime(x, tz)).join(', ') : L.any) : fmtTime(e.time, tz);
   const tel = String(e.phone || '').replace(/[^\d+]/g, '');
   const row = (l, v) => `<tr><td style="padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:600;color:#64748b;font-size:13px;width:38%;">${l}</td><td style="padding:10px 12px;border:1px solid #e2e8f0;color:#1e293b;font-size:14px;">${v}</td></tr>`;
   await resend.emails.send({

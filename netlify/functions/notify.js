@@ -3,6 +3,7 @@ const { Resend } = require('resend');
 const { getDb } = require('./_shared/firebase');
 const { json, preflightOk } = require('./_shared/respond');
 const { locationLabel, occasionLabel, msg, shopLang, fmtDate } = require('./_shared/i18n');
+const { shopTz, fmtTime } = require('./_shared/time');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -77,7 +78,8 @@ exports.handler = async (event) => {
     const details = (await db.ref(`shop_details/${shopId}`).get()).val() || {};
     const shopName = details.displayName || (shopId.charAt(0).toUpperCase() + shopId.slice(1).replace(/_/g, ' '));
     const lang = await shopLang(db, shopId, details);
-    const mail = buildShopNewEmail({ booking, shopName, lang });
+    const tz = await shopTz(db, shopId);
+    const mail = buildShopNewEmail({ booking: { ...booking, time: fmtTime(booking.time, tz) }, shopName, lang });
     await resend.emails.send({
       from: 'TableReserve <noreply@tablereserve.gr>',
       to: notificationEmail,

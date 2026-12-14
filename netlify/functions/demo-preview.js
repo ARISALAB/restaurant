@@ -5,7 +5,7 @@
 const { getDb } = require('./_shared/firebase');
 const { json, preflightOk } = require('./_shared/respond');
 const { googleCalendarUrl } = require('./_shared/calendar');
-const { shopTz } = require('./_shared/time');
+const { shopTz, fmtTime } = require('./_shared/time');
 const { normLang } = require('./_shared/i18n');
 const { buildCustomerEmail } = require('./notify-customer');
 const { buildShopNewEmail } = require('./notify');
@@ -50,13 +50,13 @@ exports.handler = async (event) => {
     const shopName = details.displayName || shop;
 
     const customer = buildCustomerEmail({
-      booking, shopName, lang,
+      booking: { ...booking, time: fmtTime(booking.time, tz) }, shopName, lang,
       gcalUrl: googleCalendarUrl({ b: booking, shopName, address, lang, tz }),
       appleUrl: '#', cancelUrl: '#',
       walletUrl: process.env.GOOGLE_WALLET_ISSUER_ID ? '#' : null,
     });
     // Στο demo ο επισκέπτης είναι ο «ιδιοκτήτης», οπότε και το email του καταστήματος στη δική του γλώσσα
-    const shopMail = buildShopNewEmail({ booking, shopName, lang });
+    const shopMail = buildShopNewEmail({ booking: { ...booking, time: fmtTime(booking.time, tz) }, shopName, lang });
 
     return json(200, { ok: true, customer, shop: shopMail });
   } catch (err) {

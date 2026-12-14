@@ -1,18 +1,18 @@
 // Σύνδεσμοι «Προσθήκη στο ημερολόγιο» για μια κράτηση
-const { localToMs, tzOr, icsStamp } = require('./time');
+const { localToMs, tzOr, icsStamp, fmtTime } = require('./time');
 const { msg, normLang } = require('./i18n');
 
 const DURATION_MS = 2 * 3600 * 1000;
 
 // lang: 'el' | 'en' | 'de' | ... (παλιές κλήσεις με true/false = en/el)
-function calendarText(b, shopName, lang) {
+function calendarText(b, shopName, lang, tz) {
   const m = msg(lang === true ? 'en' : lang === false ? 'el' : lang);
-  return { title: m.k_title(shopName, b.guests), details: m.k_details(b.guests, b.time) };
+  return { title: m.k_title(shopName, b.guests), details: m.k_details(b.guests, fmtTime(b.time, tz)) };
 }
 
 function googleCalendarUrl({ b, shopName, address, lang, en, tz }) {
   const start = localToMs(b.date, b.time, tz);
-  const { title, details } = calendarText(b, shopName, lang || (en ? 'en' : 'el'));
+  const { title, details } = calendarText(b, shopName, lang || (en ? 'en' : 'el'), tz);
   const q = new URLSearchParams({
     action: 'TEMPLATE',
     text: title,
