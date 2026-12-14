@@ -3764,7 +3764,7 @@
         const TR_LANGS = ['el', 'en', 'de', 'fr', 'it', 'es', 'tr', 'pt'];
         let trLangChosen = false;   // υπάρχει ήδη επιλογή γλώσσας σε αυτή τη συσκευή
         const TR_LOCALE = { el: 'el-GR', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', tr: 'tr-TR', pt: 'pt-PT' };
-        const trLocale = () => TR_LOCALE[currentLang] || 'en-GB';
+        const trLocale = () => (currentLang === 'en' && trIs12h()) ? 'en-US' : (TR_LOCALE[currentLang] || 'en-GB');
         const trFmt = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m));
         // Ονόματα ημερών/μηνών από τον browser, στη γλώσσα του admin
         const trWeekdays = (style) => { try { const f = new Intl.DateTimeFormat(trLocale(), { weekday: style, timeZone: 'UTC' }); return [0,1,2,3,4,5,6].map(i => { const x = f.format(new Date(Date.UTC(2024, 0, 7 + i))); return x.charAt(0).toLocaleUpperCase(trLocale()) + x.slice(1); }); } catch (e) { return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; } };
@@ -5660,7 +5660,7 @@
         // ======= ΗΡΘΕ / ΔΕΝ ΗΡΘΕ =======
         // Πότε έγινε η κράτηση και πόσες μέρες πριν το τραπέζι (μόνο online: τηλεφωνικές/walk-in τις περνάει το κατάστημα)
         const isOnline = r => r.source !== 'phone' && r.source !== 'walkin';
-        function fmtBookedAt(ts) { const d = new Date(ts); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+        function fmtBookedAt(ts) { const d = new Date(ts); if (trIs12h()) return String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0') + '/' + d.getFullYear() + ', ' + trTm(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
         function leadDays(r) {
             if (!r.timestamp || !r.date) return null;
             const b = new Date(r.timestamp); const made = new Date(b.getFullYear(), b.getMonth(), b.getDate());
@@ -7283,7 +7283,7 @@
         }
         function whText(w, lang) {
             const L = lang === 'en' ? 'en' : 'el';
-            const key = d => w[d] === 'closed' ? 'closed' : w[d].map(r => r.o + '–' + r.c).join(', ');
+            const key = d => w[d] === 'closed' ? 'closed' : w[d].map(r => trTm(r.o) + '–' + trTm(r.c)).join(', ');
             const parts = []; let i = 0;
             while (i < 7) {
                 let j = i; while (j + 1 < 7 && key(WH_DAYS[j + 1]) === key(WH_DAYS[i])) j++;

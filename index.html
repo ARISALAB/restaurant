@@ -2486,7 +2486,7 @@
         function whText(w, lang) {
             const L = TR_LANGS.includes(lang) ? lang : 'en';
             const SH = whShort(L);
-            const key = d => w[d] === 'closed' ? 'closed' : w[d].map(r => r.o + '–' + r.c).join(', ');
+            const key = d => w[d] === 'closed' ? 'closed' : w[d].map(r => trFmtT(r.o) + '–' + trFmtT(r.c)).join(', ');
             const parts = []; let i = 0;
             while (i < 7) {
                 let j = i; while (j + 1 < 7 && key(WH_DAYS[j + 1]) === key(WH_DAYS[i])) j++;
@@ -2571,7 +2571,7 @@
             document.querySelectorAll('.time-slot').forEach(s =>
                 s.classList.toggle('selected', s.dataset.time === time));
             document.getElementById('open-modal').style.display = 'block';
-            document.getElementById('badge-time-text').innerText = time;
+            document.getElementById('badge-time-text').innerText = trFmtT(time);
             document.getElementById('time-badge').classList.add('show');
         }
 
